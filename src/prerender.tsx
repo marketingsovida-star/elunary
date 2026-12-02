@@ -2,6 +2,7 @@ import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { App } from "./App";
 import { products } from "./data";
+import { basePath } from "./paths";
 
 const homeDescription =
   "Conheça Vital Rise e Night Glow. Dois rituais Elunary, do amanhecer ao seu momento de pausa. Avulsos e kits com 1, 3 ou 5 opções.";
@@ -42,7 +43,10 @@ export const pages = [
 
 export function renderPage(path: string) {
   return renderToString(
-    <MemoryRouter initialEntries={[path]}>
+    <MemoryRouter
+      basename={basePath || "/"}
+      initialEntries={[`${basePath}${path}`]}
+    >
       <App />
     </MemoryRouter>,
   );

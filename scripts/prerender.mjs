@@ -15,6 +15,7 @@ const server = await createServer({
   server: { middlewareMode: true },
   appType: "custom",
 });
+const basePath = server.config.base.replace(/\/$/, "");
 try {
   const { pages, renderPage } =
     await server.ssrLoadModule("/src/prerender.tsx");
@@ -40,7 +41,7 @@ try {
       )
       .replace(
         "</head>",
-        `<meta property="og:title" content="${escape(page.title)}" /><meta property="og:description" content="${escape(page.description)}" /><meta property="og:type" content="website" /><meta property="og:image" content="/images/kit.webp" /><meta name="twitter:card" content="summary_large_image" />${page.path === "/404" ? '<meta name="robots" content="noindex" />' : ""}</head>`,
+        `<meta property="og:title" content="${escape(page.title)}" /><meta property="og:description" content="${escape(page.description)}" /><meta property="og:type" content="website" /><meta property="og:image" content="${basePath}/images/kit.webp" /><meta name="twitter:card" content="summary_large_image" />${page.path === "/404" ? '<meta name="robots" content="noindex" />' : ""}</head>`,
       );
     html = html.replace("</head>", `${imageHints.join("")}</head>`);
     const output =
@@ -58,6 +59,7 @@ try {
   console.log(
     `Pré-renderizadas ${pages.length} páginas com conteúdo e metadados próprios.`,
   );
+  await writeFile("dist/.nojekyll", "");
 } finally {
   await server.close();
 }

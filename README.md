@@ -68,4 +68,6 @@ Não há preços, descontos, avaliações, frete, garantias ou depoimentos fict�
 
 O diretório de publicação é `dist/`, gerado por `npm run build`. Há configuração de rotas para Netlify (`public/_redirects`) e Vercel (`vercel.json`). As páginas também são pré-renderizadas em diretórios próprios para hospedagem estática. Este repositório não ativa serviços pagos, checkout ou publicação de domínio automaticamente.
 
+O workflow `.github/workflows/pages.yml` publica no GitHub Pages após alterações na `main`. Ele usa `VITE_BASE_PATH=/elunary/` para ajustar recursos, links e rotas ao subdiretório do projeto. Sem essa variável, o desenvolvimento e os builds para domínio próprio continuam na raiz. Para conferir o build do Pages localmente, defina essa variável ao executar `npm run build` e `npm run preview` e abra `/elunary/`.
+
 Antes do lançamento comercial: trocar os mockups, confirmar a versão final dos rótulos, cadastrar preços e checkouts, informar os canais oficiais de atendimento e configurar domínio/metadados absolutos e a política correspondente aos serviços efetivamente usados.

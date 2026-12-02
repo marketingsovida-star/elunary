@@ -22,6 +22,7 @@ import {
   type Quantity,
 } from "./commerce";
 import { faqs, products, type Product } from "./data";
+import { assetUrl } from "./paths";
 
 const brandTitle = "Elunary — Dar luz ao que a vida precisa.";
 
@@ -62,7 +63,7 @@ function PageMeta({
     });
     update('meta[property="og:image"]', {
       property: "og:image",
-      content: new URL("/images/kit.webp", location.origin).href,
+      content: new URL(assetUrl("/images/kit.webp"), location.origin).href,
     });
   }, [title, description]);
   return null;
@@ -117,7 +118,12 @@ function Header() {
       <header className="header">
         <div className="header-inner">
           <Link to="/" aria-label="Elunary, início" className="brand">
-            <img src="/brand/logo.svg" alt="Elunary" width="226" height="30" />
+            <img
+              src={assetUrl("/brand/logo.svg")}
+              alt="Elunary"
+              width="226"
+              height="30"
+            />
           </Link>
           <nav className="desktop-nav" aria-label="Navegação principal">
             {links}
@@ -162,7 +168,7 @@ function Footer() {
         <div className="footer-brand">
           <Link to="/" aria-label="Elunary, início">
             <img
-              src="/brand/logo-light.svg"
+              src={assetUrl("/brand/logo-light.svg")}
               alt="Elunary"
               width="260"
               height="35"
@@ -217,7 +223,7 @@ function ProductImage({
   return (
     <figure className={`product-figure ${className}`}>
       <img
-        src={product.image}
+        src={assetUrl(product.image)}
         alt={product.imageAlt}
         width="1200"
         height="800"
@@ -501,7 +507,12 @@ function Home() {
           Um ritual para começar
         </span>
         <span className="strip-line" aria-hidden="true" />
-        <img src="/brand/symbol.svg" alt="" width="29" height="32" />
+        <img
+          src={assetUrl("/brand/symbol.svg")}
+          alt=""
+          width="29"
+          height="32"
+        />
         <span className="strip-line" aria-hidden="true" />
         <span>
           <Moon size={18} strokeWidth={1.3} />
@@ -589,7 +600,7 @@ function Home() {
       >
         <div className="botanical-frame">
           <img
-            src="/images/botanical.webp"
+            src={assetUrl("/images/botanical.webp")}
             alt="Folhas verdes encontram a luz em uma arquitetura de tons marfim"
             width="750"
             height="1100"
@@ -599,7 +610,7 @@ function Home() {
         <div className="brand-story-copy">
           <img
             className="brand-symbol"
-            src="/brand/symbol.svg"
+            src={assetUrl("/brand/symbol.svg")}
             width="49"
             height="55"
             alt=""
@@ -628,7 +639,7 @@ function Home() {
       <RitualShop />
       <section className="life-banner" aria-labelledby="life-title">
         <img
-          src="/images/lifestyle.webp"
+          src={assetUrl("/images/lifestyle.webp")}
           alt="Um momento de pausa em um jardim banhado pela luz"
           width="1600"
           height="900"
@@ -710,7 +721,7 @@ function ProductPage({ id }: { id: ProductId }) {
                   aria-pressed={image === i}
                   onClick={() => setImage(i)}
                 >
-                  <img src={p.image} alt="" width="100" height="75" />
+                  <img src={assetUrl(p.image)} alt="" width="100" height="75" />
                 </button>
               ),
             )}
@@ -840,7 +851,7 @@ function ProductPage({ id }: { id: ProductId }) {
                   key={key}
                 >
                   <img
-                    src={products[key].image}
+                    src={assetUrl(products[key].image)}
                     alt={products[key].imageAlt}
                     width="600"
                     height="400"
