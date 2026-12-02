@@ -23,18 +23,25 @@ npm run build
 npm run preview
 ```
 
-O build confere os tipos, compila o site e pré-renderiza sete páginas HTML, incluindo a página 404. As rotas têm arquivos `.html` e diretórios com `index.html` para compatibilidade com URLs limpas. Conteúdo e metadados das páginas ficam disponíveis antes do JavaScript carregar. As fontes e imagens são locais, sem dependência de URLs temporárias do Drive.
+O build confere os tipos, compila o site e pré-renderiza as quatro páginas de conteúdo e a página técnica 404. As rotas têm arquivos `.html` e diretórios com `index.html` para compatibilidade com URLs limpas. Conteúdo e metadados das páginas ficam disponíveis antes do JavaScript carregar. As fontes e imagens são locais, sem dependência de URLs temporárias do Drive.
 
-Build e três testes de lógica comercial passaram. Verificação de navegador em produção: nove combinações, compra bloqueada sem preço/checkout, menu móvel e Escape, galeria, composições, FAQ e abas com teclado. Conferidas larguras de 320, 390, 768, 1024 e 1440 px, sem overflow horizontal e sem erros de execução ou hidratação. O GitHub Actions repete testes e build a cada alteração.
+Sete testes cobrem as ofertas e o cliente do SAC. A verificação no navegador confere nove combinações, bloqueio de compra sem preço/checkout, menu móvel, galerias, composição em modal e SAC com respostas simuladas. Conferidas larguras de 320, 390, 768, 1024 e 1440 px, sem overflow horizontal, imagens quebradas ou erros de execução e hidratação. O GitHub Actions repete testes e build a cada alteração.
 
 ## Páginas
 
-- `/`: apresentação da marca, produtos, essência, escolha dos rituais e perguntas frequentes.
-- `/vital-rise` e `/night-glow`: informações do produto, composição, modo de uso e ofertas.
-- `/#rituais`: oferta do Kit Dia & Noite integrada à homepage; `/kit-dia-e-noite` redireciona para essa seção.
-- `/loja`: seletor dos dois produtos avulsos e suas quantidades.
-- `/sac`: informações dos rótulos e produção.
-- `/privacidade`: tratamento de dados da versão atual, sem formulários ou rastreamento.
+- `/`: produtos, ingredientes, oferta do Kit Dia & Noite, marca e perguntas frequentes.
+- `/vital-rise` e `/night-glow`: informações do produto, composição em modal, modo de uso e ofertas avulsas.
+- `/sac`: formulário de atendimento conectado à central, com anexos, canal de retorno e protocolo. Informações sobre o uso dos dados ficam em `/sac#privacidade`.
+
+O kit é vendido apenas na seção `/#rituais`. Os antigos endereços `/kit-dia-e-noite`, `/loja` e `/privacidade` redirecionam para as seções correspondentes, sem criar outras páginas.
+
+## Atendimento
+
+O formulário usa o mesmo serviço central de Ossentis e Duet. A marca `elunary` está ativa no cadastro `sac_marcas`, com o encaminhamento da equipe já usado nas outras marcas. O navegador envia `FormData` à função pública `sac`, que registra o chamado, armazena anexos e notifica a equipe. Nenhuma chave administrativa fica no frontend.
+
+Até cinco fotos, vídeos ou PDFs de 10 MB cada. Telefone é necessário quando o retorno escolhido é WhatsApp ou ligação. A confirmação só aparece após resposta positiva do serviço; falhas preservam os campos preenchidos. Detalhes em `src/sac-client.ts` e `src/support-page.tsx`.
+
+Verificadas a configuração da marca, a resposta CORS e a rejeição de uma solicitação incompleta no serviço real. Sucesso, erro, anexos e protocolo foram exercitados com respostas interceptadas no navegador e testes unitários. Nenhum chamado válido ou e-mail de teste foi enviado à equipe.
 
 ## Preços e checkouts
 
@@ -54,7 +61,7 @@ Todos os preços e checkouts começam como `null`. O botão só vira um link de 
 1: { priceInCents: null, checkoutUrl: null }
 ```
 
-Não há preços, descontos, avaliações, frete, garantias ou depoimentos fictícios. Não há formulário que simule salvar contatos.
+Não há preços, descontos, avaliações, frete, garantias ou depoimentos fictícios.
 
 ## Identidade e conteúdo
 
@@ -75,4 +82,4 @@ O diretório de publicação é `dist/`, gerado por `npm run build`. Há configu
 
 O workflow `.github/workflows/pages.yml` publica no GitHub Pages após alterações na `main`. Ele usa `VITE_BASE_PATH=/elunary/` para ajustar recursos, links e rotas ao subdiretório do projeto. Sem essa variável, o desenvolvimento e os builds para domínio próprio continuam na raiz. Para conferir o build do Pages localmente, defina essa variável ao executar `npm run build` e `npm run preview` e abra `/elunary/`.
 
-Antes do lançamento comercial: trocar os mockups, confirmar a versão final dos rótulos, cadastrar preços e checkouts, informar os canais oficiais de atendimento e configurar domínio/metadados absolutos e a política correspondente aos serviços efetivamente usados.
+Antes do lançamento comercial: trocar os mockups, confirmar a versão final dos rótulos, cadastrar preços e checkouts e configurar domínio/metadados absolutos e políticas comerciais.

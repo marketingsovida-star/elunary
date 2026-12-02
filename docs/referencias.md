@@ -20,7 +20,7 @@ Consultadas em 2 de dezembro de 2026.
 - O rótulo Night Glow não informa claramente a dose de vitamina B6; o site identifica a informação como não informada, sem presumir uma dose.
 - O sabor Night Glow não está identificado no rótulo; não foi inventado.
 - Não foi identificada autoria médica/nutricional da marca; o site não atribui autoria.
-- Dados de fabricação são identificados como dados do fabricante. O telefone não é apresentado como atendimento comercial da Elunary.
+- Nenhum telefone do fabricante é apresentado como atendimento comercial da Elunary. O SAC usa o mesmo serviço central dos sites Ossentis e Duet.
 
 ## Pendências conhecidas
 
@@ -31,8 +31,8 @@ Consultadas em 2 de dezembro de 2026.
 
 ## Troca das imagens
 
-Substituir `public/images/hero-garden-v2.webp`, `vital-rise.webp` e `night-glow.webp`. A abertura e a oferta do kit usam o novo cenário botânico, enquanto os produtos avulsos ainda usam as imagens do MIV. Manter a proporção visual ou ajustar `object-position` nos seletores correspondentes de `src/design.css`. Remover a legenda de imagem ilustrativa em `IllustrativeNote` quando as embalagens finais estiverem aprovadas.
+Substituir `public/images/hero-garden-v2.webp`, `vital-rise.webp` e `night-glow.webp`. A abertura e a oferta do kit usam o novo cenário botânico, enquanto os produtos avulsos ainda usam as imagens do MIV. Manter a proporção visual ou ajustar `object-position` nos seletores correspondentes de `src/design.css`. Remover as legendas de imagem ilustrativa nos componentes de `App.tsx` e `brand-experience.tsx` quando as embalagens finais estiverem aprovadas.
 
 ## Redesenho
 
-O novo cenário da abertura e as fotografias botânicas de cúrcuma, melissa, passiflora e café verde são ilustrações fotográficas produzidas com ImageGen. A direção e os prompts estão em `redesenho.md`. As quantidades apresentadas nos cartões dos ingredientes foram mantidas de acordo com os rótulos.
+O cenário da abertura e as fotografias botânicas de cúrcuma, melissa, passiflora e café verde são ilustrações fotográficas produzidas com ImageGen. A direção e os prompts estão em `redesenho.md`. Os cartões não exibem quantidades; a composição completa preserva os valores dos rótulos no pop-up.

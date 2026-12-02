@@ -1,16 +1,9 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Moon,
-  Sun,
-} from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { products } from "./data";
 import { assetUrl } from "./paths";
+import { CompositionButton } from "./composition-dialog";
 
 type RitualId = "vital-rise" | "night-glow";
 
@@ -97,30 +90,6 @@ export function CurvedEdge({ className = "" }: { className?: string }) {
   );
 }
 
-function NatureSeal({ id }: { id: string }) {
-  return (
-    <svg className="nature-seal" viewBox="0 0 150 150" aria-hidden="true">
-      <defs>
-        <path
-          id={`${id}-seal`}
-          d="M75,75m-53,0a53,53 0 1,1 106,0a53,53 0 1,1 -106,0"
-        />
-      </defs>
-      <text>
-        <textPath href={`#${id}-seal`} textLength="329">
-          luz · natureza · cuidado · luz · natureza · cuidado ·{" "}
-        </textPath>
-      </text>
-      <path
-        d="M73 103C72 79 81 66 91 49M75 86C57 85 52 71 52 63C68 65 77 75 75 86ZM82 67C82 51 97 44 106 43C103 56 94 66 82 67Z"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        fill="none"
-      />
-    </svg>
-  );
-}
-
 export function BotanicalHero() {
   const [ritual, setRitual] = useState<"kit" | RitualId>("kit");
   const scenes = {
@@ -128,9 +97,9 @@ export function BotanicalHero() {
       image: "/images/hero-garden-v2.webp",
       alt: "Vital Rise e Night Glow entre folhas e luz natural, sobre uma base de pedra",
       title: "Dar luz ao que a vida precisa.",
-      text: "Da primeira luz ao seu momento de pausa. Dois rituais, uma forma delicada de cuidar de você.",
+      text: "Um ritual para começar o dia. Outro para receber a noite.",
       link: "/#rituais",
-      cta: "Encontre o seu ritual",
+      cta: "Adquirir Kit",
     },
     "vital-rise": {
       image: products["vital-rise"].image,
@@ -138,7 +107,7 @@ export function BotanicalHero() {
       title: "Dê vida aos seus planos.",
       text: "Um novo dia, um novo começo. Conheça Vital Rise e faça do cuidado o seu primeiro gesto da manhã.",
       link: "/vital-rise",
-      cta: "Conhecer Vital Rise",
+      cta: "Adquirir Vital Rise",
     },
     "night-glow": {
       image: products["night-glow"].image,
@@ -146,7 +115,7 @@ export function BotanicalHero() {
       title: "Deixe a calma encontrar você.",
       text: "Quando o mundo baixa o volume, é a sua vez de se escutar. Seu momento com Night Glow.",
       link: "/night-glow",
-      cta: "Conhecer Night Glow",
+      cta: "Adquirir Night Glow",
     },
   };
   const active = scenes[ritual];
@@ -166,10 +135,7 @@ export function BotanicalHero() {
       </div>
       <div className="hero-content wrap">
         <div className="hero-text">
-          <p className="hero-intro">
-            <span />
-            Cuidado que floresce com você
-          </p>
+          <p className="hero-intro">Vital Rise + Night Glow</p>
           <h1 id="hero-title" key={active.title} aria-label={active.title}>
             {ritual === "kit" ? (
               <>
@@ -183,11 +149,6 @@ export function BotanicalHero() {
           <p className="hero-description">{active.text}</p>
           <Link to={active.link} className="button">
             {active.cta}
-            <ArrowUpRight size={17} />
-          </Link>
-          <Link to="/#produtos" className="hero-discover">
-            Conheça a Elunary
-            <ArrowDown size={14} />
           </Link>
         </div>
       </div>
@@ -196,7 +157,6 @@ export function BotanicalHero() {
         role="group"
         aria-label="Descubra os rituais Elunary"
       >
-        <span>O cuidado acompanha o seu tempo</span>
         <div>
           {(
             [
@@ -235,17 +195,9 @@ export function BotanicalIntro() {
     <section className="botanical-intro" id="produtos">
       <BotanicalSprig className="intro-sprig" />
       <div className="wrap">
-        <Petal />
-        <p className="section-kicker">Luz, natureza e um olhar para você.</p>
-        <h2>
-          A vida tem seus ritmos.
-          <br />O cuidado também.
-        </h2>
-        <p>
-          Há um tempo de colocar os planos em movimento.
-          <br className="desktop-break" /> E outro de acolher a pausa. A Elunary
-          acompanha os dois.
-        </p>
+        <p className="section-kicker">Elunary</p>
+        <h2>Seu dia, em dois momentos.</h2>
+        <p>Conheça as fórmulas para a sua manhã e a sua noite.</p>
         <div className="intro-moments">
           <a href="#ritual-manha">
             <Sun size={20} strokeWidth={1.2} />
@@ -266,53 +218,41 @@ export const ingredientStories = {
   "vital-rise": [
     {
       name: "Curcumina",
-      dose: "200 mg",
       image: "ingredient-curcuma",
       alt: "Raiz de cúrcuma cortada, pó dourado e folhas verdes sob a luz natural",
-      description:
-        "A intensidade dourada da cúrcuma, presente na composição do seu ritual da manhã.",
+      description: "Ativo presente na cúrcuma.",
     },
     {
       name: "MAG TREO",
-      dose: "250 mg",
       image: "ingredient-mag-treo",
       alt: "Detalhe de cristais dourados como representação visual do ativo MAG TREO",
-      description:
-        "Um dos ingredientes que compõem a fórmula de Vital Rise, junto de vitaminas e outros ativos.",
+      description: "Um dos ingredientes de Vital Rise.",
     },
     {
       name: "Green coffee",
-      dose: "10 mg",
       image: "ingredient-green-coffee",
       alt: "Grãos de café verde e folhas de cafeeiro sobre pedra clara",
-      description:
-        "O café em sua forma verde. Um detalhe da natureza na composição de Vital Rise.",
+      description: "Grãos de café verde, antes da torra.",
     },
   ],
   "night-glow": [
     {
       name: "Melissa",
-      dose: "250 mg",
       image: "ingredient-melissa",
       alt: "Folhas delicadas e serrilhadas de Melissa officinalis",
-      description:
-        "Folhas delicadas e uma presença botânica na fórmula que acompanha a sua noite.",
+      description: "Uma planta aromática na fórmula noturna.",
     },
     {
       name: "Passiflora",
-      dose: "200 mg",
       image: "ingredient-passiflora",
       alt: "Flor de passiflora com pétalas claras, filamentos lilases e uma delicada rama verde",
-      description:
-        "A beleza da flor de maracujá traduz o encontro entre natureza e o ritual noturno.",
+      description: "Conhecida como a flor do maracujá.",
     },
     {
       name: "L-teanina",
-      dose: "200 mg",
       image: "ingredient-l-theanine",
       alt: "Folhas de chá verde como representação botânica da L-teanina",
-      description:
-        "Um dos aminoácidos selecionados para a composição de Night Glow.",
+      description: "Um dos aminoácidos de Night Glow.",
     },
   ],
 };
@@ -374,7 +314,7 @@ export function IngredientGarden({ id }: { id: RitualId }) {
             }
           }}
         >
-          {items.map((item, i) => (
+          {items.map((item) => (
             <article className="ingredient-card" key={item.name}>
               <div className="ingredient-image">
                 <img
@@ -384,8 +324,6 @@ export function IngredientGarden({ id }: { id: RitualId }) {
                   height="900"
                   loading="lazy"
                 />
-                <span className="ingredient-dose">{item.dose} por dose</span>
-                {i === 1 && <Petal />}
               </div>
               <h3>{item.name}</h3>
               <p>{item.description}</p>
@@ -393,10 +331,7 @@ export function IngredientGarden({ id }: { id: RitualId }) {
           ))}
         </div>
         <div className="ingredient-bottom">
-          <Link to={`/${id}`} className="text-link">
-            Ver a composição completa
-            <ArrowUpRight size={16} />
-          </Link>
+          <CompositionButton id={id} />
           <span className="ingredient-note">
             Imagens ilustrativas dos ingredientes.
           </span>
@@ -406,7 +341,7 @@ export function IngredientGarden({ id }: { id: RitualId }) {
               onClick={() => go(-1)}
               disabled={position === 0}
             >
-              <ChevronLeft size={18} />
+              Anterior
             </button>
             <span aria-live="polite">{Math.min(position + 1, 3)} / 3</span>
             <button
@@ -414,7 +349,7 @@ export function IngredientGarden({ id }: { id: RitualId }) {
               onClick={() => go(1)}
               disabled={position >= 2}
             >
-              <ChevronRight size={18} />
+              Próximo
             </button>
           </div>
         </div>
@@ -444,22 +379,7 @@ export function ProductRitual({ id }: { id: RitualId }) {
               loading="lazy"
             />
           </div>
-          <div className="ritual-inset">
-            <img
-              src={assetUrl(
-                `/images/ingredient-${day ? "curcuma" : "passiflora"}.webp`,
-              )}
-              alt={
-                day
-                  ? "Um detalhe dourado da cúrcuma"
-                  : "A delicadeza da flor de passiflora"
-              }
-              width="230"
-              height="280"
-              loading="lazy"
-            />
-          </div>
-          <NatureSeal id={id} />
+
           <p className="ritual-photo-note">
             Imagem ilustrativa · embalagem em atualização
           </p>
@@ -471,18 +391,15 @@ export function ProductRitual({ id }: { id: RitualId }) {
             ) : (
               <Moon size={21} strokeWidth={1.15} />
             )}
-            Seu ritual da {day ? "manhã" : "noite"}
+            {day ? "Pela manhã" : "À noite"}
           </p>
-          <span className="ritual-name">{product.name}</span>
-          <h2 id={`${id}-story`}>
-            {day
-              ? "Mais disposição para o que o dia pede."
-              : "Deixe a calma encontrar você."}
-          </h2>
+
+          <h2 id={`${id}-story`}>{product.name}</h2>
+          <p className="ritual-tagline">{product.title}</p>
           <p>
             {day
-              ? "O dia ganha outra força quando você entra nele por inteiro. Um gesto de cuidado para começar a manhã e dar vida aos seus planos."
-              : "Quando o mundo baixa o volume, é a sua vez de se escutar. Um momento para acolher a pausa e transformar o fim do dia em um ritual seu."}
+              ? "Uma dose pela manhã, diluída em água. Vital Rise acompanha o primeiro cuidado do dia."
+              : "Uma pausa antes de deitar. Night Glow faz parte do seu cuidado no fim do dia."}
           </p>
           <div className="ritual-facts">
             <span>{day ? "Pela manhã" : "Antes de deitar"}</span>
@@ -490,12 +407,10 @@ export function ProductRitual({ id }: { id: RitualId }) {
             <span>30 doses</span>
           </div>
           <Link className={`button ${day ? "" : "button-light"}`} to={`/${id}`}>
-            Conhecer {product.name}
-            <ArrowUpRight size={17} />
+            Adquirir {product.name}
           </Link>
           <a href={`#ingredients-${id}`} className="ritual-small-link">
             O que faz parte da fórmula
-            <ArrowDown size={13} />
           </a>
         </div>
       </div>
@@ -513,20 +428,9 @@ export function HomeKit({ children }: { children: ReactNode }) {
     >
       <div className="wrap">
         <div className="kit-intro">
-          <Petal />
-          <p className="section-kicker">
-            Um cuidado que acompanha o dia inteiro
-          </p>
-          <h2 id="kit-title">
-            Dois momentos.
-            <br />
-            Uma só essência.
-          </h2>
-          <p>
-            Vital Rise pela manhã. Night Glow ao anoitecer.
-            <br className="desktop-break" /> Juntos no seu ritual, cada um no
-            seu tempo.
-          </p>
+          <p className="section-kicker">Vital Rise + Night Glow</p>
+          <h2 id="kit-title">Seu kit de cuidado diário.</h2>
+          <p>Os dois produtos juntos, em opções de 1, 3 ou 5 kits.</p>
         </div>
         <div className="home-kit-layout">
           <div className="kit-art">
@@ -537,7 +441,7 @@ export function HomeKit({ children }: { children: ReactNode }) {
               height="948"
               loading="lazy"
             />
-            <NatureSeal id="kit" />
+
             <span className="image-note">
               Imagem ilustrativa · embalagens em atualização
             </span>
@@ -557,96 +461,28 @@ export function HomeKit({ children }: { children: ReactNode }) {
               Cada kit contém 1 Vital Rise + 1 Night Glow.
             </p>
             {children}
-            <div className="kit-product-links">
-              <Link to="/vital-rise">
-                Sobre Vital Rise
-                <ArrowUpRight size={14} />
-              </Link>
-              <Link to="/night-glow">
-                Sobre Night Glow
-                <ArrowUpRight size={14} />
-              </Link>
-            </div>
           </div>
         </div>
-        <p className="kit-separate">
-          Prefere começar com um só?{" "}
-          <Link to="/loja">
-            Conheça os produtos avulsos
-            <ArrowRight size={15} />
-          </Link>
-        </p>
+        <div className="kit-separate">
+          <p>Prefere adquirir um só?</p>
+          <div>
+            <Link to="/night-glow" className="button button-outline">
+              Adquirir só Night Glow
+            </Link>
+            <Link to="/vital-rise" className="button button-outline">
+              Adquirir só Vital Rise
+            </Link>
+          </div>
+        </div>
       </div>
       <BotanicalSprig className="kit-sprig" />
     </section>
   );
 }
 
-export function BrandStory() {
-  return (
-    <section
-      id="essencia"
-      className="brand-garden section"
-      aria-labelledby="brand-title"
-    >
-      <div className="wrap brand-garden-layout">
-        <div className="brand-garden-art">
-          <img
-            className="brand-garden-portrait"
-            src={assetUrl("/images/botanical.webp")}
-            alt="Folhas se encontram com a luz em um jardim de tons marfim"
-            width="750"
-            height="1100"
-            loading="lazy"
-          />
-          <div className="brand-garden-detail">
-            <img
-              src={assetUrl("/images/ingredient-melissa.webp")}
-              alt="A textura de uma folha de melissa iluminada pelo sol"
-              width="720"
-              height="900"
-              loading="lazy"
-            />
-          </div>
-          <span>Florescer no seu próprio tempo.</span>
-        </div>
-        <div className="brand-garden-copy">
-          <img
-            className="brand-symbol"
-            src={assetUrl("/brand/symbol.svg")}
-            alt=""
-            width="42"
-            height="47"
-          />
-          <p className="section-kicker">A essência Elunary</p>
-          <h2 id="brand-title">
-            Entre luz e natureza,
-            <br />
-            um olhar para você.
-          </h2>
-          <p>
-            Elunary contém lunary: palavra ligada à Lua e também nome de uma
-            planta. É desse encontro que nasce a nossa forma de cuidar.
-          </p>
-          <p>
-            Perceber necessidades diferentes e responder com conhecimento e
-            sensibilidade. Cada solução tem sua forma. O cuidado mantém a mesma
-            essência.
-          </p>
-          <p className="brand-signature">Dar luz ao que a vida precisa.</p>
-          <Link to="/#rituais" className="text-link">
-            Encontre o seu ritual
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function LifeMosaic() {
   return (
-    <section className="life-mosaic" aria-labelledby="life-title">
+    <section id="essencia" className="life-mosaic" aria-labelledby="life-title">
       <div className="life-mosaic-photo">
         <img
           src={assetUrl("/images/lifestyle.webp")}
@@ -658,21 +494,20 @@ export function LifeMosaic() {
       </div>
       <div className="life-mosaic-copy">
         <Petal />
-        <p className="section-kicker">Pequenos gestos. Mais presença.</p>
+        <p className="section-kicker">Elunary: luz e natureza.</p>
         <h2 id="life-title">
           A vida tem muitas formas.
           <br />O cuidado também.
         </h2>
         <p>
-          Uma manhã que começa com você.
+          O nome une a lua e uma planta.
           <br />
-          Uma noite que termina com calma.
+          Nas formas, a leveza da natureza.
           <br />
-          E, no meio, a vida acontecendo.
+          No cuidado, o ritmo da vida.
         </p>
         <Link to="/#rituais" className="button button-light">
-          Escolher meu ritual
-          <ArrowUpRight size={17} />
+          Adquirir Kit
         </Link>
       </div>
       <CurvedEdge />

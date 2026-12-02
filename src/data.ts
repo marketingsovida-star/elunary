@@ -20,7 +20,7 @@ export const products: Record<ProductId, Product> = {
     moment: "Seu ritual da manhã",
     title: "Mais disposição para o que o dia pede.",
     description:
-      "O dia ganha outra força quando você entra nele por inteiro. Conheça Vital Rise, o shot matinal da Elunary que acompanha o início do seu dia.",
+      "Fórmula em pó para o seu cuidado pela manhã. Cada pote contém 30 doses.",
     image: "/images/vital-rise.webp",
     imageAlt:
       "Mockup conceitual do Vital Rise em uma bancada iluminada pelo sol da manhã",
@@ -51,7 +51,7 @@ export const products: Record<ProductId, Product> = {
     moment: "Seu ritual da noite",
     title: "Seu ritual para noites mais tranquilas.",
     description:
-      "Quando o mundo baixa o volume, é a sua vez de se escutar. Conheça Night Glow, o ritual noturno da Elunary. Deixe a calma encontrar você.",
+      "Fórmula em pó para o seu cuidado à noite. Cada pote contém 30 doses.",
     image: "/images/night-glow.webp",
     imageAlt:
       "Mockup conceitual do Night Glow em uma mesa de cabeceira com luz acolhedora",
@@ -122,6 +122,6 @@ export const faqs = [
   ],
   [
     "Onde encontro a composição e o modo de uso?",
-    "Na página de cada produto, você encontra os ingredientes e o modo de uso descritos no rótulo. Respeite a recomendação da embalagem e a orientação profissional.",
+    "O botão Ver composição completa abre a lista de ingredientes e as orientações de uso, sem sair da página. Siga a recomendação da embalagem e a orientação profissional.",
   ],
 ];

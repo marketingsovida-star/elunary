@@ -6,9 +6,15 @@ O site traduz a delicadeza, a luz e a presença botânica do MIV. A referência 
 
 Paleta: marfim `#F3EEE6`, musgo `#2B4034`, oliva clara `#B4B993`, oliva `#858B5B`, terracota `#B46F54` e café `#403A33`. Tonalidades claras vêm da combinação dessas cores com a base marfim. Libre Caslon Display nos títulos; Source Sans 3 na leitura e navegação.
 
-Abertura com fotografia botânica contínua e seleção manual de cenas; períodos do dia com enquadramentos curvos e fotografias dos ativos; kit integrado à homepage; narrativa de marca com imagens sobrepostas. Curvas, ramos e pequenos detalhes florais conduzem a leitura. Movimento leve no ramo e nos selos, transição de cenas e resposta a hover, foco e deslocamento das galerias. `prefers-reduced-motion` interrompe as animações.
+Abertura com fotografia botânica contínua e seleção manual de cenas; períodos do dia com enquadramentos curvos e fotografias dos ativos; kit integrado à homepage. Hierarquia de produto, frase e descrição breve para evitar blocos de texto repetitivos. Curvas e ramos conduzem a leitura. Transições de cenas e resposta a hover, foco e deslocamento das galerias. `prefers-reduced-motion` interrompe as animações.
 
-O kit tem ofertas somente na homepage. A loja apresenta somente Vital Rise e Night Glow avulsos. O antigo endereço do kit redireciona para `/#rituais`. Não existe carrinho ou botão de sacola.
+São quatro páginas: homepage, Vital Rise, Night Glow e SAC. O kit tem ofertas somente na homepage; dois botões encaminham para adquirir somente Night Glow ou Vital Rise. Os endereços antigos são redirecionados. Não existe carrinho ou botão de sacola.
+
+O cabeçalho tem 64 px no desktop e 60 px no celular, sem faixa superior. O CTA é “Adquirir Kit”. Não há setas nos links e botões. A seção separada de essência foi retirada; a apresentação breve da identidade foi incorporada à seção do jardim, preservando foto, organização e dimensões.
+
+Os cartões dos ingredientes não exibem dosagens. “Ver composição completa” abre um diálogo com a fórmula e o modo de uso, sem mudar a URL. O diálogo fecha com Esc, botão ou clique fora, preserva o foco e tem rolagem própria.
+
+O SAC usa o mesmo serviço central de atendimento dos outros sites, com a paleta e tipografia Elunary. Chamadas de atendimento aparecem na homepage e nas páginas dos dois produtos.
 
 ## Imagens novas
 
@@ -45,4 +51,6 @@ Portrait 4:5 photorealistic botanical ingredient still life for Elunary, a delic
 
 ## Validação
 
-Build de produção e três testes de lógica comercial passaram. Verificação no navegador: três cenas da abertura; galerias de ingredientes com botões e teclado; redução de movimento; nove ofertas; kit exclusivo na homepage e redirecionamento do endereço antigo; loja só com avulsos; menu móvel; composições; FAQ; sete rotas nas larguras de 320, 390, 768, 1024 e 1440 px. Sem imagens quebradas, overflow horizontal, erros de execução ou de hidratação.
+Build de produção e sete testes passaram. Verificação no navegador: galerias com botões e teclado; nove ofertas; kit exclusivo na homepage e redirecionamentos; menu móvel; modais de composição com gerenciamento de foco; quatro páginas nas larguras de 320, 390, 768, 1024 e 1440 px. A seção do jardim manteve exatamente as dimensões anteriores em sete larguras entre 320 e 1440 px. Sem imagens quebradas, overflow horizontal, erros de execução ou de hidratação.
+
+SAC verificado com validação, máscaras, anexos, remoção, limite de arquivos, dados preservados em erro e confirmação com protocolo após resposta positiva simulada. O serviço real respondeu ao preflight e rejeitou corretamente uma solicitação incompleta. Nenhum chamado válido de teste foi enviado à central.

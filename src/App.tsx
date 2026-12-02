@@ -7,17 +7,7 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  ChevronDown,
-  Leaf,
-  Menu,
-  Moon,
-  Sun,
-  X,
-} from "lucide-react";
+import { Check, Leaf, Menu, Moon, Plus, Sun, X } from "lucide-react";
 import {
   canPurchase,
   formatPrice,
@@ -35,10 +25,9 @@ import {
   ProductRitual,
   IngredientGarden,
   HomeKit,
-  BrandStory,
   LifeMosaic,
-  Petal,
 } from "./brand-experience";
+import { SupportPage, SupportPrompt } from "./support-page";
 
 const brandTitle = "Elunary — Dar luz ao que a vida precisa.";
 
@@ -107,8 +96,8 @@ function Header() {
   useEffect(() => setOpen(false), [pathname, hash]);
   useEffect(() => {
     if (!open) return;
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
         setOpen(false);
         menuButton.current?.focus();
       }
@@ -120,8 +109,7 @@ function Header() {
     <>
       <NavLink to="/vital-rise">Vital Rise</NavLink>
       <NavLink to="/night-glow">Night Glow</NavLink>
-      <Link to="/#rituais">Kit Dia & Noite</Link>
-      <Link to="/#essencia">A Elunary</Link>
+      <NavLink to="/sac">Atendimento</NavLink>
     </>
   );
   return (
@@ -129,29 +117,26 @@ function Header() {
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <div className="announcement">
-        Da primeira luz ao seu momento de pausa.
-      </div>
       <header className="header">
         <div className="header-inner">
           <Link to="/" aria-label="Elunary, início" className="brand">
             <img
               src={assetUrl("/brand/logo.svg")}
               alt="Elunary"
-              width="226"
-              height="30"
+              width="190"
+              height="26"
             />
           </Link>
           <nav className="desktop-nav" aria-label="Navegação principal">
             {links}
           </nav>
           <div className="header-actions">
-            <Link to="/loja" className="shop-link">
-              <span>Escolher meu ritual</span>
-              <ArrowUpRight size={15} />
+            <Link to="/#rituais" className="shop-link">
+              Adquirir Kit
             </Link>
             <button
               ref={menuButton}
+              type="button"
               className="menu-button"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
               aria-controls="mobile-nav"
@@ -169,8 +154,9 @@ function Header() {
             aria-label="Navegação de celular"
             onClick={() => setOpen(false)}
           >
+            <Link to="/">Início</Link>
             {links}
-            <NavLink to="/loja">Todos os rituais</NavLink>
+            <Link to="/#rituais">Adquirir Kit</Link>
           </nav>
         )}
       </header>
@@ -187,32 +173,31 @@ function Footer() {
             <img
               src={assetUrl("/brand/logo-light.svg")}
               alt="Elunary"
-              width="260"
-              height="35"
+              width="250"
+              height="34"
             />
           </Link>
           <p>Dar luz ao que a vida precisa.</p>
         </div>
-        <nav aria-label="Rituais">
-          <p>Seu cuidado</p>
+        <nav aria-label="Produtos">
+          <p>Elunary</p>
+          <Link to="/">Início</Link>
           <Link to="/vital-rise">Vital Rise</Link>
           <Link to="/night-glow">Night Glow</Link>
-          <Link to="/#rituais">Kit Dia & Noite</Link>
-          <Link to="/loja">Todos os rituais</Link>
+          <Link to="/#rituais">Adquirir Kit</Link>
         </nav>
-        <nav aria-label="Informações">
-          <p>Vamos conversar</p>
-          <Link to="/#essencia">A Elunary</Link>
+        <nav aria-label="Atendimento">
+          <p>Conte com a gente</p>
+          <Link to="/sac">Falar com o SAC</Link>
           <Link to="/#duvidas">Dúvidas frequentes</Link>
-          <Link to="/sac">Informações e cuidado</Link>
-          <Link to="/privacidade">Privacidade</Link>
+          <Link to="/sac#privacidade">Seus dados e privacidade</Link>
         </nav>
       </div>
       <div className="footer-bottom wrap">
         <span>© {new Date().getFullYear()} Elunary.</span>
         <p>
-          Não exceder a recomendação diária de consumo indicada na embalagem.
-          Estes produtos não são medicamentos.
+          Não exceder a recomendação diária indicada na embalagem. Estes
+          produtos não são medicamentos.
         </p>
         <span>Luz. Natureza. Cuidado.</span>
       </div>
@@ -220,25 +205,15 @@ function Footer() {
   );
 }
 
-function IllustrativeNote() {
-  return (
-    <figcaption className="image-note">
-      Imagem ilustrativa. Embalagem em atualização.
-    </figcaption>
-  );
-}
-
 function ProductImage({
   product,
-  className = "",
   priority = false,
 }: {
   product: Product;
-  className?: string;
   priority?: boolean;
 }) {
   return (
-    <figure className={`product-figure ${className}`} data-product={product.id}>
+    <figure className="product-figure" data-product={product.id}>
       <img
         src={assetUrl(product.image)}
         alt={product.imageAlt}
@@ -247,7 +222,9 @@ function ProductImage({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
       />
-      <IllustrativeNote />
+      <figcaption className="image-note">
+        Imagem ilustrativa · embalagem em atualização
+      </figcaption>
     </figure>
   );
 }
@@ -324,12 +301,10 @@ function OfferSelector({
       {available ? (
         <a className="button purchase-button" href={selected.checkoutUrl!}>
           Comprar {contents.label}
-          <ArrowUpRight size={18} />
         </a>
       ) : (
         <button className="button purchase-button" disabled>
           Vendas em breve
-          <Petal />
         </button>
       )}
       <p className="offer-help">
@@ -348,99 +323,6 @@ function OfferSelector({
   );
 }
 
-function RitualShop({ fullPage = false }: { fullPage?: boolean }) {
-  const [active, setActive] = useState<ProductId>("vital-rise");
-  const product = products[active];
-  const tabIds: ProductId[] = ["vital-rise", "night-glow"];
-  return (
-    <section
-      id="rituais"
-      className={`ritual-shop section ${fullPage ? "shop-page" : ""}`}
-      aria-labelledby="shop-title"
-    >
-      <div className="wrap">
-        <div className="section-heading">
-          <div>
-            <p className="section-kicker">O seu tempo de cuidar</p>
-            {fullPage ? (
-              <h1 id="shop-title">Encontre o seu ritual.</h1>
-            ) : (
-              <h2 id="shop-title">Um novo olhar para a sua rotina.</h2>
-            )}
-          </div>
-          <p>
-            Escolha um momento ou viva os dois.
-            <br />
-            Encontre a combinação que faz sentido para você.
-          </p>
-        </div>
-        <div className="shop-tabs" role="tablist" aria-label="Escolha o ritual">
-          {tabIds.map((id) => (
-            <button
-              key={id}
-              role="tab"
-              id={`tab-${id}`}
-              aria-selected={active === id}
-              aria-controls="ritual-panel"
-              tabIndex={active === id ? 0 : -1}
-              onClick={() => setActive(id)}
-              onKeyDown={(e) => {
-                if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key))
-                  return;
-                e.preventDefault();
-                const index = tabIds.indexOf(active);
-                const next =
-                  e.key === "Home"
-                    ? tabIds[0]
-                    : e.key === "End"
-                      ? tabIds[tabIds.length - 1]
-                      : tabIds[
-                          (index +
-                            (e.key === "ArrowRight" ? 1 : -1) +
-                            tabIds.length) %
-                            tabIds.length
-                        ];
-                setActive(next);
-                document.getElementById(`tab-${next}`)?.focus();
-              }}
-            >
-              {id === "kit" ? (
-                <Leaf size={17} />
-              ) : id === "vital-rise" ? (
-                <Sun size={17} />
-              ) : (
-                <Moon size={17} />
-              )}
-              {products[id].name}
-            </button>
-          ))}
-        </div>
-        <div
-          role="tabpanel"
-          id="ritual-panel"
-          aria-labelledby={`tab-${active}`}
-          className={`shop-panel theme-${active}`}
-        >
-          <ProductImage product={product} priority={fullPage} />
-          <div className="shop-panel-content">
-            <p className="moment">{product.moment}</p>
-            <h3>{product.name}</h3>
-            <p>{product.description}</p>
-            <Link
-              className="text-link"
-              to={active === "kit" ? "/#rituais" : `/${active}`}
-            >
-              Conhecer a fórmula{active === "kit" ? " do kit" : ""}
-              <ArrowUpRight size={16} />
-            </Link>
-            <OfferSelector key={active} productId={active} compact />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function FAQ() {
   return (
     <section
@@ -449,25 +331,18 @@ function FAQ() {
       aria-labelledby="faq-title"
     >
       <div className="faq-heading">
-        <p className="section-kicker">Pode perguntar</p>
-        <h2 id="faq-title">
-          Cuidar também é<br />
-          entender.
-        </h2>
-        <p>
-          Algumas respostas para conhecer
-          <br />
-          melhor o seu próximo ritual.
-        </p>
+        <p className="section-kicker">Dúvidas frequentes</p>
+        <h2 id="faq-title">Antes de escolher.</h2>
+        <p>Respostas para conhecer melhor os produtos e o kit.</p>
       </div>
       <div className="faq-list">
-        {faqs.map(([q, a]) => (
-          <details key={q}>
+        {faqs.map(([question, answer]) => (
+          <details key={question}>
             <summary>
-              {q}
-              <ChevronDown size={18} />
+              {question}
+              <Plus size={17} />
             </summary>
-            <p>{a}</p>
+            <p>{answer}</p>
           </details>
         ))}
       </div>
@@ -478,7 +353,7 @@ function FAQ() {
 function Home() {
   return (
     <>
-      <PageMeta description="Conheça Vital Rise e Night Glow. Dois rituais Elunary, do amanhecer ao seu momento de pausa. Avulsos e kits com 1, 3 ou 5 opções." />
+      <PageMeta description="Vital Rise pela manhã e Night Glow à noite. Conheça a Elunary e escolha 1, 3 ou 5 unidades de cada produto ou do kit." />
       <BotanicalHero />
       <BotanicalIntro />
       <ProductRitual id="vital-rise" />
@@ -488,44 +363,19 @@ function Home() {
       <HomeKit>
         <OfferSelector productId="kit" />
       </HomeKit>
-      <BrandStory />
       <LifeMosaic />
       <FAQ />
+      <SupportPrompt />
     </>
   );
 }
 
-function IngredientTable({ product }: { product: Product }) {
-  return (
-    <div className="ingredient-table">
-      <table>
-        <caption>
-          Composição de {product.name}, conforme o rótulo de referência.
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Ingrediente</th>
-            <th scope="col">Quantidade por dose</th>
-          </tr>
-        </thead>
-        <tbody>
-          {product.ingredients.map(([name, dose]) => (
-            <tr key={name}>
-              <th scope="row">{name}</th>
-              <td>{dose}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function ProductPage({ id }: { id: ProductId }) {
+function ProductPage({ id }: { id: "vital-rise" | "night-glow" }) {
   const product = products[id];
   const [image, setImage] = useState(0);
-  const photo =
-    image === 0 ? product : products[id === "kit" ? "vital-rise" : "kit"];
+  const photos = [product, products.kit];
+  const other: "night-glow" | "vital-rise" =
+    id === "vital-rise" ? "night-glow" : "vital-rise";
   return (
     <>
       <PageMeta
@@ -535,8 +385,6 @@ function ProductPage({ id }: { id: ProductId }) {
       <div className="breadcrumb wrap">
         <Link to="/">Início</Link>
         <span>/</span>
-        <Link to="/loja">Rituais</Link>
-        <span>/</span>
         <span>{product.name}</span>
       </div>
       <section
@@ -544,31 +392,29 @@ function ProductPage({ id }: { id: ProductId }) {
         aria-labelledby="product-title"
       >
         <div className="product-gallery">
-          <ProductImage product={photo} priority />
+          <ProductImage product={photos[image]} priority />
           <div className="gallery-thumbs" aria-label="Imagens do produto">
-            {[product, products[id === "kit" ? "vital-rise" : "kit"]].map(
-              (p, i) => (
-                <button
-                  key={i}
-                  aria-label={`Ver imagem ${i + 1} de ${product.name}`}
-                  aria-pressed={image === i}
-                  onClick={() => setImage(i)}
-                >
-                  <img src={assetUrl(p.image)} alt="" width="100" height="75" />
-                </button>
-              ),
-            )}
+            {photos.map((photo, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={`Ver imagem ${index + 1} de ${product.name}`}
+                aria-pressed={image === index}
+                onClick={() => setImage(index)}
+              >
+                <img
+                  src={assetUrl(photo.image)}
+                  alt=""
+                  width="100"
+                  height="75"
+                />
+              </button>
+            ))}
           </div>
         </div>
         <div className="detail-copy">
           <p className="moment">
-            {id === "night-glow" ? (
-              <Moon size={18} />
-            ) : id === "vital-rise" ? (
-              <Sun size={18} />
-            ) : (
-              <Leaf size={18} />
-            )}
+            {id === "vital-rise" ? <Sun size={18} /> : <Moon size={18} />}
             {product.moment}
           </p>
           <h1 id="product-title">{product.name}</h1>
@@ -576,9 +422,7 @@ function ProductPage({ id }: { id: ProductId }) {
           <p>{product.description}</p>
           <div className="detail-facts">
             <span>{product.size}</span>
-            <span>
-              {id === "kit" ? "30 doses de cada" : "30 doses por pote"}
-            </span>
+            <span>30 doses por pote</span>
             {id === "vital-rise" && <span>Sabor laranja</span>}
           </div>
           <div id="escolher">
@@ -586,69 +430,33 @@ function ProductPage({ id }: { id: ProductId }) {
           </div>
         </div>
       </section>
-      {id !== "kit" && <IngredientGarden id={id} />}
+      <IngredientGarden id={id} />
       <section
         className="product-information wrap section"
         aria-labelledby="information-title"
       >
         <div>
-          <p className="section-kicker">Conheça o seu cuidado</p>
-          <h2 id="information-title">
-            Clareza em
-            <br />
-            cada escolha.
-          </h2>
-          <p>Informações para você conhecer o que faz parte do seu ritual.</p>
+          <p className="section-kicker">No dia a dia</p>
+          <h2 id="information-title">Como usar.</h2>
+          <p>
+            Consulte as orientações do rótulo e do profissional que acompanha
+            você.
+          </p>
         </div>
         <div className="information-accordions">
           <details open>
             <summary>
-              Como preparar
-              <ChevronDown size={18} />
+              Preparo e consumo
+              <Plus size={17} />
             </summary>
             <div className="details-content">
-              {id === "kit" ? (
-                <>
-                  <h3>Pela manhã · Vital Rise</h3>
-                  <p>{products["vital-rise"].preparation}</p>
-                  <h3>À noite · Night Glow</h3>
-                  <p>{products["night-glow"].preparation}</p>
-                </>
-              ) : (
-                <p>{product.preparation}</p>
-              )}
+              <p>{product.preparation}</p>
             </div>
           </details>
-          {id === "kit" ? (
-            <>
-              <details>
-                <summary>
-                  Composição · Vital Rise
-                  <ChevronDown size={18} />
-                </summary>
-                <IngredientTable product={products["vital-rise"]} />
-              </details>
-              <details>
-                <summary>
-                  Composição · Night Glow
-                  <ChevronDown size={18} />
-                </summary>
-                <IngredientTable product={products["night-glow"]} />
-              </details>
-            </>
-          ) : (
-            <details>
-              <summary>
-                Composição completa
-                <ChevronDown size={18} />
-              </summary>
-              <IngredientTable product={product} />
-            </details>
-          )}
           <details>
             <summary>
               Conservação e cuidados
-              <ChevronDown size={18} />
+              <Plus size={17} />
             </summary>
             <div className="details-content">
               <p>
@@ -658,10 +466,6 @@ function ProductPage({ id }: { id: ProductId }) {
                 Não exceder a recomendação diária de consumo indicada na
                 embalagem. Este produto não é um medicamento.
               </p>
-              <p>
-                Use conforme a orientação profissional e as informações da
-                embalagem que acompanha o produto.
-              </p>
             </div>
           </details>
         </div>
@@ -669,40 +473,38 @@ function ProductPage({ id }: { id: ProductId }) {
       <section className="related section">
         <div className="wrap">
           <div className="section-heading">
-            <h2>O cuidado continua.</h2>
-            <Link to="/loja" className="text-link">
-              Ver todos os rituais
-              <ArrowUpRight size={17} />
-            </Link>
+            <h2>Conheça também.</h2>
           </div>
           <div className="related-grid">
-            {(Object.keys(products) as ProductId[])
-              .filter((key) => key !== id)
-              .map((key) => (
-                <Link
-                  to={key === "kit" ? "/#rituais" : `/${key}`}
-                  className="related-card"
-                  key={key}
-                >
-                  <img
-                    src={assetUrl(products[key].image)}
-                    alt={products[key].imageAlt}
-                    width="600"
-                    height="400"
-                    loading="lazy"
-                  />
+            {[other, "kit" as const].map((key) => (
+              <Link
+                to={key === "kit" ? "/#rituais" : `/${key}`}
+                className="related-card"
+                key={key}
+              >
+                <img
+                  src={assetUrl(products[key].image)}
+                  alt={products[key].imageAlt}
+                  width="600"
+                  height="400"
+                  loading="lazy"
+                />
+                <div>
                   <div>
-                    <span>
-                      <h3>{products[key].name}</h3>
-                      <p>{products[key].moment}</p>
-                    </span>
-                    <ArrowUpRight size={23} />
+                    <h3>{products[key].name}</h3>
+                    <p>
+                      {key === "kit"
+                        ? "Vital Rise e Night Glow juntos."
+                        : products[key].moment}
+                    </p>
                   </div>
-                </Link>
-              ))}
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
+      <SupportPrompt />
       <div className="mobile-product-bar">
         <span>
           {product.name}
@@ -710,94 +512,9 @@ function ProductPage({ id }: { id: ProductId }) {
         </span>
         <a href="#escolher" className="button">
           Ver opções
-          <ArrowRight size={16} />
         </a>
       </div>
     </>
-  );
-}
-
-function Support() {
-  return (
-    <article className="text-page wrap section">
-      <PageMeta
-        title="Informações e cuidado | Elunary"
-        description="Informações dos rótulos Elunary, conservação e cuidados com os produtos."
-      />
-      <p className="section-kicker">Informações e cuidado</p>
-      <h1>
-        Estamos do seu lado
-        <br />
-        em cada escolha.
-      </h1>
-      <p>
-        Conhecer o seu produto também faz parte do cuidado. Consulte a
-        composição, o modo de uso e as orientações nas páginas dos nossos
-        rituais.
-      </p>
-      <h2>Antes de começar</h2>
-      <p>
-        Leve a composição ao profissional que acompanha você. Siga as
-        orientações da embalagem e não exceda a recomendação diária de consumo.
-      </p>
-      <h2>Sobre o lançamento</h2>
-      <p>
-        As vendas ainda não estão disponíveis. Os preços e as condições de
-        compra serão apresentados no lançamento.
-      </p>
-      <h2>Informações de produção</h2>
-      <p>
-        Conforme os rótulos de referência: Farmácia de Manipulação, Rua Caju,
-        22, loja 03, Porto Alegre/RS. CNPJ 03.002.672/0005-58. Farmacêutica
-        responsável: Sandra R. S. Rocha, CRF/RS 17054.
-      </p>
-      <p>
-        Telefone do fabricante indicado nos rótulos:{" "}
-        <a href="tel:+555130760101">(51) 3076-0101</a>.
-      </p>
-      <Link to="/loja" className="button">
-        Conhecer os rituais
-        <ArrowRight size={18} />
-      </Link>
-    </article>
-  );
-}
-
-function Privacy() {
-  return (
-    <article className="text-page wrap section">
-      <PageMeta
-        title="Privacidade | Elunary"
-        description="Como esta versão do site Elunary trata os seus dados."
-      />
-      <p className="section-kicker">Privacidade</p>
-      <h1>
-        O cuidado começa
-        <br />
-        com respeito.
-      </h1>
-      <p>
-        Esta versão do site apresenta a marca e seus produtos. Não possui
-        cadastro, formulário de contato ou pagamento e não coleta nome, e-mail
-        ou dados de cartão.
-      </p>
-      <h2>Navegação</h2>
-      <p>
-        O site não utiliza cookies de publicidade, ferramentas de análise ou
-        rastreadores de terceiros. As fontes e imagens são servidas junto com o
-        próprio site.
-      </p>
-      <h2>Quando as compras estiverem disponíveis</h2>
-      <p>
-        As informações de privacidade serão atualizadas para descrever o
-        processamento de pedidos e os serviços de pagamento utilizados. Você
-        poderá consultar essas condições antes de comprar.
-      </p>
-      <Link to="/" className="text-link">
-        Voltar para a Elunary
-        <ArrowRight size={17} />
-      </Link>
-    </article>
   );
 }
 
@@ -806,17 +523,12 @@ function NotFound() {
     <div className="not-found wrap section">
       <PageMeta
         title="Página não encontrada | Elunary"
-        description="Volte para a Elunary e encontre o seu ritual."
+        description="Volte para a Elunary e conheça os produtos."
       />
-      <Leaf size={45} strokeWidth={1} />
-      <p>Essa página não está por aqui.</p>
-      <h1>
-        Vamos encontrar
-        <br />o seu caminho?
-      </h1>
+      <Leaf size={40} strokeWidth={1} />
+      <h1>Esta página não está por aqui.</h1>
       <Link to="/" className="button">
         Voltar ao início
-        <ArrowRight size={18} />
       </Link>
     </div>
   );
@@ -839,24 +551,26 @@ export function App() {
             element={<ProductPage key="night-glow" id="night-glow" />}
           />
           <Route
-            path="/kit-dia-e-noite"
-            element={<Navigate to="/#rituais" replace />}
-          />
-          <Route
-            path="/loja"
+            path="/sac"
             element={
               <>
                 <PageMeta
-                  title="Escolha seu ritual | Elunary"
-                  description="Conheça Vital Rise e Night Glow nas opções de 1, 3 e 5 unidades. O Kit Dia & Noite está na homepage."
+                  title="SAC e atendimento | Elunary"
+                  description="Fale com a equipe Elunary. Abra um chamado sobre produtos, pedidos, entregas ou trocas e escolha como receber a resposta."
                 />
-                <RitualShop fullPage />
-                <FAQ />
+                <SupportPage />
               </>
             }
           />
-          <Route path="/sac" element={<Support />} />
-          <Route path="/privacidade" element={<Privacy />} />
+          <Route
+            path="/kit-dia-e-noite"
+            element={<Navigate to="/#rituais" replace />}
+          />
+          <Route path="/loja" element={<Navigate to="/#produtos" replace />} />
+          <Route
+            path="/privacidade"
+            element={<Navigate to="/sac#privacidade" replace />}
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

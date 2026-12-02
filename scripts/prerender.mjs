@@ -60,12 +60,18 @@ try {
     `Pré-renderizadas ${pages.length} páginas com conteúdo e metadados próprios.`,
   );
   await writeFile("dist/.nojekyll", "");
-  // Endereços antigos do kit encaminham para a oferta na homepage.
-  const kitHome = `${basePath}/#rituais`;
-  const kitRedirect = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${kitHome}"><title>Kit Dia & Noite | Elunary</title><link rel="canonical" href="${kitHome}"></head><body><a href="${kitHome}">Conheça o kit na homepage</a></body></html>`;
-  await mkdir("dist/kit-dia-e-noite", { recursive: true });
-  await writeFile("dist/kit-dia-e-noite/index.html", kitRedirect);
-  await writeFile("dist/kit-dia-e-noite.html", kitRedirect);
+  // Preserva endereços publicados sem criar novas páginas de conteúdo.
+  for (const [route, destination] of [
+    ["kit-dia-e-noite", "/#rituais"],
+    ["loja", "/#produtos"],
+    ["privacidade", "/sac#privacidade"],
+  ]) {
+    const target = `${basePath}${destination}`;
+    const redirect = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${target}"><title>Elunary</title><link rel="canonical" href="${target}"></head><body><a href="${target}">Continuar na Elunary</a></body></html>`;
+    await mkdir(`dist/${route}`, { recursive: true });
+    await writeFile(`dist/${route}/index.html`, redirect);
+    await writeFile(`dist/${route}.html`, redirect);
+  }
 } finally {
   await server.close();
 }

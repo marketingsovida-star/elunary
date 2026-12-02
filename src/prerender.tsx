@@ -18,21 +18,10 @@ export const pages = [
     description: `${products[id].title} ${products[id].description}`,
   })),
   {
-    path: "/loja",
-    title: "Escolha seu ritual | Elunary",
-    description:
-      "Vital Rise, Night Glow e Kit Dia & Noite. Conheça as opções de 1, 3 e 5 unidades ou kits Elunary.",
-  },
-  {
     path: "/sac",
-    title: "Informações e cuidado | Elunary",
+    title: "SAC e atendimento | Elunary",
     description:
-      "Informações dos rótulos Elunary, conservação e cuidados com os produtos.",
-  },
-  {
-    path: "/privacidade",
-    title: "Privacidade | Elunary",
-    description: "Como esta versão do site Elunary trata os seus dados.",
+      "Fale com a equipe Elunary sobre produtos, pedidos, entregas ou trocas.",
   },
   {
     path: "/404",
