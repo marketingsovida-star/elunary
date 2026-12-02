@@ -41,7 +41,7 @@ try {
       )
       .replace(
         "</head>",
-        `<meta property="og:title" content="${escape(page.title)}" /><meta property="og:description" content="${escape(page.description)}" /><meta property="og:type" content="website" /><meta property="og:image" content="${basePath}/images/kit.webp" /><meta name="twitter:card" content="summary_large_image" />${page.path === "/404" ? '<meta name="robots" content="noindex" />' : ""}</head>`,
+        `<meta property="og:title" content="${escape(page.title)}" /><meta property="og:description" content="${escape(page.description)}" /><meta property="og:type" content="website" /><meta property="og:image" content="${basePath}/images/hero-garden-v2.webp" /><meta name="twitter:card" content="summary_large_image" />${page.path === "/404" ? '<meta name="robots" content="noindex" />' : ""}</head>`,
       );
     html = html.replace("</head>", `${imageHints.join("")}</head>`);
     const output =
@@ -60,6 +60,12 @@ try {
     `Pré-renderizadas ${pages.length} páginas com conteúdo e metadados próprios.`,
   );
   await writeFile("dist/.nojekyll", "");
+  // Endereços antigos do kit encaminham para a oferta na homepage.
+  const kitHome = `${basePath}/#rituais`;
+  const kitRedirect = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${kitHome}"><title>Kit Dia & Noite | Elunary</title><link rel="canonical" href="${kitHome}"></head><body><a href="${kitHome}">Conheça o kit na homepage</a></body></html>`;
+  await mkdir("dist/kit-dia-e-noite", { recursive: true });
+  await writeFile("dist/kit-dia-e-noite/index.html", kitRedirect);
+  await writeFile("dist/kit-dia-e-noite.html", kitRedirect);
 } finally {
   await server.close();
 }

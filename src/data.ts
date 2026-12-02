@@ -89,9 +89,9 @@ export const products: Record<ProductId, Product> = {
     title: "Um cuidado que acompanha o seu dia.",
     description:
       "Vital Rise pela manhã. Night Glow à noite. As duas fórmulas Elunary juntas, em um kit que respeita cada momento da sua rotina.",
-    image: "/images/kit.webp",
+    image: "/images/hero-garden-v2.webp",
     imageAlt:
-      "Mockup conceitual dos potes Night Glow e Vital Rise juntos, sobre uma base de pedra com folhas ao fundo",
+      "Mockup conceitual de Night Glow e Vital Rise juntos, em um jardim iluminado sobre uma base de pedra",
     size: "90 g + 150 g",
     preparation:
       "Siga o modo de uso de cada produto e a orientação do profissional que acompanha você.",

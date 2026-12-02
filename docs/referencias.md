@@ -27,8 +27,12 @@ Consultadas em 2 de dezembro de 2026.
 1. Os mockups são os conceituais do MIV, autorizados como provisórios pelo usuário. O Vital Rise aparece com 300 g na imagem antiga, mas o rótulo atual indica 90 g. O texto do site usa 90 g; as imagens têm uma legenda informando que a embalagem está em atualização.
 2. Fórmulas e rótulos são referências em preparação; confirmar suas versões finais antes do lançamento.
 3. Preços e links de pagamento das nove ofertas não foram fornecidos. As vendas permanecem desativadas até a configuração válida de cada oferta.
-4. Canais comerciais, CNPJ da marca, prazo de entrega, política de troca, desconto, frete e domínio publicado não foram confirmados. Não se criaram dados comerciais para preencher essas lacunas.
+4. Canais comerciais, CNPJ da marca, prazo de entrega, política de troca, desconto e frete não foram confirmados. Não se criaram dados comerciais para preencher essas lacunas.
 
 ## Troca das imagens
 
-Substituir `public/images/kit.webp`, `vital-rise.webp` e `night-glow.webp`. Manter a proporção visual ou ajustar `object-position` nos seletores correspondentes de `src/styles.css`. Remover a legenda de imagem ilustrativa em `IllustrativeNote` quando as embalagens finais estiverem aprovadas.
+Substituir `public/images/hero-garden-v2.webp`, `vital-rise.webp` e `night-glow.webp`. A abertura e a oferta do kit usam o novo cenário botânico, enquanto os produtos avulsos ainda usam as imagens do MIV. Manter a proporção visual ou ajustar `object-position` nos seletores correspondentes de `src/design.css`. Remover a legenda de imagem ilustrativa em `IllustrativeNote` quando as embalagens finais estiverem aprovadas.
+
+## Redesenho
+
+O novo cenário da abertura e as fotografias botânicas de cúrcuma, melissa, passiflora e café verde são ilustrações fotográficas produzidas com ImageGen. A direção e os prompts estão em `redesenho.md`. As quantidades apresentadas nos cartões dos ingredientes foram mantidas de acordo com os rótulos.

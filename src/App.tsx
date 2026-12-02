@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,7 +15,6 @@ import {
   Leaf,
   Menu,
   Moon,
-  ShoppingBag,
   Sun,
   X,
 } from "lucide-react";
@@ -23,6 +29,16 @@ import {
 } from "./commerce";
 import { faqs, products, type Product } from "./data";
 import { assetUrl } from "./paths";
+import {
+  BotanicalHero,
+  BotanicalIntro,
+  ProductRitual,
+  IngredientGarden,
+  HomeKit,
+  BrandStory,
+  LifeMosaic,
+  Petal,
+} from "./brand-experience";
 
 const brandTitle = "Elunary — Dar luz ao que a vida precisa.";
 
@@ -63,7 +79,8 @@ function PageMeta({
     });
     update('meta[property="og:image"]', {
       property: "og:image",
-      content: new URL(assetUrl("/images/kit.webp"), location.origin).href,
+      content: new URL(assetUrl("/images/hero-garden-v2.webp"), location.origin)
+        .href,
     });
   }, [title, description]);
   return null;
@@ -103,7 +120,7 @@ function Header() {
     <>
       <NavLink to="/vital-rise">Vital Rise</NavLink>
       <NavLink to="/night-glow">Night Glow</NavLink>
-      <NavLink to="/kit-dia-e-noite">Kit Dia & Noite</NavLink>
+      <Link to="/#rituais">Kit Dia & Noite</Link>
       <Link to="/#essencia">A Elunary</Link>
     </>
   );
@@ -131,7 +148,7 @@ function Header() {
           <div className="header-actions">
             <Link to="/loja" className="shop-link">
               <span>Escolher meu ritual</span>
-              <ShoppingBag size={19} strokeWidth={1.5} />
+              <ArrowUpRight size={15} />
             </Link>
             <button
               ref={menuButton}
@@ -180,7 +197,7 @@ function Footer() {
           <p>Seu cuidado</p>
           <Link to="/vital-rise">Vital Rise</Link>
           <Link to="/night-glow">Night Glow</Link>
-          <Link to="/kit-dia-e-noite">Kit Dia & Noite</Link>
+          <Link to="/#rituais">Kit Dia & Noite</Link>
           <Link to="/loja">Todos os rituais</Link>
         </nav>
         <nav aria-label="Informações">
@@ -221,7 +238,7 @@ function ProductImage({
   priority?: boolean;
 }) {
   return (
-    <figure className={`product-figure ${className}`}>
+    <figure className={`product-figure ${className}`} data-product={product.id}>
       <img
         src={assetUrl(product.image)}
         alt={product.imageAlt}
@@ -312,7 +329,7 @@ function OfferSelector({
       ) : (
         <button className="button purchase-button" disabled>
           Vendas em breve
-          <ShoppingBag size={17} />
+          <Petal />
         </button>
       )}
       <p className="offer-help">
@@ -332,9 +349,9 @@ function OfferSelector({
 }
 
 function RitualShop({ fullPage = false }: { fullPage?: boolean }) {
-  const [active, setActive] = useState<ProductId>("kit");
+  const [active, setActive] = useState<ProductId>("vital-rise");
   const product = products[active];
-  const tabIds: ProductId[] = ["kit", "vital-rise", "night-glow"];
+  const tabIds: ProductId[] = ["vital-rise", "night-glow"];
   return (
     <section
       id="rituais"
@@ -376,9 +393,12 @@ function RitualShop({ fullPage = false }: { fullPage?: boolean }) {
                   e.key === "Home"
                     ? tabIds[0]
                     : e.key === "End"
-                      ? tabIds[2]
+                      ? tabIds[tabIds.length - 1]
                       : tabIds[
-                          (index + (e.key === "ArrowRight" ? 1 : -1) + 3) % 3
+                          (index +
+                            (e.key === "ArrowRight" ? 1 : -1) +
+                            tabIds.length) %
+                            tabIds.length
                         ];
                 setActive(next);
                 document.getElementById(`tab-${next}`)?.focus();
@@ -408,7 +428,7 @@ function RitualShop({ fullPage = false }: { fullPage?: boolean }) {
             <p>{product.description}</p>
             <Link
               className="text-link"
-              to={active === "kit" ? "/kit-dia-e-noite" : `/${active}`}
+              to={active === "kit" ? "/#rituais" : `/${active}`}
             >
               Conhecer a fórmula{active === "kit" ? " do kit" : ""}
               <ArrowUpRight size={16} />
@@ -459,204 +479,17 @@ function Home() {
   return (
     <>
       <PageMeta description="Conheça Vital Rise e Night Glow. Dois rituais Elunary, do amanhecer ao seu momento de pausa. Avulsos e kits com 1, 3 ou 5 opções." />
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <div className="hero-copy-inner">
-            <p className="hero-moment">
-              <Sun size={16} strokeWidth={1.2} />
-              Do amanhecer ao anoitecer
-              <Moon size={14} strokeWidth={1.2} />
-            </p>
-            <h1 id="hero-title">
-              Dar luz ao que
-              <br />a vida precisa.
-            </h1>
-            <p className="hero-description">
-              O cuidado tem o seu tempo.
-              <br />
-              Dois rituais para acompanhar o seu.
-            </p>
-            <Link to="/#rituais" className="button">
-              Conheça os rituais
-              <ArrowRight size={18} />
-            </Link>
-            <div className="hero-products">
-              <Link to="/vital-rise">
-                <Sun size={15} />
-                Vital Rise
-              </Link>
-              <span aria-hidden="true" />
-              <Link to="/night-glow">
-                <Moon size={14} />
-                Night Glow
-              </Link>
-            </div>
-          </div>
-          <span className="hero-caption">
-            Luz e natureza. A mesma essência.
-          </span>
-        </div>
-        <div className="hero-photo">
-          <ProductImage product={products.kit} priority />
-          <span className="photo-label">Vital Rise + Night Glow</span>
-        </div>
-      </section>
-      <div className="rhythm-strip">
-        <span>
-          <Sun size={19} strokeWidth={1.3} />
-          Um ritual para começar
-        </span>
-        <span className="strip-line" aria-hidden="true" />
-        <img
-          src={assetUrl("/brand/symbol.svg")}
-          alt=""
-          width="29"
-          height="32"
-        />
-        <span className="strip-line" aria-hidden="true" />
-        <span>
-          <Moon size={18} strokeWidth={1.3} />
-          Um ritual para desacelerar
-        </span>
-      </div>
-      <section className="introduction section wrap">
-        <p className="section-kicker">Dois momentos. O mesmo cuidado.</p>
-        <h2>
-          A vida tem muitos ritmos.
-          <br />O cuidado acompanha.
-        </h2>
-        <p>
-          Há um tempo para colocar os planos em movimento.
-          <br className="desktop-break" /> E outro para fazer uma pausa. A
-          Elunary nasce desse olhar:
-          <br className="desktop-break" /> perceber o que cada momento da vida
-          pede.
-        </p>
-      </section>
-      <section className="product-story day-story" aria-labelledby="day-title">
-        <ProductImage product={products["vital-rise"]} />
-        <div className="story-copy">
-          <p className="moment">
-            <Sun size={19} strokeWidth={1.3} />
-            Seu ritual da manhã
-          </p>
-          <h2 id="day-title">
-            Mais disposição
-            <br />
-            para o que
-            <br />o dia pede.
-          </h2>
-          <p>
-            O dia ganha outra força quando você entra nele por inteiro. Vital
-            Rise: energia para dar vida aos seus planos.
-          </p>
-          <div className="product-facts">
-            <span>Vital Rise</span>
-            <span>90 g</span>
-            <span>30 doses</span>
-          </div>
-          <Link to="/vital-rise" className="button">
-            Conhecer Vital Rise
-            <ArrowUpRight size={18} />
-          </Link>
-        </div>
-      </section>
-      <section
-        className="product-story night-story"
-        aria-labelledby="night-title"
-      >
-        <div className="story-copy">
-          <p className="moment">
-            <Moon size={19} strokeWidth={1.3} />
-            Seu ritual da noite
-          </p>
-          <h2 id="night-title">
-            Quando o mundo
-            <br />
-            baixa o volume,
-            <br />
-            escute você.
-          </h2>
-          <p>
-            Seu ritual para noites mais tranquilas. Night Glow: deixe a calma
-            encontrar você.
-          </p>
-          <div className="product-facts">
-            <span>Night Glow</span>
-            <span>150 g</span>
-            <span>30 doses</span>
-          </div>
-          <Link to="/night-glow" className="button button-light">
-            Conhecer Night Glow
-            <ArrowUpRight size={18} />
-          </Link>
-        </div>
-        <ProductImage product={products["night-glow"]} />
-      </section>
-      <section
-        id="essencia"
-        className="brand-story section wrap"
-        aria-labelledby="brand-title"
-      >
-        <div className="botanical-frame">
-          <img
-            src={assetUrl("/images/botanical.webp")}
-            alt="Folhas verdes encontram a luz em uma arquitetura de tons marfim"
-            width="750"
-            height="1100"
-            loading="lazy"
-          />
-        </div>
-        <div className="brand-story-copy">
-          <img
-            className="brand-symbol"
-            src={assetUrl("/brand/symbol.svg")}
-            width="49"
-            height="55"
-            alt=""
-          />
-          <p className="section-kicker">A essência Elunary</p>
-          <h2 id="brand-title">
-            Entre luz
-            <br />e natureza,
-            <br />o seu cuidado.
-          </h2>
-          <p>
-            Elunary contém lunary: palavra ligada à Lua e também nome de uma
-            planta. É desse encontro que nasce a nossa forma de olhar para você.
-          </p>
-          <p>
-            Perceber necessidades diferentes e responder com conhecimento e
-            sensibilidade. Cada solução tem sua forma. O cuidado mantém a mesma
-            essência.
-          </p>
-          <Link to="/#rituais" className="text-link">
-            Encontre o seu ritual
-            <ArrowUpRight size={17} />
-          </Link>
-        </div>
-      </section>
-      <RitualShop />
-      <section className="life-banner" aria-labelledby="life-title">
-        <img
-          src={assetUrl("/images/lifestyle.webp")}
-          alt="Um momento de pausa em um jardim banhado pela luz"
-          width="1600"
-          height="900"
-          loading="lazy"
-        />
-        <div className="life-banner-copy">
-          <p>Elunary, na vida real.</p>
-          <h2 id="life-title">
-            A vida tem muitas formas.
-            <br />O cuidado também.
-          </h2>
-          <Link to="/loja" className="button button-light">
-            Escolher meu ritual
-            <ArrowUpRight size={18} />
-          </Link>
-        </div>
-      </section>
+      <BotanicalHero />
+      <BotanicalIntro />
+      <ProductRitual id="vital-rise" />
+      <IngredientGarden id="vital-rise" />
+      <ProductRitual id="night-glow" />
+      <IngredientGarden id="night-glow" />
+      <HomeKit>
+        <OfferSelector productId="kit" />
+      </HomeKit>
+      <BrandStory />
+      <LifeMosaic />
       <FAQ />
     </>
   );
@@ -753,6 +586,7 @@ function ProductPage({ id }: { id: ProductId }) {
           </div>
         </div>
       </section>
+      {id !== "kit" && <IngredientGarden id={id} />}
       <section
         className="product-information wrap section"
         aria-labelledby="information-title"
@@ -846,7 +680,7 @@ function ProductPage({ id }: { id: ProductId }) {
               .filter((key) => key !== id)
               .map((key) => (
                 <Link
-                  to={key === "kit" ? "/kit-dia-e-noite" : `/${key}`}
+                  to={key === "kit" ? "/#rituais" : `/${key}`}
                   className="related-card"
                   key={key}
                 >
@@ -1006,7 +840,7 @@ export function App() {
           />
           <Route
             path="/kit-dia-e-noite"
-            element={<ProductPage key="kit" id="kit" />}
+            element={<Navigate to="/#rituais" replace />}
           />
           <Route
             path="/loja"
@@ -1014,7 +848,7 @@ export function App() {
               <>
                 <PageMeta
                   title="Escolha seu ritual | Elunary"
-                  description="Vital Rise, Night Glow e Kit Dia & Noite. Conheça as opções de 1, 3 e 5 unidades ou kits Elunary."
+                  description="Conheça Vital Rise e Night Glow nas opções de 1, 3 e 5 unidades. O Kit Dia & Noite está na homepage."
                 />
                 <RitualShop fullPage />
                 <FAQ />

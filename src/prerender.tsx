@@ -12,8 +12,8 @@ export const pages = [
     title: "Elunary — Dar luz ao que a vida precisa.",
     description: homeDescription,
   },
-  ...(["vital-rise", "night-glow", "kit"] as const).map((id) => ({
-    path: id === "kit" ? "/kit-dia-e-noite" : `/${id}`,
+  ...(["vital-rise", "night-glow"] as const).map((id) => ({
+    path: `/${id}`,
     title: `${products[id].name} | Elunary`,
     description: `${products[id].title} ${products[id].description}`,
   })),

@@ -23,7 +23,7 @@ npm run build
 npm run preview
 ```
 
-O build confere os tipos, compila o site e pré-renderiza oito páginas HTML, incluindo a página 404. As rotas têm arquivos `.html` e diretórios com `index.html` para compatibilidade com URLs limpas. Conteúdo e metadados das páginas ficam disponíveis antes do JavaScript carregar. As fontes e imagens são locais, sem dependência de URLs temporárias do Drive.
+O build confere os tipos, compila o site e pré-renderiza sete páginas HTML, incluindo a página 404. As rotas têm arquivos `.html` e diretórios com `index.html` para compatibilidade com URLs limpas. Conteúdo e metadados das páginas ficam disponíveis antes do JavaScript carregar. As fontes e imagens são locais, sem dependência de URLs temporárias do Drive.
 
 Build e três testes de lógica comercial passaram. Verificação de navegador em produção: nove combinações, compra bloqueada sem preço/checkout, menu móvel e Escape, galeria, composições, FAQ e abas com teclado. Conferidas larguras de 320, 390, 768, 1024 e 1440 px, sem overflow horizontal e sem erros de execução ou hidratação. O GitHub Actions repete testes e build a cada alteração.
 
@@ -31,8 +31,8 @@ Build e três testes de lógica comercial passaram. Verificação de navegador e
 
 - `/`: apresentação da marca, produtos, essência, escolha dos rituais e perguntas frequentes.
 - `/vital-rise` e `/night-glow`: informações do produto, composição, modo de uso e ofertas.
-- `/kit-dia-e-noite`: kit com os dois produtos e as duas composições.
-- `/loja`: seletor de todos os produtos e quantidades.
+- `/#rituais`: oferta do Kit Dia & Noite integrada à homepage; `/kit-dia-e-noite` redireciona para essa seção.
+- `/loja`: seletor dos dois produtos avulsos e suas quantidades.
 - `/sac`: informações dos rótulos e produção.
 - `/privacidade`: tratamento de dados da versão atual, sem formulários ou rastreamento.
 
@@ -63,6 +63,9 @@ Não há preços, descontos, avaliações, frete, garantias ou depoimentos fict�
 - Logotipos SVG oficiais em `public/brand/`.
 - Fontes WOFF2 e suas licenças OFL em `public/fonts/`.
 - Fotografias conceituais do kit, produtos e marca em `public/images/`, otimizadas para WebP.
+- Novo cenário botânico, seis imagens de ingredientes, formas orgânicas, seleção de cenas e movimento com redução opcional.
+- Kit apenas na homepage, sem carrinho ou botão de sacola.
+- Direção visual, origem das imagens e prompts em `docs/redesenho.md`.
 - Composições e preparações dos rótulos estão em `src/data.ts`.
 - Ver `docs/referencias.md` para a origem e as pendências de conteúdo.
 
