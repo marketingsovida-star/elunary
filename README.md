@@ -2,6 +2,8 @@
 
 Site da marca Elunary, desenvolvido para a conta GitHub `marketingsovida-star` (marketing.sovida). React 19, TypeScript e Vite. A organização dos rituais e ofertas parte dos sites Aora e Duet; a identidade é a do MIV Elunary.
 
+Site: [marketingsovida-star.github.io/elunary](https://marketingsovida-star.github.io/elunary/).
+
 ![Prévia da página inicial](docs/preview-desktop.webp)
 
 ## Desenvolvimento
