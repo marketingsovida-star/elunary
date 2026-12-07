@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { Moon, Sun, MilkOff, WheatOff } from "lucide-react";
 import { products } from "./data";
@@ -150,6 +150,7 @@ export function BotanicalHero() {
           height={ritual === "kit" ? 1024 : 1402}
           fetchPriority="high"
         />
+        <CurvedEdge className="hero-photo-wave" />
       </div>
       <div className="hero-content wrap">
         <div className="hero-text">
@@ -173,14 +174,13 @@ export function BotanicalHero() {
             <Link to={active.link} className="button">
               {active.cta}
             </Link>
-            <a
-              href={ritual === "kit" ? "#produtos" : `#ingredients-${ritual}`}
-              className="hero-secondary"
-            >
-              {ritual === "kit"
-                ? "Conhecer as fórmulas"
-                : "Conhecer a composição"}
-            </a>
+            {ritual === "kit" ? (
+              <a href="#produtos" className="hero-secondary">
+                Conhecer as fórmulas
+              </a>
+            ) : (
+              <CompositionButton id={ritual} />
+            )}
           </div>
         </div>
       </div>
@@ -219,29 +219,75 @@ export function BotanicalHero() {
   );
 }
 
-export function BotanicalIntro() {
+export function ProductCollection() {
   return (
-    <section className="botanical-intro" id="produtos">
-      <BotanicalSprig className="intro-sprig" />
-      <div className="wrap">
-        <p className="section-kicker">Elunary</p>
-        <h2>Seu dia, em dois momentos.</h2>
-        <p>Conheça as fórmulas para a sua manhã e a sua noite.</p>
-        <div className="intro-moments">
-          <a href="#ritual-manha">
-            <Sun size={20} strokeWidth={1.2} />
-            <span>
-              Vital Rise<small>Pela manhã</small>
-            </span>
-          </a>
-          <span className="intro-connecting-line" />
-          <a href="#ritual-noite">
-            <Moon size={19} strokeWidth={1.2} />
-            <span>
-              Night Glow<small>Antes de deitar</small>
-            </span>
-          </a>
-        </div>
+    <section
+      className="formula-collection wrap"
+      id="produtos"
+      aria-labelledby="collection-title"
+    >
+      <header className="collection-heading">
+        <h2 id="collection-title">Seu dia, em dois momentos.</h2>
+        <p>
+          Uma fórmula para a manhã.
+          <br /> Outra para o seu momento antes de deitar.
+        </p>
+      </header>
+      <div className="formula-pair">
+        {(["vital-rise", "night-glow"] as const).map((id) => {
+          const product = products[id];
+          const day = id === "vital-rise";
+          return (
+            <article
+              className={`formula-card ${day ? "formula-card--day" : "formula-card--night"}`}
+              id={day ? "ritual-manha" : "ritual-noite"}
+              key={id}
+              aria-labelledby={`${id}-story`}
+            >
+              <Link
+                to={`/${id}`}
+                className="formula-card-photo"
+                aria-label={`Conhecer ${product.name}`}
+              >
+                <img
+                  src={assetUrl(product.image)}
+                  alt={product.imageAlt}
+                  width="1122"
+                  height="1402"
+                  loading="lazy"
+                />
+              </Link>
+              <div className="formula-card-copy">
+                <div className="formula-card-moment">
+                  <span>
+                    {day ? (
+                      <Sun size={18} strokeWidth={1.3} />
+                    ) : (
+                      <Moon size={18} strokeWidth={1.3} />
+                    )}
+                    {day ? "Pela manhã" : "Antes de deitar"}
+                  </span>
+                  <span>{product.size} · 30 doses</span>
+                </div>
+                <h3 id={`${id}-story`}>{product.name}</h3>
+                <p className="formula-card-tagline">{product.title}</p>
+                <div className="formula-card-preparation">
+                  <span>Sabor natural de {product.flavor?.toLowerCase()}</span>
+                  <span>{product.dose} em 100 ml de água</span>
+                </div>
+                <div className="formula-card-bottom">
+                  <ProductStandards />
+                  <Link
+                    to={`/${id}`}
+                    className={`button ${day ? "" : "button-light"}`}
+                  >
+                    Adquirir {product.name}
+                  </Link>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
@@ -290,7 +336,13 @@ export const ingredientStories = {
   ],
 };
 
-export function IngredientGarden({ id }: { id: RitualId }) {
+export function IngredientGarden({
+  id,
+  showHeading = true,
+}: {
+  id: RitualId;
+  showHeading?: boolean;
+}) {
   const track = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(0);
   const items = ingredientStories[id];
@@ -308,24 +360,31 @@ export function IngredientGarden({ id }: { id: RitualId }) {
   return (
     <section
       className={`ingredient-garden ingredient-garden--${id}`}
-      aria-labelledby={`ingredients-${id}`}
+      aria-labelledby={showHeading ? `ingredients-${id}` : undefined}
+      aria-label={
+        showHeading
+          ? undefined
+          : `Seleção de ingredientes de ${products[id].name}`
+      }
     >
       <div className="wrap">
-        <div className="ingredient-heading">
-          <div>
-            <p className="section-kicker">Um olhar mais de perto</p>
-            <h2 id={`ingredients-${id}`}>
-              {id === "vital-rise"
-                ? "A natureza dá o tom."
-                : "Delicadeza em cada escolha."}
-            </h2>
+        {showHeading && (
+          <div className="ingredient-heading">
+            <div>
+              <p className="section-kicker">Um olhar mais de perto</p>
+              <h2 id={`ingredients-${id}`}>
+                {id === "vital-rise"
+                  ? "A natureza dá o tom."
+                  : "Delicadeza em cada escolha."}
+              </h2>
+            </div>
+            <p>
+              Conheça alguns dos ingredientes
+              <br className="desktop-break" /> que fazem parte de{" "}
+              {products[id].name}.
+            </p>
           </div>
-          <p>
-            Conheça alguns dos ingredientes
-            <br className="desktop-break" /> que fazem parte de{" "}
-            {products[id].name}.
-          </p>
-        </div>
+        )}
         <div
           className="ingredient-track"
           ref={track}
@@ -387,6 +446,75 @@ export function IngredientGarden({ id }: { id: RitualId }) {
           </div>
         </div>
       </div>
+    </section>
+  );
+}
+
+export function FormulaIngredients() {
+  const [active, setActive] = useState<RitualId>("vital-rise");
+  const tabs = useRef<Array<HTMLButtonElement | null>>([]);
+  const ids = ["vital-rise", "night-glow"] as const;
+  const switchWithKeyboard = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let next = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft")
+      next = 1 - index;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = 1;
+    else return;
+    event.preventDefault();
+    setActive(ids[next]);
+    tabs.current[next]?.focus();
+  };
+  return (
+    <section
+      className="formula-botanicals"
+      id="formulas"
+      aria-labelledby="formula-botanicals-title"
+    >
+      <div className="wrap botanicals-heading">
+        <div>
+          <h2 id="formula-botanicals-title">Por dentro das fórmulas.</h2>
+          <p>Conheça alguns dos ingredientes e veja a composição completa.</p>
+        </div>
+        <div
+          className="formula-tabs"
+          role="tablist"
+          aria-label="Escolha a fórmula"
+        >
+          {ids.map((id, index) => (
+            <button
+              key={id}
+              ref={(element) => {
+                tabs.current[index] = element;
+              }}
+              id={`formula-tab-${id}`}
+              type="button"
+              role="tab"
+              aria-selected={active === id}
+              aria-controls={`formula-panel-${id}`}
+              tabIndex={active === id ? 0 : -1}
+              onClick={() => setActive(id)}
+              onKeyDown={(event) => switchWithKeyboard(event, index)}
+            >
+              {products[id].name}
+            </button>
+          ))}
+        </div>
+      </div>
+      {ids.map((id) => (
+        <div
+          key={id}
+          id={`formula-panel-${id}`}
+          role="tabpanel"
+          aria-labelledby={`formula-tab-${id}`}
+          hidden={active !== id}
+        >
+          <IngredientGarden id={id} showHeading={false} />
+        </div>
+      ))}
     </section>
   );
 }
@@ -472,18 +600,33 @@ export function HomeKit({ children }: { children: ReactNode }) {
       <div className="wrap">
         <div className="kit-intro">
           <p className="section-kicker">Vital Rise + Night Glow</p>
-          <h2 id="kit-title">Seu kit de cuidado diário.</h2>
-          <p>Os dois produtos juntos, em opções de 1, 3 ou 5 kits.</p>
+          <h2 id="kit-title">O cuidado completo, em um kit.</h2>
+          <p>
+            Vital Rise e Night Glow juntos.
+            <br />
+            Escolha 1, 3 ou 5 kits para a sua rotina.
+          </p>
         </div>
         <div className="home-kit-layout">
-          <div className="kit-art">
-            <img
-              src={assetUrl(products.kit.image)}
-              alt={products.kit.imageAlt}
-              width="1536"
-              height="1024"
-              loading="lazy"
-            />
+          <div className="kit-art kit-art--official">
+            <div>
+              <img
+                src={assetUrl(products["vital-rise"].packshot!)}
+                alt="Vital Rise 90 g, embalagem oficial"
+                width="1180"
+                height="1333"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <img
+                src={assetUrl(products["night-glow"].packshot!)}
+                alt="Night Glow 150 g, embalagem oficial"
+                width="1180"
+                height="1333"
+                loading="lazy"
+              />
+            </div>
           </div>
           <div className="kit-offer">
             <p className="moment">
@@ -527,8 +670,8 @@ export function LifeMosaic() {
         <img
           src={assetUrl("/images/lifestyle.webp")}
           alt="Uma pausa tranquila em um jardim com luz e natureza"
-          width="1600"
-          height="900"
+          width="1491"
+          height="1055"
           loading="lazy"
         />
       </div>

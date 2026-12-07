@@ -29,7 +29,7 @@ Sete testes cobrem as ofertas e o cliente do SAC. A verificação no navegador c
 
 ## Páginas
 
-- `/`: produtos, ingredientes, oferta do Kit Dia & Noite, marca e perguntas frequentes.
+- `/`: dois produtos apresentados juntos, ingredientes com abas por fórmula, oferta do Kit Dia & Noite, marca e perguntas frequentes.
 - `/vital-rise` e `/night-glow`: informações do produto, composição em modal, modo de uso e ofertas avulsas.
 - `/sac`: formulário de atendimento conectado à central, com anexos, canal de retorno e protocolo. Informações sobre o uso dos dados ficam em `/sac#privacidade`.
 
@@ -74,6 +74,7 @@ Não há preços, descontos, avaliações, frete, garantias ou depoimentos fict�
 - Kit apenas na homepage, sem carrinho ou botão de sacola.
 - Direção visual, origem das imagens e prompts em `docs/redesenho.md`.
 - Campanha com mockups finais, refinamento visual e prompts novos em `docs/campanha-final.md`; estilos em `src/campaign.css`.
+- Recomposição atual da homepage em `docs/layout-editorial.md`: abertura com foto e texto separados, dupla de produtos e ingredientes em uma seção compartilhada.
 - Composições e preparações dos rótulos estão em `src/data.ts`.
 - Ver `docs/referencias.md` para a origem e as pendências de conteúdo.
 

@@ -21,8 +21,8 @@ import { faqs, products, type Product } from "./data";
 import { assetUrl } from "./paths";
 import {
   BotanicalHero,
-  BotanicalIntro,
-  ProductRitual,
+  ProductCollection,
+  FormulaIngredients,
   IngredientGarden,
   HomeKit,
   LifeMosaic,
@@ -357,11 +357,8 @@ function Home() {
     <>
       <PageMeta description="Vital Rise pela manhã e Night Glow à noite. Conheça a Elunary e escolha 1, 3 ou 5 unidades de cada produto ou do kit." />
       <BotanicalHero />
-      <BotanicalIntro />
-      <ProductRitual id="vital-rise" />
-      <IngredientGarden id="vital-rise" />
-      <ProductRitual id="night-glow" />
-      <IngredientGarden id="night-glow" />
+      <ProductCollection />
+      <FormulaIngredients />
       <HomeKit>
         <OfferSelector productId="kit" />
       </HomeKit>

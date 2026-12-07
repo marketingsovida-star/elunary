@@ -1,5 +1,7 @@
 # Campanha final Elunary — 7 de dezembro de 2026
 
+As imagens e fórmulas deste registro continuam em uso. A composição da homepage foi revista depois, conforme [layout-editorial.md](layout-editorial.md), para agrupar os produtos, reduzir seções repetidas e concentrar a forma orgânica na abertura.
+
 ## Direção visual
 
 Preservados os seis tons do MIV (marfim #F3EEE6, musgo #2B4034, oliva clara #B4B993, oliva #858B5B, terracota #B46F54 e café #403A33), Libre Caslon Display nos títulos e Source Sans 3 nos textos. Curvas, botânica e a seção do jardim são mantidas. A fotografia é o principal elemento expressivo; sem novos selos inventados, setas ou faixas superiores.
