@@ -373,6 +373,7 @@ function ProductPage({ id }: { id: "vital-rise" | "night-glow" }) {
   const product = products[id];
   const [image, setImage] = useState(0);
   const photos = [
+    { product, label: "Seu ritual", packshot: false },
     {
       product: {
         ...product,
@@ -382,7 +383,6 @@ function ProductPage({ id }: { id: "vital-rise" | "night-glow" }) {
       label: "Embalagem",
       packshot: true,
     },
-    { product, label: "Seu ritual", packshot: false },
     { product: products.kit, label: "Kit", packshot: false },
   ];
   const other: "night-glow" | "vital-rise" =
@@ -415,6 +415,7 @@ function ProductPage({ id }: { id: "vital-rise" | "night-glow" }) {
                 type="button"
                 aria-label={`Ver imagem ${index + 1} de ${product.name}`}
                 aria-pressed={image === index}
+                className={photo.packshot ? "thumb-packshot" : undefined}
                 onClick={() => setImage(index)}
               >
                 <img

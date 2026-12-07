@@ -7,6 +7,27 @@ import { CompositionButton } from "./composition-dialog";
 
 type RitualId = "vital-rise" | "night-glow";
 
+export function BrandRibbon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={`brand-ribbon ${className}`}
+      viewBox="0 0 600 400"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M-35 365C96 292 113 54 306 64C414 70 474 223 636 22C531 310 393 183 293 160C158 128 128 360-35 365Z"
+        fill="currentColor"
+      />
+      <path
+        d="M-24 377C131 357 161 218 275 235C403 253 439 411 624 228C489 457 386 330 273 297C153 263 118 408-24 377Z"
+        fill="currentColor"
+        opacity=".38"
+      />
+    </svg>
+  );
+}
+
 export function ProductStandards() {
   return (
     <div
@@ -141,16 +162,45 @@ export function BotanicalHero() {
     <section
       className={`garden-hero garden-hero--${ritual}`}
       aria-labelledby="hero-title"
+      onPointerMove={(event) => {
+        if (
+          event.pointerType !== "mouse" ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.style.setProperty(
+          "--look-x",
+          `${(event.clientX - bounds.left - bounds.width / 2) * 0.008}px`,
+        );
+        event.currentTarget.style.setProperty(
+          "--look-y",
+          `${(event.clientY - bounds.top - bounds.height / 2) * 0.008}px`,
+        );
+      }}
+      onPointerLeave={(event) => {
+        event.currentTarget.style.setProperty("--look-x", "0px");
+        event.currentTarget.style.setProperty("--look-y", "0px");
+      }}
     >
       <div className="hero-scenery" key={ritual}>
-        <img
-          src={assetUrl(active.image)}
-          alt={active.alt}
-          width={ritual === "kit" ? 1536 : 1122}
-          height={ritual === "kit" ? 1024 : 1402}
-          fetchPriority="high"
-        />
-        <CurvedEdge className="hero-photo-wave" />
+        <picture>
+          {ritual === "kit" && (
+            <source
+              media="(max-width: 700px)"
+              srcSet={assetUrl(products.kit.imageMobile!)}
+              width="1122"
+              height="1402"
+            />
+          )}
+          <img
+            src={assetUrl(active.image)}
+            alt={active.alt}
+            width={ritual === "kit" ? 1536 : 1122}
+            height={ritual === "kit" ? 1024 : 1402}
+            fetchPriority="high"
+          />
+        </picture>
       </div>
       <div className="hero-content wrap">
         <div className="hero-text">
@@ -226,6 +276,7 @@ export function ProductCollection() {
       id="produtos"
       aria-labelledby="collection-title"
     >
+      <BrandRibbon className="collection-ribbon" />
       <header className="collection-heading">
         <h2 id="collection-title">Seu dia, em dois momentos.</h2>
         <p>
@@ -256,6 +307,7 @@ export function ProductCollection() {
                   height="1402"
                   loading="lazy"
                 />
+                <CurvedEdge className="formula-card-wave" />
               </Link>
               <div className="formula-card-copy">
                 <div className="formula-card-moment">
@@ -297,19 +349,19 @@ export const ingredientStories = {
   "vital-rise": [
     {
       name: "Curcumina",
-      image: "ingredient-curcuma",
+      image: "garden-ingredient-curcuma",
       alt: "Raiz de cúrcuma cortada, pó dourado e folhas verdes sob a luz natural",
       description: "Ativo presente na cúrcuma.",
     },
     {
       name: "MAG TREO",
-      image: "ingredient-mag-treo",
-      alt: "Detalhe de cristais dourados como representação visual do ativo MAG TREO",
-      description: "Um dos ingredientes de Vital Rise.",
+      image: "garden-ingredient-mag-treo",
+      alt: "Cristais translúcidos junto à água, uma representação ilustrativa de MAG TREO",
+      description: "Representação visual do ativo.",
     },
     {
       name: "Green coffee",
-      image: "ingredient-green-coffee",
+      image: "garden-ingredient-green-coffee",
       alt: "Grãos de café verde e folhas de cafeeiro sobre pedra clara",
       description: "Grãos de café verde, antes da torra.",
     },
@@ -317,19 +369,19 @@ export const ingredientStories = {
   "night-glow": [
     {
       name: "Melissa",
-      image: "ingredient-melissa",
+      image: "garden-ingredient-melissa",
       alt: "Folhas delicadas e serrilhadas de Melissa officinalis",
       description: "Uma planta aromática na fórmula noturna.",
     },
     {
       name: "Passiflora",
-      image: "ingredient-passiflora",
+      image: "garden-ingredient-passiflora",
       alt: "Flor de passiflora com pétalas claras, filamentos lilases e uma delicada rama verde",
       description: "Conhecida como a flor do maracujá.",
     },
     {
       name: "L-teanina",
-      image: "ingredient-l-theanine",
+      image: "garden-ingredient-l-theanine",
       alt: "Folhas de chá verde como representação botânica da L-teanina",
       description: "Um dos aminoácidos de Night Glow.",
     },
@@ -608,25 +660,15 @@ export function HomeKit({ children }: { children: ReactNode }) {
           </p>
         </div>
         <div className="home-kit-layout">
-          <div className="kit-art kit-art--official">
-            <div>
-              <img
-                src={assetUrl(products["vital-rise"].packshot!)}
-                alt="Vital Rise 90 g, embalagem oficial"
-                width="1180"
-                height="1333"
-                loading="lazy"
-              />
-            </div>
-            <div>
-              <img
-                src={assetUrl(products["night-glow"].packshot!)}
-                alt="Night Glow 150 g, embalagem oficial"
-                width="1180"
-                height="1333"
-                loading="lazy"
-              />
-            </div>
+          <div className="kit-art kit-art--campaign">
+            <img
+              src={assetUrl(products.kit.imageMobile!)}
+              alt={products.kit.imageAlt}
+              width="1122"
+              height="1402"
+              loading="lazy"
+            />
+            <CurvedEdge className="kit-art-wave" />
           </div>
           <div className="kit-offer">
             <p className="moment">
@@ -658,7 +700,7 @@ export function HomeKit({ children }: { children: ReactNode }) {
           </div>
         </div>
       </div>
-      <BotanicalSprig className="kit-sprig" />
+      <BrandRibbon className="kit-ribbon" />
     </section>
   );
 }

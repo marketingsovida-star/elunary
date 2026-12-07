@@ -1,6 +1,6 @@
 # Campanha final Elunary — 7 de dezembro de 2026
 
-As imagens e fórmulas deste registro continuam em uso. A composição da homepage foi revista depois, conforme [layout-editorial.md](layout-editorial.md), para agrupar os produtos, reduzir seções repetidas e concentrar a forma orgânica na abertura.
+As fórmulas e os mockups originais deste registro continuam em uso. A organização foi revista em [layout-editorial.md](layout-editorial.md), e as imagens ambientadas foram substituídas pela direção [Jardim de luz](jardim-de-luz.md).
 
 ## Direção visual
 

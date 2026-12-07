@@ -74,7 +74,8 @@ Não há preços, descontos, avaliações, frete, garantias ou depoimentos fict�
 - Kit apenas na homepage, sem carrinho ou botão de sacola.
 - Direção visual, origem das imagens e prompts em `docs/redesenho.md`.
 - Campanha com mockups finais, refinamento visual e prompts novos em `docs/campanha-final.md`; estilos em `src/campaign.css`.
-- Recomposição atual da homepage em `docs/layout-editorial.md`: abertura com foto e texto separados, dupla de produtos e ingredientes em uma seção compartilhada.
+- Organização das seções em `docs/layout-editorial.md`: dupla de produtos e ingredientes em uma seção compartilhada. A direção de arte posterior descrita abaixo substitui a abertura lateral dessa versão.
+- Direção de arte atual em `docs/jardim-de-luz.md`: dez imagens novas, banner imersivo, campanha do amanhecer e da lua, galeria botânica e gráficos inspirados nos rótulos. Estilos em `src/art-direction.css`; a cena de campanha abre a galeria individual e o mockup original fica na segunda foto.
 - Composições e preparações dos rótulos estão em `src/data.ts`.
 - Ver `docs/referencias.md` para a origem e as pendências de conteúdo.
 

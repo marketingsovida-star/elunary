@@ -1,5 +1,7 @@
 # Recomposição do layout — 7 de dezembro
 
+O agrupamento dos produtos e as abas de ingredientes deste registro foram mantidos. A direção de arte posterior está em [jardim-de-luz.md](jardim-de-luz.md), com banner imersivo, novas imagens e o tema do jardim entre o amanhecer e a lua.
+
 Problema observado: fotografias em arco e seções grandes se repetiam, com muitos títulos e áreas intermediárias que separavam informação e produto. A revisão muda a estrutura da homepage, mantendo os arquivos de produto, a paleta, as fontes e o conteúdo aprovado.
 
 Paleta: marfim #F3EEE6, musgo #2B4034, oliva clara #B4B993, oliva #858B5B, terracota #B46F54, café #403A33. Libre Caslon Display nos títulos; Source Sans 3 nas informações. A terracota é um acento discreto ligado aos selos das embalagens.

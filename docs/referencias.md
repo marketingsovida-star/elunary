@@ -30,7 +30,7 @@ Fontes iniciais consultadas em 2 de dezembro de 2026; mockups e fórmulas atuali
 
 ## Troca das imagens
 
-Os arquivos usados agora são `kit-botanical-final.webp`, `vital-rise-final.webp`, `night-glow-final.webp`, `vital-rise-official.webp` e `night-glow-official.webp`, em `public/images/`. As fotografias antigas permanecem no histórico do projeto e não são referenciadas pelo site. Enquadramentos da campanha ficam em `src/campaign.css`.
+Os arquivos atuais são `elunary-garden-hero.webp`, `elunary-garden-mobile.webp`, `vital-rise-garden.webp`, `night-glow-garden.webp` e os seis `garden-ingredient-*.webp`, em `public/images/`. Os mockups originais `vital-rise-official.webp` e `night-glow-official.webp` permanecem na galeria. Enquadramentos e tratamento visual estão em `src/art-direction.css`; origem e prompts em `docs/jardim-de-luz.md`.
 
 ## Redesenho
 

@@ -8,6 +8,7 @@ export type Product = {
   description: string;
   image: string;
   imageAlt: string;
+  imageMobile?: string;
   packshot?: string;
   flavor?: string;
   dose?: string;
@@ -24,9 +25,9 @@ export const products: Record<ProductId, Product> = {
     title: "Mais disposição para o que o dia pede.",
     description:
       "Fórmula em pó para o seu cuidado pela manhã. Cada pote contém 30 doses.",
-    image: "/images/vital-rise-final.webp",
+    image: "/images/vital-rise-garden.webp",
     imageAlt:
-      "Vital Rise com o rótulo de 90 g e selos, entre luz da manhã, folhas e laranja",
+      "Vital Rise em um jardim luminoso, entre uma folha curva, laranja, cúrcuma e reflexos de água",
     packshot: "/images/vital-rise-official.webp",
     flavor: "Laranja",
     dose: "3 g",
@@ -59,9 +60,9 @@ export const products: Record<ProductId, Product> = {
     title: "Seu ritual para noites mais tranquilas.",
     description:
       "Fórmula em pó para o seu cuidado à noite. Cada pote contém 30 doses.",
-    image: "/images/night-glow-final.webp",
+    image: "/images/night-glow-garden.webp",
     imageAlt:
-      "Night Glow com o rótulo de 150 g e selos, em um cenário verde com folhas e uvas",
+      "Night Glow em um jardim noturno com lua, folha curva, passiflora, melissa e uvas",
     packshot: "/images/night-glow-official.webp",
     flavor: "Uva",
     dose: "5 g",
@@ -100,9 +101,10 @@ export const products: Record<ProductId, Product> = {
     title: "Um cuidado que acompanha o seu dia.",
     description:
       "Vital Rise pela manhã. Night Glow à noite. As duas fórmulas Elunary juntas, em um kit que respeita cada momento da sua rotina.",
-    image: "/images/kit-botanical-final.webp",
+    image: "/images/elunary-garden-hero.webp",
+    imageMobile: "/images/elunary-garden-mobile.webp",
     imageAlt:
-      "Kit Elunary com os rótulos finais de Vital Rise e Night Glow, sobre linho verde e sob um ramo de oliveira",
+      "Vital Rise e Night Glow em um jardim de luz, sobre pedra clara e água, sob uma grande folha curva",
     size: "90 g + 150 g",
     preparation:
       "Siga o modo de uso de cada produto e a orientação do profissional que acompanha você.",
