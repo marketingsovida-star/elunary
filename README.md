@@ -2,7 +2,7 @@
 
 Site da marca Elunary, desenvolvido para a conta GitHub `marketingsovida-star` (marketing.sovida). React 19, TypeScript e Vite. A organização dos rituais e ofertas parte dos sites Aora e Duet; a identidade é a do MIV Elunary.
 
-Site: [marketingsovida-star.github.io/elunary](https://marketingsovida-star.github.io/elunary/).
+Domínio de produção: [elunary.com.br](https://elunary.com.br/). A ativação depende do apontamento DNS na Cloudflare e da emissão do certificado no GitHub Pages.
 
 ![Prévia da página inicial](docs/preview-desktop.webp)
 
@@ -80,6 +80,6 @@ Não há preços, descontos, avaliações, frete, garantias ou depoimentos fict�
 
 O diretório de publicação é `dist/`, gerado por `npm run build`. Há configuração de rotas para Netlify (`public/_redirects`) e Vercel (`vercel.json`). As páginas também são pré-renderizadas em diretórios próprios para hospedagem estática. Este repositório não ativa serviços pagos, checkout ou publicação de domínio automaticamente.
 
-O workflow `.github/workflows/pages.yml` publica no GitHub Pages após alterações na `main`. Ele usa `VITE_BASE_PATH=/elunary/` para ajustar recursos, links e rotas ao subdiretório do projeto. Sem essa variável, o desenvolvimento e os builds para domínio próprio continuam na raiz. Para conferir o build do Pages localmente, defina essa variável ao executar `npm run build` e `npm run preview` e abra `/elunary/`.
+O workflow `.github/workflows/pages.yml` publica no GitHub Pages após alterações na `main`. Ele usa `VITE_BASE_PATH=/` para servir recursos, links e rotas na raiz de `elunary.com.br`, cadastrado em Settings → Pages → Custom domain. O build local usa a mesma raiz. O DNS fica na Cloudflare: quatro registros A em `@` para os IPs do GitHub Pages e um CNAME em `www` para `marketingsovida-star.github.io`, inicialmente como DNS only. Após a validação DNS e a emissão do certificado, habilitar Enforce HTTPS no GitHub Pages.
 
 Antes do lançamento comercial: trocar os mockups, confirmar a versão final dos rótulos, cadastrar preços e checkouts e configurar domínio/metadados absolutos e políticas comerciais.
