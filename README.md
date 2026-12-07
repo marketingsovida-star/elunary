@@ -2,7 +2,7 @@
 
 Site da marca Elunary, desenvolvido para a conta GitHub `marketingsovida-star` (marketing.sovida). React 19, TypeScript e Vite. A organização dos rituais e ofertas parte dos sites Aora e Duet; a identidade é a do MIV Elunary.
 
-Domínio de produção: [elunary.com.br](https://elunary.com.br/). A ativação depende do apontamento DNS na Cloudflare e da emissão do certificado no GitHub Pages.
+Domínio de produção: [elunary.com.br](https://elunary.com.br/), com DNS na Cloudflare, certificado aprovado e Enforce HTTPS ativo no GitHub Pages.
 
 ![Prévia da página inicial](docs/preview-desktop.webp)
 
@@ -69,10 +69,11 @@ Não há preços, descontos, avaliações, frete, garantias ou depoimentos fict�
 - Libre Caslon Display para expressão; Source Sans 3 (400 e 600) para informação.
 - Logotipos SVG oficiais em `public/brand/`.
 - Fontes WOFF2 e suas licenças OFL em `public/fonts/`.
-- Fotografias conceituais do kit, produtos e marca em `public/images/`, otimizadas para WebP.
+- Mockups oficiais com selos e cenas do kit e produtos em `public/images/`, otimizados para WebP.
 - Novo cenário botânico, seis imagens de ingredientes, formas orgânicas, seleção de cenas e movimento com redução opcional.
 - Kit apenas na homepage, sem carrinho ou botão de sacola.
 - Direção visual, origem das imagens e prompts em `docs/redesenho.md`.
+- Campanha com mockups finais, refinamento visual e prompts novos em `docs/campanha-final.md`; estilos em `src/campaign.css`.
 - Composições e preparações dos rótulos estão em `src/data.ts`.
 - Ver `docs/referencias.md` para a origem e as pendências de conteúdo.
 
@@ -82,4 +83,4 @@ O diretório de publicação é `dist/`, gerado por `npm run build`. Há configu
 
 O workflow `.github/workflows/pages.yml` publica no GitHub Pages após alterações na `main`. Ele usa `VITE_BASE_PATH=/` para servir recursos, links e rotas na raiz de `elunary.com.br`, cadastrado em Settings → Pages → Custom domain. O build local usa a mesma raiz. O DNS fica na Cloudflare: quatro registros A em `@` para os IPs do GitHub Pages e um CNAME em `www` para `marketingsovida-star.github.io`, inicialmente como DNS only. Após a validação DNS e a emissão do certificado, habilitar Enforce HTTPS no GitHub Pages.
 
-Antes do lançamento comercial: trocar os mockups, confirmar a versão final dos rótulos, cadastrar preços e checkouts e configurar domínio/metadados absolutos e políticas comerciais.
+Antes do lançamento comercial: confirmar a versão final dos rótulos, cadastrar preços e checkouts e definir as políticas comerciais. Os mockups foram substituídos pelos arquivos com selos enviados pelo usuário, e o preparo e as composições foram atualizados com as informações de 7 de dezembro de 2026.

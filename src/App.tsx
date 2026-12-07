@@ -26,6 +26,7 @@ import {
   IngredientGarden,
   HomeKit,
   LifeMosaic,
+  ProductStandards,
 } from "./brand-experience";
 import { SupportPage, SupportPrompt } from "./support-page";
 
@@ -68,8 +69,7 @@ function PageMeta({
     });
     update('meta[property="og:image"]', {
       property: "og:image",
-      content: new URL(assetUrl("/images/hero-garden-v2.webp"), location.origin)
-        .href,
+      content: new URL(assetUrl(products.kit.image), location.origin).href,
     });
   }, [title, description]);
   return null;
@@ -208,23 +208,25 @@ function Footer() {
 function ProductImage({
   product,
   priority = false,
+  packshot = false,
 }: {
   product: Product;
   priority?: boolean;
+  packshot?: boolean;
 }) {
   return (
-    <figure className="product-figure" data-product={product.id}>
+    <figure
+      className={`product-figure${packshot ? " product-figure--packshot" : ""}`}
+      data-product={product.id}
+    >
       <img
         src={assetUrl(product.image)}
         alt={product.imageAlt}
-        width="1200"
-        height="800"
+        width={packshot ? 1180 : product.id === "kit" ? 1536 : 1122}
+        height={packshot ? 1333 : product.id === "kit" ? 1024 : 1402}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
       />
-      <figcaption className="image-note">
-        Imagem ilustrativa · embalagem em atualização
-      </figcaption>
     </figure>
   );
 }
@@ -373,7 +375,19 @@ function Home() {
 function ProductPage({ id }: { id: "vital-rise" | "night-glow" }) {
   const product = products[id];
   const [image, setImage] = useState(0);
-  const photos = [product, products.kit];
+  const photos = [
+    {
+      product: {
+        ...product,
+        image: product.packshot ?? product.image,
+        imageAlt: `Embalagem oficial de ${product.name}, ${product.size}, com selos zero glúten e zero lactose`,
+      },
+      label: "Embalagem",
+      packshot: true,
+    },
+    { product, label: "Seu ritual", packshot: false },
+    { product: products.kit, label: "Kit", packshot: false },
+  ];
   const other: "night-glow" | "vital-rise" =
     id === "vital-rise" ? "night-glow" : "vital-rise";
   return (
@@ -392,7 +406,11 @@ function ProductPage({ id }: { id: "vital-rise" | "night-glow" }) {
         aria-labelledby="product-title"
       >
         <div className="product-gallery">
-          <ProductImage product={photos[image]} priority />
+          <ProductImage
+            product={photos[image].product}
+            packshot={photos[image].packshot}
+            priority
+          />
           <div className="gallery-thumbs" aria-label="Imagens do produto">
             {photos.map((photo, index) => (
               <button
@@ -403,11 +421,12 @@ function ProductPage({ id }: { id: "vital-rise" | "night-glow" }) {
                 onClick={() => setImage(index)}
               >
                 <img
-                  src={assetUrl(photo.image)}
+                  src={assetUrl(photo.product.image)}
                   alt=""
                   width="100"
                   height="75"
                 />
+                <span>{photo.label}</span>
               </button>
             ))}
           </div>
@@ -423,8 +442,9 @@ function ProductPage({ id }: { id: "vital-rise" | "night-glow" }) {
           <div className="detail-facts">
             <span>{product.size}</span>
             <span>30 doses por pote</span>
-            {id === "vital-rise" && <span>Sabor laranja</span>}
+            <span>Sabor natural de {product.flavor?.toLowerCase()}</span>
           </div>
+          <ProductStandards />
           <div id="escolher">
             <OfferSelector productId={id} />
           </div>

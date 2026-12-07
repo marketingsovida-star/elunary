@@ -1,11 +1,29 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, MilkOff, WheatOff } from "lucide-react";
 import { products } from "./data";
 import { assetUrl } from "./paths";
 import { CompositionButton } from "./composition-dialog";
 
 type RitualId = "vital-rise" | "night-glow";
+
+export function ProductStandards() {
+  return (
+    <div
+      className="product-standards"
+      aria-label="Características dos produtos"
+    >
+      <span>
+        <WheatOff size={17} strokeWidth={1.35} />
+        Zero glúten
+      </span>
+      <span>
+        <MilkOff size={17} strokeWidth={1.35} />
+        Zero lactose
+      </span>
+    </div>
+  );
+}
 
 export function BotanicalSprig({ className = "" }: { className?: string }) {
   return (
@@ -94,10 +112,10 @@ export function BotanicalHero() {
   const [ritual, setRitual] = useState<"kit" | RitualId>("kit");
   const scenes = {
     kit: {
-      image: "/images/hero-garden-v2.webp",
-      alt: "Vital Rise e Night Glow entre folhas e luz natural, sobre uma base de pedra",
+      image: products.kit.image,
+      alt: products.kit.imageAlt,
       title: "Dar luz ao que a vida precisa.",
-      text: "Um ritual para começar o dia. Outro para receber a noite.",
+      text: "Do primeiro cuidado da manhã à pausa antes de deitar. Conheça Vital Rise e Night Glow.",
       link: "/#rituais",
       cta: "Adquirir Kit",
     },
@@ -105,7 +123,7 @@ export function BotanicalHero() {
       image: products["vital-rise"].image,
       alt: products["vital-rise"].imageAlt,
       title: "Dê vida aos seus planos.",
-      text: "Um novo dia, um novo começo. Conheça Vital Rise e faça do cuidado o seu primeiro gesto da manhã.",
+      text: "Vital Rise. Sabor natural de laranja e um preparo simples para a sua manhã.",
       link: "/vital-rise",
       cta: "Adquirir Vital Rise",
     },
@@ -113,7 +131,7 @@ export function BotanicalHero() {
       image: products["night-glow"].image,
       alt: products["night-glow"].imageAlt,
       title: "Deixe a calma encontrar você.",
-      text: "Quando o mundo baixa o volume, é a sua vez de se escutar. Seu momento com Night Glow.",
+      text: "Night Glow. Sabor natural de uva para o seu ritual, 30 minutos antes de deitar.",
       link: "/night-glow",
       cta: "Adquirir Night Glow",
     },
@@ -128,14 +146,18 @@ export function BotanicalHero() {
         <img
           src={assetUrl(active.image)}
           alt={active.alt}
-          width="1659"
-          height="948"
+          width={ritual === "kit" ? 1536 : 1122}
+          height={ritual === "kit" ? 1024 : 1402}
           fetchPriority="high"
         />
       </div>
       <div className="hero-content wrap">
         <div className="hero-text">
-          <p className="hero-intro">Vital Rise + Night Glow</p>
+          <p className="hero-intro">
+            {ritual === "kit"
+              ? "Vital Rise + Night Glow"
+              : products[ritual].moment}
+          </p>
           <h1 id="hero-title" key={active.title} aria-label={active.title}>
             {ritual === "kit" ? (
               <>
@@ -147,9 +169,19 @@ export function BotanicalHero() {
             )}
           </h1>
           <p className="hero-description">{active.text}</p>
-          <Link to={active.link} className="button">
-            {active.cta}
-          </Link>
+          <div className="hero-links">
+            <Link to={active.link} className="button">
+              {active.cta}
+            </Link>
+            <a
+              href={ritual === "kit" ? "#produtos" : `#ingredients-${ritual}`}
+              className="hero-secondary"
+            >
+              {ritual === "kit"
+                ? "Conhecer as fórmulas"
+                : "Conhecer a composição"}
+            </a>
+          </div>
         </div>
       </div>
       <div
@@ -182,9 +214,6 @@ export function BotanicalHero() {
           ))}
         </div>
       </div>
-      <span className="hero-image-note">
-        Imagem ilustrativa · embalagens em atualização
-      </span>
       <CurvedEdge />
     </section>
   );
@@ -201,12 +230,16 @@ export function BotanicalIntro() {
         <div className="intro-moments">
           <a href="#ritual-manha">
             <Sun size={20} strokeWidth={1.2} />
-            <span>Começar com presença</span>
+            <span>
+              Vital Rise<small>Pela manhã</small>
+            </span>
           </a>
           <span className="intro-connecting-line" />
           <a href="#ritual-noite">
             <Moon size={19} strokeWidth={1.2} />
-            <span>Desacelerar com carinho</span>
+            <span>
+              Night Glow<small>Antes de deitar</small>
+            </span>
           </a>
         </div>
       </div>
@@ -374,15 +407,16 @@ export function ProductRitual({ id }: { id: RitualId }) {
             <img
               src={assetUrl(product.image)}
               alt={product.imageAlt}
-              width="1200"
-              height="800"
+              width="1122"
+              height="1402"
               loading="lazy"
             />
           </div>
 
-          <p className="ritual-photo-note">
-            Imagem ilustrativa · embalagem em atualização
-          </p>
+          <div className="ritual-photo-caption">
+            <span>Sabor natural de {product.flavor?.toLowerCase()}</span>
+            <span>{product.size} · 30 doses</span>
+          </div>
         </div>
         <div className="ritual-copy">
           <p className="moment">
@@ -398,14 +432,23 @@ export function ProductRitual({ id }: { id: RitualId }) {
           <p className="ritual-tagline">{product.title}</p>
           <p>
             {day
-              ? "Uma dose pela manhã, diluída em água. Vital Rise acompanha o primeiro cuidado do dia."
-              : "Uma pausa antes de deitar. Night Glow faz parte do seu cuidado no fim do dia."}
+              ? "O primeiro cuidado do dia pode ser simples. Uma fórmula em pó que acompanha a sua manhã."
+              : "Um momento seu, antes de deitar. Uma fórmula em pó para acompanhar o fim do dia."}
           </p>
-          <div className="ritual-facts">
-            <span>{day ? "Pela manhã" : "Antes de deitar"}</span>
-            <span>{product.size}</span>
-            <span>30 doses</span>
+          <div className="ritual-recipe">
+            <p>
+              <strong>{product.dose}</strong>
+              <span>em</span>
+              <strong>100 ml</strong>
+              <span>de água</span>
+            </p>
+            <span>
+              {day
+                ? "Pela manhã, ou conforme orientação profissional."
+                : "30 minutos antes de deitar."}
+            </span>
           </div>
+          <ProductStandards />
           <Link className={`button ${day ? "" : "button-light"}`} to={`/${id}`}>
             Adquirir {product.name}
           </Link>
@@ -435,16 +478,12 @@ export function HomeKit({ children }: { children: ReactNode }) {
         <div className="home-kit-layout">
           <div className="kit-art">
             <img
-              src={assetUrl("/images/hero-garden-v2.webp")}
-              alt="Kit Elunary com Vital Rise e Night Glow, entre folhas e luz natural"
-              width="1659"
-              height="948"
+              src={assetUrl(products.kit.image)}
+              alt={products.kit.imageAlt}
+              width="1536"
+              height="1024"
               loading="lazy"
             />
-
-            <span className="image-note">
-              Imagem ilustrativa · embalagens em atualização
-            </span>
           </div>
           <div className="kit-offer">
             <p className="moment">
@@ -460,6 +499,7 @@ export function HomeKit({ children }: { children: ReactNode }) {
               <br />
               Cada kit contém 1 Vital Rise + 1 Night Glow.
             </p>
+            <ProductStandards />
             {children}
           </div>
         </div>

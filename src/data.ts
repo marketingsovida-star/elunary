@@ -8,6 +8,9 @@ export type Product = {
   description: string;
   image: string;
   imageAlt: string;
+  packshot?: string;
+  flavor?: string;
+  dose?: string;
   size: string;
   preparation: string;
   ingredients: [string, string][];
@@ -21,12 +24,15 @@ export const products: Record<ProductId, Product> = {
     title: "Mais disposição para o que o dia pede.",
     description:
       "Fórmula em pó para o seu cuidado pela manhã. Cada pote contém 30 doses.",
-    image: "/images/vital-rise.webp",
+    image: "/images/vital-rise-final.webp",
     imageAlt:
-      "Mockup conceitual do Vital Rise em uma bancada iluminada pelo sol da manhã",
+      "Vital Rise com o rótulo de 90 g e selos, entre luz da manhã, folhas e laranja",
+    packshot: "/images/vital-rise-official.webp",
+    flavor: "Laranja",
+    dose: "3 g",
     size: "90 g",
     preparation:
-      "Ingerir 3 g diluído em água, uma vez pela manhã, ou conforme orientação profissional.",
+      "Ingerir 3 g diluído em 100 ml de água pela manhã, ou conforme orientação profissional.",
     ingredients: [
       ["Vitamina C", "500 mg"],
       ["MAG TREO", "250 mg"],
@@ -41,8 +47,9 @@ export const products: Record<ProductId, Product> = {
       ["Ioimbina", "2 mg"],
       ["Picolinato de cromo", "200 mcg"],
       ["Selênio bisglicinato", "100 mcg"],
-      ["Vitamina K2", "100 mcg"],
-      ["Sabor laranja", "Q.S."],
+      ["Vitamina K2 (menaquinona-7)", "100 mcg"],
+      ["Sabor natural de laranja", "Q.S."],
+      ["Excipiente q.s.p.", "1 dose"],
     ],
   },
   "night-glow": {
@@ -52,12 +59,15 @@ export const products: Record<ProductId, Product> = {
     title: "Seu ritual para noites mais tranquilas.",
     description:
       "Fórmula em pó para o seu cuidado à noite. Cada pote contém 30 doses.",
-    image: "/images/night-glow.webp",
+    image: "/images/night-glow-final.webp",
     imageAlt:
-      "Mockup conceitual do Night Glow em uma mesa de cabeceira com luz acolhedora",
+      "Night Glow com o rótulo de 150 g e selos, em um cenário verde com folhas e uvas",
+    packshot: "/images/night-glow-official.webp",
+    flavor: "Uva",
+    dose: "5 g",
     size: "150 g",
     preparation:
-      "Ingerir 5 g diluído em 10 ml de água, 30 minutos antes de deitar, ou conforme orientação profissional.",
+      "Ingerir 5 g diluído em 100 ml de água, 30 minutos antes de deitar.",
     ingredients: [
       ["Inositol", "2.000 mg"],
       ["GABA", "300 mg"],
@@ -69,6 +79,7 @@ export const products: Record<ProductId, Product> = {
       ["Siliciumax", "150 mg"],
       ["5-HTP", "50 mg"],
       ["Ácido pantotênico", "5,6 mg"],
+      ["Vitamina B6", "4 mg"],
       ["Vitamina B2", "2,5 mg"],
       ["Melatonina", "2 mg"],
       ["Vitamina B1", "2 mg"],
@@ -78,8 +89,8 @@ export const products: Record<ProductId, Product> = {
       ["Biotina", "45 mcg"],
       ["Vitamina B12", "9,9 mcg"],
       ["Taumatina", "0,1%"],
-      ["Vitamina B6", "Não informada no rótulo"],
-      ["Sabor", "Q.S."],
+      ["Sabor natural de uva", "Q.S."],
+      ["Excipiente q.s.p.", "1 dose"],
     ],
   },
   kit: {
@@ -89,9 +100,9 @@ export const products: Record<ProductId, Product> = {
     title: "Um cuidado que acompanha o seu dia.",
     description:
       "Vital Rise pela manhã. Night Glow à noite. As duas fórmulas Elunary juntas, em um kit que respeita cada momento da sua rotina.",
-    image: "/images/hero-garden-v2.webp",
+    image: "/images/kit-botanical-final.webp",
     imageAlt:
-      "Mockup conceitual de Night Glow e Vital Rise juntos, em um jardim iluminado sobre uma base de pedra",
+      "Kit Elunary com os rótulos finais de Vital Rise e Night Glow, sobre linho verde e sob um ramo de oliveira",
     size: "90 g + 150 g",
     preparation:
       "Siga o modo de uso de cada produto e a orientação do profissional que acompanha você.",

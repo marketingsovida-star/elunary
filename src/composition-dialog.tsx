@@ -87,14 +87,14 @@ export function CompositionButton({ id }: { id: FormulaId }) {
         </div>
         <div className="composition-dialog-body" tabIndex={0}>
           <p className="composition-context">
-            {product.size} por pote · 30 doses. Quantidades conforme o rótulo de
-            referência.
+            {product.size} por pote · 30 doses · Sabor natural de{" "}
+            {product.flavor?.toLowerCase()}.
           </p>
           <table className="composition-table">
             <thead>
               <tr>
                 <th scope="col">Ingrediente</th>
-                <th scope="col">Por dose</th>
+                <th scope="col">Por dose de {product.dose}</th>
               </tr>
             </thead>
             <tbody>

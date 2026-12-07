@@ -1,0 +1,675 @@
+/* Campanha com os mockups finais: fotografia, leitura e preparo. */
+.garden-hero {
+  min-height: 680px;
+}
+.hero-content {
+  min-height: 590px;
+  padding-top: 20px;
+  padding-bottom: 45px;
+}
+.hero-scenery img {
+  object-position: 58% 58%;
+}
+.hero-text {
+  width: 44%;
+  max-width: 540px;
+}
+.hero-text h1 {
+  font-size: clamp(66px, 6.25vw, 91px);
+  line-height: 1.02;
+  margin-bottom: 25px;
+}
+.hero-intro {
+  margin-bottom: 26px;
+  font-size: 0.82rem;
+}
+.hero-description {
+  max-width: 330px;
+  line-height: 1.7;
+  font-size: 1rem;
+  margin-bottom: 27px;
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 17px 23px;
+}
+.hero-secondary {
+  font-size: 0.78rem;
+  border-bottom: 1px solid #6c785d;
+  padding-block: 5px;
+  text-underline-offset: 5px;
+}
+.hero-secondary:hover {
+  color: var(--olive);
+}
+.hero-ritual-switch {
+  margin-top: -22px;
+  padding-bottom: 89px;
+}
+.hero-ritual-switch > div {
+  border: 0;
+  border-bottom: 1px solid #aab095;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  gap: 23px;
+  padding: 0;
+}
+@media (min-width: 701px) {
+  .hero-ritual-switch > div {
+    background: rgba(250, 247, 241, 0.95);
+    border: 1px solid rgba(43, 64, 52, 0.14);
+    border-radius: 12px;
+    padding: 3px 18px;
+  }
+}
+.hero-ritual-switch button {
+  padding: 12px 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 0.77rem;
+}
+.hero-ritual-switch button[aria-pressed="true"] {
+  background: transparent;
+  color: var(--moss);
+  border-bottom-color: var(--moss);
+}
+.garden-hero--vital-rise .hero-scenery,
+.garden-hero--night-glow .hero-scenery {
+  left: 43%;
+}
+.garden-hero--vital-rise:before,
+.garden-hero--night-glow:before {
+  background: linear-gradient(
+    90deg,
+    var(--ivory) 40%,
+    rgba(243, 238, 230, 0.94) 44%,
+    transparent 64%
+  );
+}
+.garden-hero--vital-rise .hero-scenery img,
+.garden-hero--night-glow .hero-scenery img {
+  object-position: center 55%;
+}
+.botanical-intro {
+  padding-block: 58px 78px;
+}
+.botanical-intro h2 {
+  font-size: clamp(44px, 4.1vw, 63px);
+  margin-bottom: 19px;
+}
+.intro-moments {
+  gap: 35px;
+  margin-top: 30px;
+}
+.intro-moments a {
+  text-align: left;
+  gap: 14px;
+  padding: 10px 3px;
+}
+.intro-moments a > svg {
+  width: 28px;
+  height: 28px;
+  color: var(--olive);
+}
+.intro-moments a > span {
+  font-size: 1rem;
+}
+.intro-moments small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--coffee);
+  margin-top: 4px;
+}
+.intro-connecting-line {
+  width: 70px;
+}
+.living-ritual {
+  padding-top: 85px;
+  padding-bottom: 120px;
+}
+.ritual-layout {
+  gap: clamp(55px, 7vw, 110px);
+}
+.ritual-art,
+.living-ritual--night .ritual-art {
+  padding: 0;
+}
+.ritual-photo {
+  height: 590px;
+  border-radius: 46% 46% 16px 16px / 25% 25% 16px 16px;
+}
+.ritual-photo > img,
+.living-ritual--night .ritual-photo img {
+  object-position: center 58%;
+}
+.living-ritual--night .ritual-photo {
+  border-radius: 46% 46% 16px 16px / 25% 25% 16px 16px;
+}
+.ritual-photo-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 15px 3px 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+.ritual-photo-caption > span:last-child {
+  white-space: nowrap;
+  opacity: 0.75;
+}
+.ritual-copy h2 {
+  font-size: clamp(56px, 5.6vw, 80px);
+  margin-bottom: 22px;
+}
+.ritual-copy > p.ritual-tagline {
+  font-size: clamp(30px, 2.65vw, 38px);
+  max-width: 390px;
+  margin-bottom: 23px;
+}
+.ritual-copy > p:not(.moment):not(.ritual-tagline) {
+  font-size: 0.94rem;
+  max-width: 370px;
+}
+.ritual-copy .moment {
+  margin-bottom: 23px;
+}
+.ritual-recipe {
+  border-top: 1px solid rgba(43, 64, 52, 0.18);
+  padding-top: 21px;
+  margin-top: 26px;
+  max-width: 365px;
+}
+.ritual-recipe > p {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  line-height: 1.5;
+}
+.ritual-recipe strong {
+  font-weight: 400;
+  font-family: var(--serif);
+  font-size: 30px;
+}
+.ritual-recipe p > span {
+  font-size: 0.78rem;
+}
+.ritual-recipe > span {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+.living-ritual--night .ritual-recipe {
+  border-top-color: rgba(243, 238, 230, 0.25);
+}
+.product-standards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 22px;
+}
+.product-standards > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+.product-standards svg {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+.ingredient-image {
+  border-radius: 18px 18px 65px 18px;
+}
+.ingredient-card:nth-child(2) .ingredient-image {
+  border-radius: 44% 44% 18px 18px / 27% 27% 18px 18px;
+}
+.ingredient-card h3 {
+  margin-top: 20px;
+}
+.ingredient-bottom {
+  margin-top: 37px;
+}
+.composition-button {
+  min-height: 52px;
+  padding: 14px 28px;
+  box-shadow: inset 0 0 0 3px rgba(243, 238, 230, 0.08);
+}
+.composition-button:hover {
+  background: #405743;
+  box-shadow: inset 0 0 0 3px rgba(243, 238, 230, 0.12);
+}
+.kit-art {
+  height: 570px;
+}
+.kit-art > img {
+  object-position: 88% 58%;
+  border-radius: 46% 46% 18px 18px / 26% 26% 18px 18px;
+}
+.kit-offer {
+  border: 1px solid rgba(133, 139, 91, 0.18);
+  background: #faf7f1;
+  backdrop-filter: none;
+  border-radius: 25px;
+}
+.kit-offer .product-standards {
+  margin-top: 18px;
+  gap: 18px;
+}
+.kit-offer h3 {
+  font-size: 47px;
+}
+.product-gallery {
+  top: 89px;
+}
+.product-gallery > .product-figure {
+  height: 590px;
+  border-radius: 24px;
+  background: #f0f0ef;
+  border: 1px solid var(--line);
+}
+.product-figure--packshot > img {
+  object-fit: cover;
+  object-position: center 62%;
+  transform: scale(1.6);
+}
+.product-figure[data-product="kit"] > img {
+  object-position: 88% center;
+}
+.gallery-thumbs {
+  gap: 13px;
+  margin-top: 15px;
+}
+.gallery-thumbs > button {
+  width: 94px;
+  height: 101px;
+  border-radius: 12px;
+  background: transparent;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 1px solid transparent;
+}
+.gallery-thumbs > button[aria-pressed="true"] {
+  border-color: #8c977a;
+  background: #e8ebdf;
+}
+.gallery-thumbs img {
+  height: 65px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.gallery-thumbs > button:first-child img {
+  object-position: 50% 70%;
+}
+.gallery-thumbs span {
+  font-size: 0.69rem;
+  display: block;
+  line-height: 1.3;
+  margin-top: 6px;
+}
+.detail-copy {
+  padding-top: 10px;
+}
+.detail-copy h1 {
+  font-size: clamp(65px, 6vw, 84px);
+}
+.detail-copy > .product-standards {
+  margin-top: 20px;
+}
+.detail-facts {
+  gap: 8px;
+}
+.detail-facts > span {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0 12px 0 0;
+  border-right: 1px solid #afb79d;
+}
+.detail-facts > span:last-child {
+  border: 0;
+  padding-right: 0;
+}
+.related-card {
+  border-radius: 18px;
+  overflow: hidden;
+}
+.related-card img {
+  height: 310px;
+  object-position: center 58%;
+}
+.related-card:has(img[src*="kit-botanical"]) img {
+  object-position: 88% center;
+}
+@media (min-width: 1700px) {
+  .garden-hero {
+    min-height: 800px;
+  }
+  .hero-content {
+    min-height: 705px;
+  }
+}
+@media (max-width: 1200px) and (min-width: 701px) {
+  .hero-text h1 {
+    font-size: clamp(58px, 6.3vw, 76px);
+  }
+  .hero-content {
+    min-height: 570px;
+  }
+  .hero-secondary {
+    font-size: 0.72rem;
+  }
+  .ritual-photo {
+    height: 520px;
+  }
+  .ritual-layout {
+    gap: 52px;
+  }
+  .ritual-copy h2 {
+    font-size: 65px;
+  }
+  .kit-art {
+    height: 520px;
+  }
+  .product-gallery > .product-figure {
+    height: 530px;
+  }
+}
+@media (max-width: 960px) and (min-width: 701px) {
+  .hero-text {
+    width: 47%;
+  }
+  .hero-content {
+    min-height: 540px;
+  }
+  .garden-hero {
+    min-height: 630px;
+  }
+  .hero-text h1 {
+    font-size: 59px;
+  }
+  .hero-intro {
+    font-size: 0.71rem;
+  }
+  .hero-description {
+    font-size: 0.9rem;
+    max-width: 285px;
+  }
+  .hero-links {
+    gap: 12px 20px;
+  }
+  .ritual-layout {
+    gap: 35px;
+  }
+  .ritual-photo {
+    height: 460px;
+  }
+  .ritual-copy h2 {
+    font-size: 56px;
+  }
+  .ritual-copy > p.ritual-tagline {
+    font-size: 31px;
+  }
+  .ritual-copy > p:not(.moment):not(.ritual-tagline) {
+    font-size: 0.85rem;
+  }
+  .ritual-recipe {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+  .product-standards {
+    gap: 12px;
+  }
+  .kit-art {
+    height: 490px;
+  }
+  .product-gallery > .product-figure {
+    height: 450px;
+  }
+}
+@media (max-width: 700px) {
+  .garden-hero {
+    min-height: 0;
+  }
+  .hero-content {
+    min-height: 0;
+    padding-top: 34px;
+    padding-bottom: 0;
+  }
+  .hero-text {
+    width: 100%;
+    max-width: none;
+  }
+  .hero-text h1 {
+    font-size: clamp(49px, 14.4vw, 65px);
+    line-height: 1.03;
+    max-width: 390px;
+    margin-bottom: 20px;
+  }
+  .hero-intro {
+    font-size: 0.72rem;
+    margin-bottom: 20px;
+  }
+  .hero-description {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    max-width: 350px;
+    margin-bottom: 23px;
+  }
+  .hero-links {
+    gap: 15px 19px;
+  }
+  .hero-secondary {
+    font-size: 0.74rem;
+  }
+  .hero-ritual-switch {
+    margin-top: 23px;
+    padding-bottom: 365px;
+  }
+  .hero-ritual-switch > div {
+    gap: 20px;
+  }
+  .hero-ritual-switch button {
+    font-size: 0.71rem;
+    padding: 10px 0;
+    gap: 6px;
+  }
+  .hero-scenery {
+    height: 350px;
+  }
+  .hero-scenery img {
+    object-position: 98% 64%;
+  }
+  .garden-hero--vital-rise .hero-scenery,
+  .garden-hero--night-glow .hero-scenery {
+    left: 0;
+    height: 350px;
+  }
+  .garden-hero--vital-rise:before,
+  .garden-hero--night-glow:before {
+    background: #eee9df;
+  }
+  .garden-hero--vital-rise .hero-scenery img,
+  .garden-hero--night-glow .hero-scenery img {
+    object-position: center 58%;
+  }
+  .botanical-intro {
+    padding-block: 43px 56px;
+  }
+  .botanical-intro h2 {
+    font-size: clamp(41px, 11.3vw, 52px);
+    margin-bottom: 18px;
+  }
+  .intro-moments {
+    gap: 19px;
+    margin-top: 24px;
+  }
+  .intro-moments a {
+    gap: 10px;
+  }
+  .intro-moments a > svg {
+    width: 21px;
+    height: 21px;
+  }
+  .intro-moments a > span {
+    font-size: 0.88rem;
+  }
+  .intro-moments small {
+    font-size: 0.69rem;
+    margin-top: 3px;
+  }
+  .intro-connecting-line {
+    width: 25px;
+  }
+  .living-ritual {
+    padding-top: 53px;
+    padding-bottom: 83px;
+  }
+  .ritual-layout {
+    gap: 34px;
+  }
+  .ritual-photo {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .ritual-art {
+    width: 100%;
+  }
+  .ritual-photo-caption {
+    font-size: 0.68rem;
+    margin-top: 13px;
+    gap: 8px;
+  }
+  .ritual-copy h2 {
+    font-size: 59px;
+    margin-bottom: 21px;
+  }
+  .ritual-copy > p.ritual-tagline {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+  .ritual-copy > p:not(.moment):not(.ritual-tagline) {
+    font-size: 0.93rem;
+  }
+  .ritual-copy .moment {
+    margin-bottom: 19px;
+  }
+  .ritual-recipe {
+    margin-top: 23px;
+    padding-top: 18px;
+    max-width: none;
+  }
+  .ritual-recipe strong {
+    font-size: 29px;
+  }
+  .ritual-recipe > span {
+    font-size: 0.73rem;
+  }
+  .product-standards {
+    margin-top: 21px;
+    gap: 22px;
+  }
+  .product-standards > span {
+    font-size: 0.74rem;
+  }
+  .ingredient-bottom {
+    margin-top: 24px;
+  }
+  .kit-art {
+    height: 390px;
+  }
+  .kit-art > img {
+    object-position: 94% 61%;
+  }
+  .kit-offer h3 {
+    font-size: 42px;
+  }
+  .product-gallery > .product-figure {
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 20px;
+  }
+  .product-figure--packshot > img {
+    width: 100%;
+    height: 100%;
+  }
+  .gallery-thumbs {
+    gap: 10px;
+  }
+  .gallery-thumbs > button {
+    width: 84px;
+    height: 92px;
+  }
+  .gallery-thumbs img {
+    height: 57px;
+  }
+  .gallery-thumbs span {
+    font-size: 0.66rem;
+  }
+  .detail-copy h1 {
+    font-size: clamp(57px, 16vw, 70px);
+  }
+  .detail-facts > span {
+    font-size: 0.69rem;
+    padding-right: 10px;
+  }
+  .related-card img {
+    height: 230px;
+  }
+}
+@media (max-width: 360px) {
+  .hero-text h1 {
+    font-size: 48px;
+  }
+  .hero-secondary {
+    font-size: 0.7rem;
+  }
+  .hero-ritual-switch > div {
+    gap: 15px;
+  }
+  .hero-ritual-switch button {
+    font-size: 0.67rem;
+  }
+  .hero-scenery,
+  .garden-hero--vital-rise .hero-scenery,
+  .garden-hero--night-glow .hero-scenery {
+    height: 320px;
+  }
+  .hero-ritual-switch {
+    padding-bottom: 334px;
+  }
+  .ritual-photo-caption {
+    font-size: 0.63rem;
+  }
+  .ritual-copy h2 {
+    font-size: 54px;
+  }
+  .intro-moments {
+    gap: 12px;
+  }
+  .intro-moments a > span {
+    font-size: 0.82rem;
+  }
+  .intro-moments a {
+    gap: 7px;
+  }
+  .kit-art {
+    height: 340px;
+  }
+  .detail-facts {
+    gap: 8px 4px;
+  }
+  .detail-facts > span {
+    font-size: 0.64rem;
+    padding-right: 8px;
+  }
+}

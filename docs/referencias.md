@@ -1,6 +1,6 @@
 # Referências e decisões
 
-Consultadas em 2 de dezembro de 2026.
+Fontes iniciais consultadas em 2 de dezembro de 2026; mockups e fórmulas atualizados com os arquivos e a mensagem do usuário em 7 de dezembro de 2026.
 
 ## Fontes
 
@@ -13,25 +13,24 @@ Consultadas em 2 de dezembro de 2026.
 
 ## Conteúdo considerado
 
-- Vital Rise: pote de 90 g, 30 doses; 3 g diluído em água pela manhã. Sabor laranja.
-- Night Glow: pote de 150 g, 30 doses; 5 g diluído em 10 ml de água, 30 minutos antes de deitar.
+- Vital Rise: pote de 90 g, 30 doses; 3 g diluído em 100 ml de água pela manhã, ou conforme orientação profissional. Sabor natural de laranja.
+- Night Glow: pote de 150 g, 30 doses; 5 g diluído em 100 ml de água, 30 minutos antes de deitar. Sabor natural de uva.
 - A orientação profissional e a embalagem que acompanha o produto prevalecem no uso.
 - As composições foram transcritas dos rótulos, sem atribuir benefícios individuais aos ingredientes.
-- O rótulo Night Glow não informa claramente a dose de vitamina B6; o site identifica a informação como não informada, sem presumir uma dose.
-- O sabor Night Glow não está identificado no rótulo; não foi inventado.
+- A atualização fornecida pelo usuário informa vitamina B6 de 4 mg no Night Glow, sabor natural de uva e excipiente q.s.p. uma dose. Vital Rise inclui vitamina K2 (menaquinona-7) e excipiente q.s.p. uma dose. Essas informações substituem as transcrições anteriores.
 - Não foi identificada autoria médica/nutricional da marca; o site não atribui autoria.
 - Nenhum telefone do fabricante é apresentado como atendimento comercial da Elunary. O SAC usa o mesmo serviço central dos sites Ossentis e Duet.
 
 ## Pendências conhecidas
 
-1. Os mockups são os conceituais do MIV, autorizados como provisórios pelo usuário. O Vital Rise aparece com 300 g na imagem antiga, mas o rótulo atual indica 90 g. O texto do site usa 90 g; as imagens têm uma legenda informando que a embalagem está em atualização.
+1. Os mockups oficiais com selos enviados em 7 de dezembro substituem as imagens antigas dos produtos em todas as páginas. Os originais são preservados na galeria e usados como referência das cenas ambientadas. O peso do Vital Rise é 90 g em texto e imagem.
 2. Fórmulas e rótulos são referências em preparação; confirmar suas versões finais antes do lançamento.
 3. Preços e links de pagamento das nove ofertas não foram fornecidos. As vendas permanecem desativadas até a configuração válida de cada oferta.
 4. Canais comerciais, CNPJ da marca, prazo de entrega, política de troca, desconto e frete não foram confirmados. Não se criaram dados comerciais para preencher essas lacunas.
 
 ## Troca das imagens
 
-Substituir `public/images/hero-garden-v2.webp`, `vital-rise.webp` e `night-glow.webp`. A abertura e a oferta do kit usam o novo cenário botânico, enquanto os produtos avulsos ainda usam as imagens do MIV. Manter a proporção visual ou ajustar `object-position` nos seletores correspondentes de `src/design.css`. Remover as legendas de imagem ilustrativa nos componentes de `App.tsx` e `brand-experience.tsx` quando as embalagens finais estiverem aprovadas.
+Os arquivos usados agora são `kit-botanical-final.webp`, `vital-rise-final.webp`, `night-glow-final.webp`, `vital-rise-official.webp` e `night-glow-official.webp`, em `public/images/`. As fotografias antigas permanecem no histórico do projeto e não são referenciadas pelo site. Enquadramentos da campanha ficam em `src/campaign.css`.
 
 ## Redesenho
 

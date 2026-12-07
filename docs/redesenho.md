@@ -1,5 +1,7 @@
 # Redesenho visual da Elunary
 
+Registro da direção e das imagens de 2 de dezembro. A campanha com os mockups oficiais e o refinamento de 7 de dezembro está em [campanha-final.md](campanha-final.md) e substitui as imagens provisórias dos produtos descritas abaixo.
+
 ## Direção
 
 O site traduz a delicadeza, a luz e a presença botânica do MIV. A referência da Aora está na riqueza fotográfica e na clareza dos ingredientes; da Galli, nas transições de cenas e microinterações; da Youra, na combinação entre imagens, cor e movimento. A identidade gráfica, a tipografia, os elementos vegetais e a composição são próprios da Elunary.
