@@ -1,4 +1,4 @@
-/* Jardim de luz: cenário imersivo e a curva botânica dos rótulos. */
+/* Fotografia natural: luz de janela, matéria e cenas de rotina. */
 .garden-hero {
   min-height: 740px;
   background: var(--ivory);
@@ -21,7 +21,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 59% 54%;
+  object-position: 74% 62%;
 }
 .hero-scenery:after {
   display: block;
@@ -226,6 +226,54 @@
 .formula-botanicals .ingredient-image {
   height: 330px;
 }
+.ingredient-image--photo-ingredient-curcuma img {
+  object-position: 74% center;
+}
+.ingredient-image--photo-ingredient-vitamin-c img {
+  object-position: 81% center;
+}
+.photo-credits {
+  color: inherit;
+  margin-top: 22px;
+  font-size: 0.73rem;
+  line-height: 1.65;
+  max-width: 700px;
+}
+.photo-credits summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  list-style: none;
+  border-bottom: 1px solid currentColor;
+  padding-block: 5px;
+}
+.photo-credits summary::-webkit-details-marker {
+  display: none;
+}
+.photo-credits summary:after {
+  content: "+";
+}
+.photo-credits[open] summary:after {
+  content: "−";
+}
+.photo-credits ul {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 10px;
+}
+.photo-credits li {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.photo-credits a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.photo-credits p {
+  opacity: 0.8;
+  margin: 0;
+}
 .formula-botanicals .ingredient-card h3 {
   color: var(--ivory);
   font-size: 31px;
@@ -295,7 +343,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 62%;
+  object-position: 85% 65%;
   border-radius: 0;
 }
 .kit-art-wave {
@@ -336,7 +384,7 @@
 .related-card img {
   object-position: center 55%;
 }
-.related-card:has(img[src*="elunary-garden-hero"]) img {
+.related-card:has(img[src*="elunary-natural-hero"]) img {
   object-position: 87% center;
 }
 .support-page-heading {
@@ -483,6 +531,9 @@
   .garden-hero--vital-rise .hero-scenery img,
   .garden-hero--night-glow .hero-scenery img {
     object-position: center 63%;
+  }
+  .garden-hero--kit .hero-scenery img {
+    object-position: 90% 68%;
   }
   .hero-scenery:after,
   .garden-hero--vital-rise .hero-scenery:after {

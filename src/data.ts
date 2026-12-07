@@ -25,9 +25,9 @@ export const products: Record<ProductId, Product> = {
     title: "Mais disposição para o que o dia pede.",
     description:
       "Fórmula em pó para o seu cuidado pela manhã. Cada pote contém 30 doses.",
-    image: "/images/vital-rise-garden.webp",
+    image: "/images/vital-rise-natural.webp",
     imageAlt:
-      "Vital Rise em um jardim luminoso, entre uma folha curva, laranja, cúrcuma e reflexos de água",
+      "Vital Rise junto à janela, com um copo de água, laranja e uma mão apoiada na bancada",
     packshot: "/images/vital-rise-official.webp",
     flavor: "Laranja",
     dose: "3 g",
@@ -60,9 +60,9 @@ export const products: Record<ProductId, Product> = {
     title: "Seu ritual para noites mais tranquilas.",
     description:
       "Fórmula em pó para o seu cuidado à noite. Cada pote contém 30 doses.",
-    image: "/images/night-glow-garden.webp",
+    image: "/images/night-glow-natural.webp",
     imageAlt:
-      "Night Glow em um jardim noturno com lua, folha curva, passiflora, melissa e uvas",
+      "Night Glow sobre uma mesa de cabeceira de madeira, junto a um livro e um copo de água",
     packshot: "/images/night-glow-official.webp",
     flavor: "Uva",
     dose: "5 g",
@@ -101,10 +101,10 @@ export const products: Record<ProductId, Product> = {
     title: "Um cuidado que acompanha o seu dia.",
     description:
       "Vital Rise pela manhã. Night Glow à noite. As duas fórmulas Elunary juntas, em um kit que respeita cada momento da sua rotina.",
-    image: "/images/elunary-garden-hero.webp",
-    imageMobile: "/images/elunary-garden-mobile.webp",
+    image: "/images/elunary-natural-hero.webp",
+    imageMobile: "/images/elunary-natural-hero.webp",
     imageAlt:
-      "Vital Rise e Night Glow em um jardim de luz, sobre pedra clara e água, sob uma grande folha curva",
+      "Vital Rise e Night Glow sobre tecido claro e uma mesa oliva, sob a luz de uma janela",
     size: "90 g + 150 g",
     preparation:
       "Siga o modo de uso de cada produto e a orientação do profissional que acompanha você.",

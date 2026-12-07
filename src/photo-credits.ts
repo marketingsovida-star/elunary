@@ -1,0 +1,80 @@
+export const photoCredits = [
+  {
+    "id": "curcuma",
+    "title": "Curcuma longa roots.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Curcuma_longa_roots.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Curcuma_longa_roots.jpg",
+    "author": "Simon A. Eugster",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "photo-ingredient-curcuma",
+    "width": 1200,
+    "height": 494,
+    "modifications": "Redução e conversão para WebP. Enquadramento no site por CSS. Licença original preservada."
+  },
+  {
+    "id": "vitamin-c",
+    "title": "Orange-Whole-&-Split.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Orange-Whole-%26-Split.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Orange-Whole-%26-Split.jpg",
+    "author": "Evan-Amos",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "photo-ingredient-vitamin-c",
+    "width": 1200,
+    "height": 626,
+    "modifications": "Redução e conversão para WebP. Enquadramento no site por CSS. Licença original preservada."
+  },
+  {
+    "id": "green-coffee",
+    "title": "Green Coffee Beans (4075921494).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_Coffee_Beans_(4075921494).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Green_Coffee_Beans_%284075921494%29.jpg",
+    "author": "Michael Allen Smith@INeedCoffee from Seattle, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image": "photo-ingredient-green-coffee",
+    "width": 1200,
+    "height": 900,
+    "modifications": "Redução e conversão para WebP. Enquadramento no site por CSS. Licença original preservada."
+  },
+  {
+    "id": "melissa",
+    "title": "Starr 081031-0414 Melissa officinalis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Starr_081031-0414_Melissa_officinalis.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Starr_081031-0414_Melissa_officinalis.jpg",
+    "author": "Forest & Kim Starr",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "image": "photo-ingredient-melissa",
+    "width": 1200,
+    "height": 900,
+    "modifications": "Redução e conversão para WebP. Enquadramento no site por CSS. Licença original preservada."
+  },
+  {
+    "id": "passiflora",
+    "title": "Passiflora incarnata - Passion flower (14849002742).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Passiflora_incarnata_-_Passion_flower_(14849002742).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Passiflora_incarnata_-_Passion_flower_%2814849002742%29.jpg",
+    "author": "Andy Reago & Chrissy McClarren",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "image": "photo-ingredient-passiflora",
+    "width": 1200,
+    "height": 795,
+    "modifications": "Redução e conversão para WebP. Enquadramento no site por CSS. Licença original preservada."
+  },
+  {
+    "id": "l-theanine",
+    "title": "Csinensis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Csinensis.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Csinensis.jpg",
+    "author": "AxelBoldt at en.wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "image": "photo-ingredient-l-theanine",
+    "width": 1200,
+    "height": 900,
+    "modifications": "Redução e conversão para WebP. Enquadramento no site por CSS. Licença original preservada."
+  }
+];

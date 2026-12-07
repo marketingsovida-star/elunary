@@ -1,5 +1,7 @@
 # Elunary — Jardim de luz
 
+Registro histórico. As imagens desta direção foram substituídas após nova avaliação do usuário; ver [fotografia-natural.md](fotografia-natural.md) para a versão atual.
+
 ## Direção de arte
 
 Revisão de 7 de dezembro de 2026 a partir do pedido de mais personalidade, imagens de campanha mais marcantes e referências dos outros sites. Foram conferidos Henka (henkanutrition.com.br), Galli (gallibeauty.com.br) e Goldie (goldienutrition.com.br), além dos arquivos de campanha e componentes locais. Henka usa cenas dramáticas com folhas e luz; Galli, água e botânica; Goldie, cores e presença humana. A direção escolhida para trabalhar foi a de natureza, água e luz, coerente com o MIV Elunary. Uma pergunta opcional de preferência foi apresentada ao usuário; o trabalho prosseguiu nessa direção na ausência de resposta.

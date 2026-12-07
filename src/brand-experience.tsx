@@ -4,6 +4,7 @@ import { Moon, Sun, MilkOff, WheatOff } from "lucide-react";
 import { products } from "./data";
 import { assetUrl } from "./paths";
 import { CompositionButton } from "./composition-dialog";
+import { photoCredits } from "./photo-credits";
 
 type RitualId = "vital-rise" | "night-glow";
 
@@ -189,8 +190,8 @@ export function BotanicalHero() {
             <source
               media="(max-width: 700px)"
               srcSet={assetUrl(products.kit.imageMobile!)}
-              width="1122"
-              height="1402"
+              width="1536"
+              height="1024"
             />
           )}
           <img
@@ -349,39 +350,39 @@ export const ingredientStories = {
   "vital-rise": [
     {
       name: "Curcumina",
-      image: "garden-ingredient-curcuma",
-      alt: "Raiz de cúrcuma cortada, pó dourado e folhas verdes sob a luz natural",
+      image: "photo-ingredient-curcuma",
+      alt: "Fotografia de raízes, fatias e pó de cúrcuma",
       description: "Ativo presente na cúrcuma.",
     },
     {
-      name: "MAG TREO",
-      image: "garden-ingredient-mag-treo",
-      alt: "Cristais translúcidos junto à água, uma representação ilustrativa de MAG TREO",
-      description: "Representação visual do ativo.",
+      name: "Vitamina C",
+      image: "photo-ingredient-vitamin-c",
+      alt: "Fotografia de laranjas, uma delas cortada, como representação da vitamina C",
+      description: "Laranja como representação da vitamina C.",
     },
     {
       name: "Green coffee",
-      image: "garden-ingredient-green-coffee",
-      alt: "Grãos de café verde e folhas de cafeeiro sobre pedra clara",
+      image: "photo-ingredient-green-coffee",
+      alt: "Fotografia em detalhe de grãos de café verde antes da torra",
       description: "Grãos de café verde, antes da torra.",
     },
   ],
   "night-glow": [
     {
       name: "Melissa",
-      image: "garden-ingredient-melissa",
+      image: "photo-ingredient-melissa",
       alt: "Folhas delicadas e serrilhadas de Melissa officinalis",
       description: "Uma planta aromática na fórmula noturna.",
     },
     {
       name: "Passiflora",
-      image: "garden-ingredient-passiflora",
+      image: "photo-ingredient-passiflora",
       alt: "Flor de passiflora com pétalas claras, filamentos lilases e uma delicada rama verde",
       description: "Conhecida como a flor do maracujá.",
     },
     {
       name: "L-teanina",
-      image: "garden-ingredient-l-theanine",
+      image: "photo-ingredient-l-theanine",
       alt: "Folhas de chá verde como representação botânica da L-teanina",
       description: "Um dos aminoácidos de Night Glow.",
     },
@@ -460,12 +461,12 @@ export function IngredientGarden({
         >
           {items.map((item) => (
             <article className="ingredient-card" key={item.name}>
-              <div className="ingredient-image">
+              <div className={`ingredient-image ingredient-image--${item.image}`}>
                 <img
                   src={assetUrl(`/images/${item.image}.webp`)}
                   alt={item.alt}
-                  width="720"
-                  height="900"
+                  width={photoCredits.find((photo) => photo.image === item.image)?.width}
+                  height={photoCredits.find((photo) => photo.image === item.image)?.height}
                   loading="lazy"
                 />
               </div>
@@ -497,6 +498,21 @@ export function IngredientGarden({
             </button>
           </div>
         </div>
+        <details className="photo-credits">
+          <summary>Créditos das fotografias</summary>
+          <ul>
+            {items.map((item) => {
+              const credit = photoCredits.find((photo) => photo.image === item.image)!;
+              return (
+                <li key={item.image}>
+                  {item.name}: <a href={credit.source} target="_blank" rel="noreferrer">{credit.author}</a>
+                  {" · "}<a href={credit.licenseUrl} target="_blank" rel="noreferrer">{credit.license === "Public domain" ? "Domínio público" : credit.license}</a>.
+                </li>
+              );
+            })}
+          </ul>
+          <p>Fotografias via Wikimedia Commons. Redução e conversão para WebP; enquadramento adaptado. Licenças originais preservadas.</p>
+        </details>
       </div>
     </section>
   );
@@ -664,8 +680,8 @@ export function HomeKit({ children }: { children: ReactNode }) {
             <img
               src={assetUrl(products.kit.imageMobile!)}
               alt={products.kit.imageAlt}
-              width="1122"
-              height="1402"
+              width="1536"
+              height="1024"
               loading="lazy"
             />
             <CurvedEdge className="kit-art-wave" />
