@@ -30,7 +30,7 @@ Fontes iniciais consultadas em 2 de dezembro de 2026; mockups e fórmulas atuali
 
 ## Troca das imagens
 
-Os arquivos atuais são `elunary-garden-hero.webp`, `elunary-garden-mobile.webp`, `vital-rise-garden.webp`, `night-glow-garden.webp` e os seis `garden-ingredient-*.webp`, em `public/images/`. Os mockups originais `vital-rise-official.webp` e `night-glow-official.webp` permanecem na galeria. Enquadramentos e tratamento visual estão em `src/art-direction.css`; origem e prompts em `docs/jardim-de-luz.md`.
+Os arquivos atuais são `elunary-miv-hero.webp`, `vital-rise-miv.webp`, `night-glow-miv.webp` e os seis `photo-ingredient-*.webp`, em `public/images/`. Os mockups originais `vital-rise-official.webp` e `night-glow-official.webp` permanecem na galeria. Enquadramentos e tratamento visual estão em `src/editorial-miv.css`; origem e prompts em `docs/composicao-miv.md`. As fotografias dos ingredientes têm origem e licenças em `public/images/photo-credits.json` e créditos acessíveis na seção.
 
 ## Redesenho
 

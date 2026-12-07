@@ -1,5 +1,7 @@
 # Elunary — fotografia natural
 
+Registro histórico. A composição posterior está em [composicao-miv.md](composicao-miv.md). Os cenários desta versão foram substituídos; as seis fotografias reais dos ingredientes e seus créditos permanecem.
+
 Revisão de 7 de dezembro de 2026 após a rejeição da estética artificial de Jardim de luz. As folhas gigantes, água espelhada, musgo e lua saem das cenas de campanha. A direção passa a ser uma rotina crível: mesa junto à janela para Vital Rise, mesa de cabeceira para Night Glow, ambos juntos sobre madeira oliva para o kit. Presença humana discreta, sombras plausíveis, materiais foscos e menos objetos.
 
 Identidade preservada: marfim #F3EEE6, musgo #2B4034, oliva #858B5B, oliva clara #B4B993, terracota #B46F54 e café #403A33. Libre Caslon Display nos títulos e Source Sans 3 no texto. O impacto fica concentrado na imagem de abertura em toda a largura, com curva inferior; as demais seções mantêm organização, textos de uso e funções. A seção do jardim mantém a imagem e dimensões anteriores.

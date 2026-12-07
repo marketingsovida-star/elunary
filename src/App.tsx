@@ -222,8 +222,8 @@ function ProductImage({
       <img
         src={assetUrl(product.image)}
         alt={product.imageAlt}
-        width={packshot ? 1180 : product.id === "kit" ? 1536 : 1122}
-        height={packshot ? 1333 : product.id === "kit" ? 1024 : 1402}
+        width={packshot ? 1180 : 1536}
+        height={packshot ? 1333 : 1024}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
       />

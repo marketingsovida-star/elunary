@@ -197,8 +197,8 @@ export function BotanicalHero() {
           <img
             src={assetUrl(active.image)}
             alt={active.alt}
-            width={ritual === "kit" ? 1536 : 1122}
-            height={ritual === "kit" ? 1024 : 1402}
+            width="1536"
+            height="1024"
             fetchPriority="high"
           />
         </picture>
@@ -273,12 +273,11 @@ export function BotanicalHero() {
 export function ProductCollection() {
   return (
     <section
-      className="formula-collection wrap"
+      className="formula-collection ritual-stories"
       id="produtos"
       aria-labelledby="collection-title"
     >
-      <BrandRibbon className="collection-ribbon" />
-      <header className="collection-heading">
+      <header className="collection-heading wrap">
         <h2 id="collection-title">Seu dia, em dois momentos.</h2>
         <p>
           Uma fórmula para a manhã.
@@ -291,7 +290,7 @@ export function ProductCollection() {
           const day = id === "vital-rise";
           return (
             <article
-              className={`formula-card ${day ? "formula-card--day" : "formula-card--night"}`}
+              className={`formula-card ritual-story ${day ? "formula-card--day" : "formula-card--night"}`}
               id={day ? "ritual-manha" : "ritual-noite"}
               key={id}
               aria-labelledby={`${id}-story`}
@@ -304,11 +303,10 @@ export function ProductCollection() {
                 <img
                   src={assetUrl(product.image)}
                   alt={product.imageAlt}
-                  width="1122"
-                  height="1402"
+                  width="1536"
+                  height="1024"
                   loading="lazy"
                 />
-                <CurvedEdge className="formula-card-wave" />
               </Link>
               <div className="formula-card-copy">
                 <div className="formula-card-moment">
@@ -334,10 +332,11 @@ export function ProductCollection() {
                     to={`/${id}`}
                     className={`button ${day ? "" : "button-light"}`}
                   >
-                    Adquirir {product.name}
+                    Adquirir só {product.name}
                   </Link>
                 </div>
               </div>
+              <CurvedEdge className="ritual-story-edge" />
             </article>
           );
         })}
@@ -603,8 +602,8 @@ export function ProductRitual({ id }: { id: RitualId }) {
             <img
               src={assetUrl(product.image)}
               alt={product.imageAlt}
-              width="1122"
-              height="1402"
+              width="1536"
+              height="1024"
               loading="lazy"
             />
           </div>
