@@ -10,7 +10,9 @@ No computador a foto é dimensionada pela altura, com largura automática, para 
 
 Entre 901 e 1100 px, a altura da foto também é limitada pela largura da tela, com transição suave no topo. Isso reserva espaço para o título ampliado sem sobrepor os potes. Conferidas adicionalmente as larguras de 901 e 960 px, com título em uma linha e descrição em até três.
 
-O título “Viva o seu ritmo.” ocupa uma linha em todas as larguras verificadas. A descrição ocupa três linhas completas: “Mais disposição com Vital Rise.”, “Tranquilidade com Night Glow.” e “30 doses de cada no seu kit.” A terceira linha acrescenta a informação de rendimento dos rótulos, sem criar condição comercial ou benefício novo. Os nomes dos produtos têm peso 600.
+O título “Viva o seu ritmo.” ocupa uma linha em todas as larguras verificadas. A descrição é um parágrafo contínuo em três linhas, justificado na largura do título e do botão, sem quebras manuais nem frases em blocos separados. Texto principal: “Mais disposição de dia e tranquilidade à noite com Vital Rise e Night Glow. Um só kit com 30 doses de cada para seu ritual de cuidado.” Os nomes dos produtos têm peso 600.
+
+O parágrafo usa versões mais concisas quando há menos largura disponível, selecionadas por container queries relativas ao tamanho da fonte. As versões mantêm os dois produtos, disposição durante o dia, tranquilidade à noite e 30 doses de cada no kit. Apenas uma versão é exibida e exposta a leitores de tela. Isso preserva as três linhas sem reduzir o tamanho de leitura; na versão estreita a última linha mantém alinhamento natural para evitar grandes espaços entre palavras.
 
 A pedido do usuário, o conjunto de título, descrição e botão foi reduzido visualmente em 5%, de forma uniforme, para equilibrá-lo com os produtos. A escala é aplicada ao bloco e preserva as proporções internas e o alinhamento. No desktop de 1440 px, o título tem tamanho visual próximo de 83 px e a descrição de 23 px; no celular de 390 px, cerca de 52 e 19 px. O bloco é centralizado no espaço disponível acima da foto nas telas menores. A frase oficial do MIV permanece nas demais áreas da marca.
 
@@ -43,4 +45,5 @@ A animação contínua desta faixa é uma solicitação expressa do usuário e p
 - Após a revisão de texto, título com exatamente uma linha e descrição com duas ou três linhas em todas as 13 dimensões acima. Nenhum corte de texto ou rolagem lateral. Conferido também o estado visual do botão no hover.
 - Na revisão de alinhamento, 14 dimensões foram conferidas, incluindo 901 e 960 px: diferenças inferiores a 1 px entre as larguras de título, descrição e botão; mesma borda esquerda; título em uma linha, parágrafo em até três e botão dentro da primeira tela.
 - Após a redução de 5%, as mesmas 14 dimensões foram conferidas novamente: título em uma linha, descrição com exatamente três linhas, larguras alinhadas e botão dentro da primeira tela. Sem corte de texto ou rolagem lateral.
+- Na correção para parágrafo corrido, as 14 dimensões foram repetidas: três linhas por quebra natural do texto, sem `<br>` ou linhas de frases independentes; largura do parágrafo igual à do título e do botão. Conferência visual no desktop e celular e build concluídos.
 - Capturas revisadas visualmente nos tamanhos acima. As demais seções, galerias, fórmulas, ofertas e SAC não foram redesenhados nesta etapa.

@@ -66,7 +66,7 @@ export function BannerHero() {
         <div className="elunary-banner-copy wrap">
           <div className="elunary-banner-message">
             <h1 id="banner-title">Viva o seu ritmo.</h1>
-            <p className="elunary-banner-description hero__lead"><span className="elunary-banner-description-line">Mais disposição com <strong>Vital Rise.</strong></span><span className="elunary-banner-description-line">Tranquilidade com <strong>Night Glow.</strong></span><span className="elunary-banner-description-line">30 doses de cada no seu kit.</span></p>
+            <p className="elunary-banner-description hero__lead"><span className="elunary-banner-description-full">Mais disposição de dia e tranquilidade à noite com <strong>Vital Rise</strong> e <strong>Night Glow.</strong> Um só kit com 30 doses de cada para seu ritual de cuidado.</span><span className="elunary-banner-description-medium">Mais disposição de dia e tranquilidade à noite com <strong>Vital Rise</strong> e <strong>Night Glow.</strong> Um só kit com 30 doses de cada para sua rotina.</span><span className="elunary-banner-description-compact">Disposição de dia, calma à noite com <strong>Vital Rise</strong> e <strong>Night Glow.</strong> 30 doses de cada no kit.</span></p>
             <Link className="button btn elunary-banner-cta" to="/#rituais">Adquirir Kit</Link>
           </div>
         </div>

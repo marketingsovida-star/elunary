@@ -7,8 +7,17 @@
 .elunary-banner-copy { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; padding-block: 32px; }
 .elunary-banner-message { display: grid; width: max-content; max-width: 50%; transform: scale(.95); transform-origin: left center; }
 .elunary-banner h1 { font-size: clamp(72px, 6.1vw, 96px); line-height: 1.05; letter-spacing: -.025em; white-space: nowrap; }
-.elunary-banner-description { contain: inline-size; width: 100%; min-width: 0; max-width: none; font-size: 24px; font-weight: 450; line-height: 1.45; margin-top: 24px; text-wrap: pretty; }
-.elunary-banner-description-line { display: block; }
+.elunary-banner-description { container: banner-description / inline-size; width: 100%; min-width: 0; max-width: none; font-size: 24px; font-weight: 450; line-height: 1.45; margin-top: 24px; text-wrap: balance; text-align: justify; text-align-last: justify; }
+.elunary-banner-description-full, .elunary-banner-description-medium { display: none; }
+.elunary-banner-description-compact { display: block; text-wrap: pretty; text-align-last: left; }
+@container banner-description (min-width: 17.5em) {
+  .elunary-banner-description-medium { display: inline; }
+  .elunary-banner-description-compact { display: none; }
+}
+@container banner-description (min-width: 21em) {
+  .elunary-banner-description-full { display: inline; }
+  .elunary-banner-description-medium { display: none; }
+}
 .elunary-banner-description strong { font-weight: 600; white-space: nowrap; }
 .elunary-banner .elunary-banner-cta { width: 100%; min-height: 60px; min-width: 0; padding: 15px 30px; margin-top: 28px; justify-content: center; border: 1px solid var(--moss); background: var(--moss); color: var(--ivory); border-radius: 100px; font-size: 21px; font-weight: 600; box-shadow: 0 4px 12px rgba(31,48,28,.12); }
 .elunary-banner .elunary-banner-cta:hover { background: #42593c; border-color: #42593c; box-shadow: 0 6px 16px rgba(31,48,28,.17); }
