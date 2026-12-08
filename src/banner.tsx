@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { CalendarDays, GlassWater, MilkOff, SunMoon, WheatOff } from "lucide-react";
+import { CreditCard, MilkOff, ShieldCheck, Sprout, SunMoon, WheatOff } from "lucide-react";
 import { assetUrl } from "./paths";
 
 const benefits = [
+  { text: "7 dias de garantia", Icon: ShieldCheck },
+  { text: "Ingredientes selecionados", Icon: Sprout },
+  { text: "Parcele até 12x", Icon: CreditCard },
   { text: "Zero glúten", Icon: WheatOff },
-  { text: "Zero lactose", Icon: MilkOff },
-  { text: "30 doses por pote", Icon: CalendarDays },
-  { text: "Preparo prático", Icon: GlassWater },
-  { text: "Cuidado de manhã à noite", Icon: SunMoon },
+  { text: "Zero Lactose", Icon: MilkOff },
 ];
 
 function BenefitsRibbon() {

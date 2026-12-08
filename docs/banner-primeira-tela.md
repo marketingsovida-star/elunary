@@ -14,10 +14,13 @@ O slogan tem três linhas; abaixo, duas linhas de apoio distinguem Vital Rise e 
 
 Referências locais consultadas: Aora (`src/components/aora-home.tsx` e `src/styles.css`, loop de 24 s) e Henka (`src/styles.css`, loop de 38 s). Foram observados ritmo, espaçamento e continuidade; implementado um componente próprio nas cores Elunary.
 
-- Zero glúten e zero lactose: selos dos dois mockups oficiais.
-- 30 doses por pote: rótulos e dados dos dois produtos.
-- Preparo prático: fórmulas em pó, diluição em 100 ml de água fornecida pelo usuário.
-- Cuidado de manhã à noite: combinação Vital Rise pela manhã e Night Glow antes de deitar.
+- 7 dias de garantia.
+- Ingredientes selecionados.
+- Parcele até 12x.
+- Zero glúten.
+- Zero Lactose.
+
+Os cinco textos acima e sua ordem foram fornecidos expressamente pelo usuário em 8 de dezembro de 2026, substituindo os diferenciais da primeira versão. Ícones atualizados para garantia, ingredientes, pagamento e selos. Garantia e parcelamento são informações comerciais fornecidas pelo usuário; não foram inferidos de outras marcas. Preços e URLs de checkout continuam aguardando cadastro.
 
 Sem alegações médicas novas ou condições comerciais de outras marcas. Faixa musgo com texto marfim de 20 px (18 px nas telas menores), ícones oliva clara, espaçamento lateral de 24 px por item (19 px nas telas menores) e velocidade linear de 46 px/s. A duração é calculada da largura real do grupo com ResizeObserver, para não mudar a velocidade conforme fontes e viewport. Cada grupo repete os itens quatro vezes, e dois grupos iguais dão continuidade sem esticar o espaçamento na tela grande. Repetições são ocultas para tecnologias assistivas, que leem os cinco diferenciais uma vez. Uma luz suave atravessa o fundo da faixa em ciclo de 10 s. Pausa ao passar o ponteiro e botão explícito Pausar/Retomar interrompem o movimento e a luz. Com movimento reduzido, as animações param e a lista continua preenchendo a faixa, com rolagem horizontal disponível.
 
