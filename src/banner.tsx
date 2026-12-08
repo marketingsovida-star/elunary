@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { CreditCard, MilkOff, ShieldCheck, Sprout, WheatOff } from "lucide-react";
 import { assetUrl } from "./paths";
@@ -12,7 +12,6 @@ const benefits = [
 ];
 
 function BenefitsRibbon() {
-  const [paused, setPaused] = useState(false);
   const group = useRef<HTMLUListElement>(null);
   const track = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -25,7 +24,7 @@ function BenefitsRibbon() {
     return () => observer.disconnect();
   }, []);
   return (
-    <div className="banner-benefits" data-paused={paused || undefined}>
+    <div className="banner-benefits">
       <div className="banner-benefits-window" role="region" aria-label="Diferenciais Elunary" tabIndex={0}>
         <div className="banner-benefits-track" ref={track}>
           {[false, true].map((duplicate) => (
@@ -37,13 +36,6 @@ function BenefitsRibbon() {
           ))}
         </div>
       </div>
-      <button
-        className="banner-benefits-toggle"
-        type="button"
-        aria-label={paused ? "Retomar faixa de benefícios" : "Pausar faixa de benefícios"}
-        aria-pressed={paused}
-        onClick={() => setPaused(!paused)}
-      >{paused ? "Retomar" : "Pausar"}</button>
     </div>
   );
 }

@@ -120,7 +120,7 @@ function Header() {
         <div className="header-inner">
           <Link to="/" aria-label="Elunary, início" className="brand">
             <img
-              src={assetUrl("/brand/logo.svg")}
+              src={assetUrl("/brand/logo-light.svg")}
               alt="Elunary"
               width="190"
               height="26"
