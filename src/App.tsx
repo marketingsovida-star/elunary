@@ -20,8 +20,6 @@ import {
 import { faqs, products, type Product } from "./data";
 import { assetUrl } from "./paths";
 import {
-  BotanicalHero,
-  ProductCollection,
   FormulaIngredients,
   IngredientGarden,
   HomeKit,
@@ -29,6 +27,7 @@ import {
   ProductStandards,
 } from "./brand-experience";
 import { SupportPage, SupportPrompt } from "./support-page";
+import { AtelierHero, AtelierCollection, AtelierMotion } from "./atelier-home";
 
 const brandTitle = "Elunary — Dar luz ao que a vida precisa.";
 
@@ -221,9 +220,11 @@ function ProductImage({
     >
       <img
         src={assetUrl(product.image)}
+        srcSet={packshot ? undefined : `${assetUrl(product.image.replace('.webp', '-768.webp'))} 768w, ${assetUrl(product.image)} ${product.imageWidth}w`}
+        sizes="(max-width: 700px) calc(100vw - 44px), (max-width: 1372px) calc((100vw - 172px) / 2), 600px"
         alt={product.imageAlt}
-        width={packshot ? 1180 : 1536}
-        height={packshot ? 1333 : 1024}
+        width={packshot ? 1180 : product.imageWidth}
+        height={packshot ? 1333 : product.imageHeight}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
       />
@@ -356,8 +357,9 @@ function Home() {
   return (
     <>
       <PageMeta description="Vital Rise pela manhã e Night Glow à noite. Conheça a Elunary e escolha 1, 3 ou 5 unidades de cada produto ou do kit." />
-      <BotanicalHero />
-      <ProductCollection />
+      <AtelierMotion />
+      <AtelierHero />
+      <AtelierCollection />
       <FormulaIngredients />
       <HomeKit>
         <OfferSelector productId="kit" />

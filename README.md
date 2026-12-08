@@ -29,7 +29,7 @@ Sete testes cobrem as ofertas e o cliente do SAC. A verificação no navegador c
 
 ## Páginas
 
-- `/`: abertura com os dois produtos, apresentações amplas de manhã e noite, ingredientes com abas por fórmula, oferta do Kit Dia & Noite, marca e perguntas frequentes.
+- `/`: abertura fotográfica em duas camadas ligadas pela curva oliva, dupla de produtos, ingredientes com abas por fórmula, oferta do Kit Dia & Noite, marca e perguntas frequentes.
 - `/vital-rise` e `/night-glow`: informações do produto, composição em modal, modo de uso e ofertas avulsas.
 - `/sac`: formulário de atendimento conectado à central, com anexos, canal de retorno e protocolo. Informações sobre o uso dos dados ficam em `/sac#privacidade`.
 
@@ -70,12 +70,12 @@ Não há preços, descontos, avaliações, frete, garantias ou depoimentos fict�
 - Logotipos SVG oficiais em `public/brand/`.
 - Fontes WOFF2 e suas licenças OFL em `public/fonts/`.
 - Mockups oficiais com selos e cenas do kit e produtos em `public/images/`, otimizados para WebP.
-- Novo cenário botânico, seis imagens de ingredientes, formas orgânicas, seleção de cenas e movimento com redução opcional.
+- Campanha botânica coordenada, seis fotografias reais de ingredientes e curvas dos rótulos. Entrada única da abertura, resposta ao ponteiro e uma revelação fotográfica discreta na oferta; movimento reduzido respeitado.
 - Kit apenas na homepage, sem carrinho ou botão de sacola.
 - Direção visual, origem das imagens e prompts em `docs/redesenho.md`.
 - Campanha com mockups finais, refinamento visual e prompts novos em `docs/campanha-final.md`; estilos em `src/campaign.css`.
 - Organização das seções em `docs/layout-editorial.md`: dupla de produtos e ingredientes em uma seção compartilhada. A direção de arte posterior descrita abaixo substitui a abertura lateral dessa versão.
-- Direção de arte atual em `docs/composicao-miv.md`: apresentações amplas de manhã e noite, com as cenas do MIV atualizadas para os mockups corretos. Estilos em `src/editorial-miv.css`. Seis fotografias reais de ingredientes, créditos e composição em modal permanecem; a cena de campanha abre a galeria individual e o mockup original fica na segunda foto. `docs/fotografia-natural.md` e `docs/jardim-de-luz.md` registram propostas anteriores.
+- Direção de arte atual em `docs/campanha-botanica.md`: cinco ambientações novas construídas com os mockups oficiais, com luz, materiais e paleta consistentes. Componentes em `src/atelier-home.tsx`, estilos em `src/atelier.css`. A imagem original de cada embalagem permanece na segunda foto da galeria. Prompts, origem dos arquivos e limites da validação estão no documento. `docs/composicao-miv.md`, `docs/fotografia-natural.md` e `docs/jardim-de-luz.md` registram propostas anteriores.
 - Composições e preparações dos rótulos estão em `src/data.ts`.
 - Ver `docs/referencias.md` para a origem e as pendências de conteúdo.
 

@@ -30,8 +30,8 @@ Fontes iniciais consultadas em 2 de dezembro de 2026; mockups e fórmulas atuali
 
 ## Troca das imagens
 
-Os arquivos atuais são `elunary-miv-hero.webp`, `vital-rise-miv.webp`, `night-glow-miv.webp` e os seis `photo-ingredient-*.webp`, em `public/images/`. Os mockups originais `vital-rise-official.webp` e `night-glow-official.webp` permanecem na galeria. Enquadramentos e tratamento visual estão em `src/editorial-miv.css`; origem e prompts em `docs/composicao-miv.md`. As fotografias dos ingredientes têm origem e licenças em `public/images/photo-credits.json` e créditos acessíveis na seção.
+Os arquivos atuais são os cinco `atelier-*.webp` e os seis `photo-ingredient-*.webp`, em `public/images/`. Os mockups originais `vital-rise-official.webp` e `night-glow-official.webp` permanecem na galeria. Enquadramentos e tratamento visual estão em `src/atelier.css`; origem e prompts em `docs/campanha-botanica.md`. As fotografias reais dos ingredientes têm origem e licenças em `public/images/photo-credits.json` e créditos acessíveis na seção.
 
 ## Redesenho
 
-O cenário da abertura e as fotografias botânicas de cúrcuma, melissa, passiflora e café verde são ilustrações fotográficas produzidas com ImageGen. A direção e os prompts estão em `redesenho.md`. Os cartões não exibem quantidades; a composição completa preserva os valores dos rótulos no pop-up.
+A versão atual usa ambientações de campanha produzidas com ImageGen a partir dos mockups oficiais; não são fotografias de produtos físicos. As fotografias reais de ingredientes substituíram as ilustrações botânicas das primeiras propostas. Os cartões não exibem quantidades; a composição completa preserva os valores dos rótulos no pop-up. `redesenho.md` registra apenas a primeira proposta.

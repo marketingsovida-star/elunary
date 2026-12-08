@@ -463,6 +463,8 @@ export function IngredientGarden({
               <div className={`ingredient-image ingredient-image--${item.image}`}>
                 <img
                   src={assetUrl(`/images/${item.image}.webp`)}
+                  srcSet={`${assetUrl(`/images/${item.image}-640.webp`)} 640w, ${assetUrl(`/images/${item.image}.webp`)} ${photoCredits.find((photo) => photo.image === item.image)?.width}w`}
+                  sizes="(max-width: 700px) 78vw, (max-width: 820px) 28vw, (max-width: 1100px) 23vw, 400px"
                   alt={item.alt}
                   width={photoCredits.find((photo) => photo.image === item.image)?.width}
                   height={photoCredits.find((photo) => photo.image === item.image)?.height}
@@ -541,11 +543,12 @@ export function FormulaIngredients() {
       id="formulas"
       aria-labelledby="formula-botanicals-title"
     >
-      <div className="wrap botanicals-heading">
-        <div>
+      <div className="formula-shell wrap">
+        <header className="botanicals-heading">
           <h2 id="formula-botanicals-title">Por dentro das fórmulas.</h2>
           <p>Conheça alguns dos ingredientes e veja a composição completa.</p>
-        </div>
+        </header>
+        <div className="formula-body">
         <div
           className="formula-tabs"
           role="tablist"
@@ -570,7 +573,6 @@ export function FormulaIngredients() {
             </button>
           ))}
         </div>
-      </div>
       {ids.map((id) => (
         <div
           key={id}
@@ -582,6 +584,8 @@ export function FormulaIngredients() {
           <IngredientGarden id={id} showHeading={false} />
         </div>
       ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -675,12 +679,14 @@ export function HomeKit({ children }: { children: ReactNode }) {
           </p>
         </div>
         <div className="home-kit-layout">
-          <div className="kit-art kit-art--campaign">
+          <div className="kit-art kit-art--campaign" data-moment="picture-develops" data-moment-opts='{"look":"film","duration":1600}'>
             <img
               src={assetUrl(products.kit.imageMobile!)}
+              srcSet={`${assetUrl('/images/atelier-kit-offer-768.webp')} 768w, ${assetUrl(products.kit.imageMobile!)} 1122w`}
+              sizes="(max-width: 700px) calc(100vw - 44px), (max-width: 1372px) calc((100vw - 172px) / 2), 600px"
               alt={products.kit.imageAlt}
-              width="1536"
-              height="1024"
+              width="1122"
+              height="1402"
               loading="lazy"
             />
             <CurvedEdge className="kit-art-wave" />

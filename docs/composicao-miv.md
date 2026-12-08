@@ -1,5 +1,7 @@
 # Elunary — composição a partir do MIV
 
+Histórico: esta proposta foi substituída em 8 de dezembro de 2026 pela direção descrita em [campanha-botanica.md](campanha-botanica.md).
+
 Revisão após rejeição das ambientações de rotina e dos dois estudos gráficos. A Aora serve de referência para o ritmo comercial da página: abertura forte e apresentações amplas de cada fórmula. O manual Elunary define as imagens, a tipografia e a paleta. As imagens anteriores das propostas não são reaproveitadas nesta direção.
 
 Paleta: marfim #F3EEE6, musgo #2B4034, oliva #858B5B, oliva clara #B4B993, terracota #B46F54 e café #403A33. Fonte de expressão: Libre Caslon Display; texto: Source Sans 3. Alinhamento à esquerda e mensagens breves. O movimento visual vem da alternância das cenas, curvas e luz, sem acrescentar animações automáticas.

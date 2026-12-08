@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import { App } from "./App";
 import "./design.css";
 import "./campaign.css";
-import "./editorial-miv.css";
+import "./atelier.css";
 import { basePath } from "./paths";
 
 const root = document.getElementById("root")!;
