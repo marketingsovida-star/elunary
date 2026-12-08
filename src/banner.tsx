@@ -66,7 +66,7 @@ export function BannerHero() {
         <div className="elunary-banner-copy wrap">
           <div className="elunary-banner-message">
             <h1 id="banner-title">Viva o seu ritmo.</h1>
-            <p className="elunary-banner-description hero__lead">Dias com disposição e noites tranquilas. Descubra seu ritual com <span className="elunary-banner-products"><span>Vital Rise</span>{" + "}<span>Night Glow.</span></span></p>
+            <p className="elunary-banner-description hero__lead"><span className="elunary-banner-description-line">Mais disposição com <strong>Vital Rise.</strong></span><span className="elunary-banner-description-line">Tranquilidade com <strong>Night Glow.</strong></span><span className="elunary-banner-description-line">30 doses de cada no seu kit.</span></p>
             <Link className="button btn elunary-banner-cta" to="/#rituais">Adquirir Kit</Link>
           </div>
         </div>
