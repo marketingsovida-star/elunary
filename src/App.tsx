@@ -108,6 +108,17 @@ function Header() {
     <>
       <NavLink to="/vital-rise">Vital Rise</NavLink>
       <NavLink to="/night-glow">Night Glow</NavLink>
+      <Link
+        to="/#duvidas"
+        onClick={() => {
+          if (pathname === "/" && hash === "#duvidas")
+            document.getElementById("duvidas")?.scrollIntoView();
+        }}
+        className={pathname === "/" && hash === "#duvidas" ? "active" : undefined}
+        aria-current={pathname === "/" && hash === "#duvidas" ? "location" : undefined}
+      >
+        Dúvidas
+      </Link>
       <NavLink to="/sac">Atendimento</NavLink>
     </>
   );
@@ -129,22 +140,17 @@ function Header() {
           <nav className="desktop-nav" aria-label="Navegação principal">
             {links}
           </nav>
-          <div className="header-actions">
-            <Link to="/#rituais" className="shop-link">
-              Adquirir Kit
-            </Link>
-            <button
-              ref={menuButton}
-              type="button"
-              className="menu-button"
-              aria-label={open ? "Fechar menu" : "Abrir menu"}
-              aria-controls="mobile-nav"
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
-            >
-              {open ? <X /> : <Menu />}
-            </button>
-          </div>
+          <button
+            ref={menuButton}
+            type="button"
+            className="menu-button"
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-controls="mobile-nav"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
         </div>
         {open && (
           <nav
@@ -153,9 +159,7 @@ function Header() {
             aria-label="Navegação de celular"
             onClick={() => setOpen(false)}
           >
-            <Link to="/">Início</Link>
             {links}
-            <Link to="/#rituais">Adquirir Kit</Link>
           </nav>
         )}
       </header>
