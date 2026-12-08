@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { CreditCard, MilkOff, ShieldCheck, Sprout, SunMoon, WheatOff } from "lucide-react";
+import { CreditCard, MilkOff, ShieldCheck, Sprout, WheatOff } from "lucide-react";
 import { assetUrl } from "./paths";
 
 const benefits = [
@@ -66,8 +66,8 @@ export function BannerHero() {
         <div className="elunary-banner-copy wrap">
           <div className="elunary-banner-message">
             <h1 id="banner-title">Viva o seu ritmo.</h1>
-            <p className="elunary-banner-description hero__lead">Mais disposição de dia e tranquilidade à noite. Cuide de você com <span className="elunary-banner-products">Vital Rise + Night Glow.</span></p>
-            <Link className="button btn elunary-banner-cta" to="/#rituais"><span>Adquirir Kit</span><span className="elunary-cta-seal" aria-hidden="true"><SunMoon size={25} strokeWidth={1.4} /></span></Link>
+            <p className="elunary-banner-description hero__lead">Mais disposição de dia e tranquilidade à noite. Descubra <span className="elunary-banner-products">Vital Rise + Night Glow.</span></p>
+            <Link className="button btn elunary-banner-cta" to="/#rituais">Adquirir Kit</Link>
           </div>
         </div>
       </div>
