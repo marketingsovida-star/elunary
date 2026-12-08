@@ -1,5 +1,7 @@
 # Elunary — campanha botânica coordenada
 
+Atualização da abertura: a imagem em duas camadas descrita nesta proposta foi substituída pela foto enviada pelo usuário. A etapa restrita ao banner e à faixa está em [banner-primeira-tela.md](banner-primeira-tela.md). As demais cenas de campanha continuam nas seções e galerias.
+
 Kind: product / other. Revisão de 8 de dezembro de 2026, após a rejeição das versões anteriores. Aplicadas frontend-design e ImageGen; instalada Design Taste Frontend (Leonxlnx/taste-skill, 2.5.1). O MIV e as decisões do usuário prevalecem sobre recomendações genéricas da skill: paleta e fontes fixas, curvas, composição em abas/modal, galeria, quatro páginas, ofertas de 1/3/5 sem preço/checkout e dimensões da seção do jardim.
 
 ## Direção e sistema

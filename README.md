@@ -29,7 +29,7 @@ Sete testes cobrem as ofertas e o cliente do SAC. A verificação no navegador c
 
 ## Páginas
 
-- `/`: abertura fotográfica em duas camadas ligadas pela curva oliva, dupla de produtos, ingredientes com abas por fórmula, oferta do Kit Dia & Noite, marca e perguntas frequentes.
+- `/`: banner com a foto enviada pelo usuário e faixa animada de diferenciais na primeira tela, dupla de produtos, ingredientes com abas por fórmula, oferta do Kit Dia & Noite, marca e perguntas frequentes.
 - `/vital-rise` e `/night-glow`: informações do produto, composição em modal, modo de uso e ofertas avulsas.
 - `/sac`: formulário de atendimento conectado à central, com anexos, canal de retorno e protocolo. Informações sobre o uso dos dados ficam em `/sac#privacidade`.
 
@@ -75,7 +75,7 @@ Não há preços, descontos, avaliações, frete, garantias ou depoimentos fict�
 - Direção visual, origem das imagens e prompts em `docs/redesenho.md`.
 - Campanha com mockups finais, refinamento visual e prompts novos em `docs/campanha-final.md`; estilos em `src/campaign.css`.
 - Organização das seções em `docs/layout-editorial.md`: dupla de produtos e ingredientes em uma seção compartilhada. A direção de arte posterior descrita abaixo substitui a abertura lateral dessa versão.
-- Direção de arte atual em `docs/campanha-botanica.md`: cinco ambientações novas construídas com os mockups oficiais, com luz, materiais e paleta consistentes. Componentes em `src/atelier-home.tsx`, estilos em `src/atelier.css`. A imagem original de cada embalagem permanece na segunda foto da galeria. Prompts, origem dos arquivos e limites da validação estão no documento. `docs/composicao-miv.md`, `docs/fotografia-natural.md` e `docs/jardim-de-luz.md` registram propostas anteriores.
+- Direção de arte em `docs/campanha-botanica.md`: ambientações construídas com os mockups oficiais, com luz, materiais e paleta consistentes. A abertura foi depois substituída pela foto fornecida pelo usuário, conforme `docs/banner-primeira-tela.md`; componente em `src/banner.tsx`, estilos em `src/atelier.css`. A imagem original de cada embalagem permanece na segunda foto da galeria. Prompts, origem dos arquivos e limites da validação estão nos documentos. `docs/composicao-miv.md`, `docs/fotografia-natural.md` e `docs/jardim-de-luz.md` registram propostas anteriores.
 - Composições e preparações dos rótulos estão em `src/data.ts`.
 - Ver `docs/referencias.md` para a origem e as pendências de conteúdo.
 

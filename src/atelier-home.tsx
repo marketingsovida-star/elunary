@@ -27,41 +27,7 @@ export function AtelierMotion() {
   return null;
 }
 
-function HeroWave() {
-  return (
-    <svg className="atelier-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-      <defs><clipPath id="atelier-stage-curve" clipPathUnits="objectBoundingBox"><path d="M0 .12C.172 -.02 .274 .07 .46 .11S.784 .23 1 .08V1H0Z" /></clipPath></defs>
-      <path d="M0 48C232-25 341 29 548 63S1080 126 1440 46V110H0Z" fill="var(--light-olive)" />
-    </svg>
-  );
-}
-
-export function AtelierHero() {
-  return (
-    <section className="atelier-hero hero" data-enter aria-labelledby="atelier-title">
-      <div className="atelier-light">
-        <img className="atelier-light-photo" src={assetUrl("/images/atelier-light.webp")} srcSet={`${assetUrl('/images/atelier-light-1152.webp')} 1152w, ${assetUrl('/images/atelier-light.webp')} 1536w`} sizes="(max-width: 700px) 150vw, 100vw" alt="" width="1536" height="1024" fetchPriority="high" />
-        <div className="atelier-hero-copy wrap"><div>
-          <h1 id="atelier-title">Dar luz ao que<br />a vida precisa.</h1>
-          <p className="hero__lead">Vital Rise pela manhã. Night Glow à noite.<br />Dois rituais Elunary para o seu dia.</p>
-          <Link className="button btn" to="/#rituais">Adquirir Kit</Link>
-        </div></div>
-        <HeroWave />
-      </div>
-      <div className="atelier-stage">
-        <div className="atelier-stage-picture" data-enter-media>
-          <img src={assetUrl(products.kit.image)} srcSet={`${assetUrl('/images/atelier-kit-768.webp')} 768w, ${assetUrl(products.kit.image)} 1536w`} sizes="(max-width: 700px) 100vw, 70vw" alt={products.kit.imageAlt} width="1536" height="1024" fetchPriority="high" data-source="Elunary campaign" data-subject="Vital Rise e Night Glow" />
-        </div>
-        <div className="atelier-stage-content wrap"><div>
-          <img src={assetUrl("/brand/logo-light.svg")} alt="" width="172" height="24" className="atelier-stage-mark" />
-          <p className="atelier-stage-names">Vital Rise<br />e Night Glow</p>
-          <p className="atelier-stage-fact">30 doses de cada fórmula.</p>
-          <a href="#produtos" className="atelier-text-link">Conhecer os produtos</a>
-        </div></div>
-      </div>
-    </section>
-  );
-}
+export { BannerHero as AtelierHero } from "./banner";
 
 export function AtelierCollection() {
   return (
