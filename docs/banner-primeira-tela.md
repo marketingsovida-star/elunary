@@ -69,3 +69,5 @@ A paleta das ações agora usa tokens compartilhados: marfim `#f3eee6`, texto ve
 - Na revisão terracota do CTA, build e pré-renderização aprovados. Chromium confirmou fundo-base `rgb(180, 111, 84)`, texto `rgb(16, 26, 19)`, degradê de luz, sombras, mudança de cor no hover, foco visível e destino `/#rituais`. Redução de movimento conferida; capturas desktop e celular revisadas visualmente. Dimensões e conteúdo do banner e da faixa foram preservados.
 
 - Na correção de cor a partir dos mockups, apenas fundo-base (`#C3815F`) e variação de hover (`#CC8D6C`) foram alterados no CSS; contorno, relevo, brilho e dimensões foram preservados. Build, pré-renderização e verificação do CTA no Chromium aprovados. Conferidos cor computada `rgb(195, 129, 95)`, hover, foco, destino `/#rituais`, redução de movimento e capturas desktop/celular.
+
+- Na adaptação Viva One, a seleção responsiva da foto do celular passou a reservar 200vw, para considerar a largura da imagem ajustada pela altura e fornecer o arquivo maior nas telas densas. Enquadramento, texto, botão e altura da primeira tela permanecem iguais.

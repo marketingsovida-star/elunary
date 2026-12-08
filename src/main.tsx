@@ -5,6 +5,7 @@ import { App } from "./App";
 import "./design.css";
 import "./campaign.css";
 import "./atelier.css";
+import "./ritual-layout.css";
 import { basePath } from "./paths";
 
 const root = document.getElementById("root")!;

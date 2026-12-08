@@ -1,0 +1,59 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "key": "vital_cutout_clean",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-89b2f958-2304-421d-8f0f-1aa24f64d2de.png",
+      "file": "public/images/ritual-vital-rise-cutout.webp",
+      "prompt": "Edit target: the provided transparent Elunary Vital Rise jar cutout. Precise edge cleanup only. Remove ALL detached white specks and the white ragged halo surrounding the jar, especially above the lid, near the shoulders and along the bottom. Keep every pixel of the solid original jar and printed label unchanged: exact original silhouette, white ribbed lid, ELUNARY logo, Vital Rise, 90 g · 30 doses, all leaf graphics, seals and colors. The alpha edge must be professionally clean and anti-aliased, with no outside background and no fringe. No redesign, no new scene, no added shadows. Whole upright front-facing jar centered with a small even genuinely transparent margin. High resolution ecommerce production cutout."
+    },
+    {
+      "key": "night_cutout_clean",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-9a1d7d5f-6965-419b-a478-066659ab8637.png",
+      "file": "public/images/ritual-night-glow-cutout.webp",
+      "prompt": "Edit target: the provided transparent Elunary Night Glow jar cutout. Precise edge cleanup only. Remove ALL detached white specks and the white ragged halo surrounding the jar, especially above the lid, near the shoulders and along the bottom. Keep every pixel of the solid original jar and printed label unchanged: exact original silhouette, white ribbed lid, ELUNARY logo, Night Glow, 150 g · 30 doses, all leaf graphics, seals and colors. The alpha edge must be professionally clean and anti-aliased, with no outside background and no fringe. No redesign, no new scene, no added shadows. Whole upright front-facing jar centered with a small even genuinely transparent margin. High resolution ecommerce production cutout."
+    },
+    {
+      "key": "kit_one",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-e2cfccc7-2222-4853-977a-f61de585703e.png",
+      "file": "public/images/ritual-kit-1.webp",
+      "prompt": "Use case: compositing / product photography. Create a high resolution SQUARE ecommerce photograph of ONE complete Elunary kit: EXACTLY ONE Vital Rise jar (input 1, 90 g · 30 doses) and EXACTLY ONE Night Glow jar (input 2, 150 g · 30 doses). Keep both packages completely faithful to the original inputs: labels, names, typography, leaf graphics, orange-brown seals, white lids. Vital Rise stands left, Night Glow slightly taller on the right. Whole jars and labels fully visible, neither overlapping the other's text. Put both on warm ivory limestone counter, a window softly blurred to the left and an olive branch high in the right background, matching professional botanical wellness ecommerce photography. Very natural soft neutral warm daylight, fine stone texture, honest matte materials and contact shadows. Products occupy 70% of image height with comfortable margins. No additional jars, no product redesign, no text outside labels, no floating ingredients, no dramatic golden glow, no people, no watermark."
+    },
+    {
+      "key": "kit_three",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-4e6411c4-01c2-4ca8-a0df-3645ed9c3ba9.png",
+      "file": "public/images/ritual-kit-3.webp",
+      "prompt": "Official mockups as identity references; square botanical wellness photograph with exactly three Vital Rise and three Night Glow jars on ivory limestone, soft natural window light and olive branch; preserve packaging, labels, names, weights, seals; no cropped jars or added text."
+    },
+    {
+      "key": "kit_five",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-db989b88-6b7e-46e1-a987-6af28fa82253.png",
+      "file": "public/images/ritual-kit-5.webp",
+      "prompt": "Use case: compositing. Create a premium, highly realistic SQUARE ecommerce product photograph for Elunary. Use the provided official packaging as exact identity references. Preserve white ribbed lids, cream textured labels, ELUNARY logo and leaf symbol, green/olive curved graphics, orange-brown seals and ALL product names and weights exactly. No label redesign or invented text. Warm ivory limestone counter by a softly lit window, a small olive branch softly blurred only in upper background. Natural neutral warm daylight, fine stone texture and soft leaf shadows, honest matte materials, realistic contact shadows. No people, no extra bottles, no floating ingredients, no fantasy glow, no heavy gold cast, no watermark. Whole jars visible, comfortable margins; jars fill roughly 70% of the square. Show EXACTLY TEN jars for FIVE complete kits: FIVE shorter Vital Rise jars (90 g · 30 doses) across the FRONT row and FIVE taller Night Glow jars (150 g · 30 doses) across the BACK row, on a slightly raised 8cm limestone ledge. All ten jars clearly countable; all labels face camera. The back row stands high enough to show Night Glow titles and different dark green labels. Count every jar before finalizing: 5 Vital Rise + 5 Night Glow =10. No extra jars."
+    },
+    {
+      "key": "vital_three",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-36b6887d-b5d0-47ed-936c-8c0c61e6674c.png",
+      "file": "public/images/ritual-vital-rise-3.webp",
+      "prompt": "Use case: compositing. Create a premium, highly realistic SQUARE ecommerce product photograph for Elunary. Use the provided official packaging as exact identity references. Preserve white ribbed lids, cream textured labels, ELUNARY logo and leaf symbol, green/olive curved graphics, orange-brown seals and ALL product names and weights exactly. No label redesign or invented text. Warm ivory limestone counter by a softly lit window, a small olive branch softly blurred only in upper background. Natural neutral warm daylight, fine stone texture and soft leaf shadows, honest matte materials, realistic contact shadows. No people, no extra bottles, no floating ingredients, no fantasy glow, no heavy gold cast, no watermark. Whole jars visible, comfortable margins; jars fill roughly 70% of the square. Show EXACTLY THREE jars of Vital Rise, 90 g · 30 doses each. Arrange three jars as a shallow triangle, one centered slightly in front, two behind; every front label fully readable. Vital Rise jar from input remains identical. Nothing else on the counter."
+    },
+    {
+      "key": "vital_five",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-2810b7d6-5185-48cf-97be-d50ee8a9c288.png",
+      "file": "public/images/ritual-vital-rise-5.webp",
+      "prompt": "Use case: compositing. Create a premium, highly realistic SQUARE ecommerce product photograph for Elunary. Use the provided official packaging as exact identity references. Preserve white ribbed lids, cream textured labels, ELUNARY logo and leaf symbol, green/olive curved graphics, orange-brown seals and ALL product names and weights exactly. No label redesign or invented text. Warm ivory limestone counter by a softly lit window, a small olive branch softly blurred only in upper background. Natural neutral warm daylight, fine stone texture and soft leaf shadows, honest matte materials, realistic contact shadows. No people, no extra bottles, no floating ingredients, no fantasy glow, no heavy gold cast, no watermark. Whole jars visible, comfortable margins; jars fill roughly 70% of the square. Show EXACTLY FIVE jars of Vital Rise, 90 g · 30 doses each. Two jars in front and three behind in a shallow staggered arrangement so all five jars are clearly countable and all five labels are visible, facing camera. Vital Rise jar from input remains identical. Nothing else on the counter."
+    },
+    {
+      "key": "night_three",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-378e0815-2d65-48aa-9d05-20f4594886b4.png",
+      "file": "public/images/ritual-night-glow-3.webp",
+      "prompt": "Use case: compositing. Create a premium, highly realistic SQUARE ecommerce product photograph for Elunary. Use the provided official packaging as exact identity references. Preserve white ribbed lids, cream textured labels, ELUNARY logo and leaf symbol, green/olive curved graphics, orange-brown seals and ALL product names and weights exactly. No label redesign or invented text. Warm ivory limestone counter by a softly lit window, a small olive branch softly blurred only in upper background. Natural neutral warm daylight, fine stone texture and soft leaf shadows, honest matte materials, realistic contact shadows. No people, no extra bottles, no floating ingredients, no fantasy glow, no heavy gold cast, no watermark. Whole jars visible, comfortable margins; jars fill roughly 70% of the square. Show EXACTLY THREE jars of Night Glow, 150 g · 30 doses each. Arrange three jars as a shallow triangle, one centered slightly in front, two behind; every front label fully readable. Night Glow jar from input remains identical. Nothing else on the counter."
+    },
+    {
+      "key": "night_five",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-5908036d-06b0-485c-8002-856733248aee.png",
+      "file": "public/images/ritual-night-glow-5.webp",
+      "prompt": "Use case: compositing. Create a premium, highly realistic SQUARE ecommerce product photograph for Elunary. Use the provided official packaging as exact identity references. Preserve white ribbed lids, cream textured labels, ELUNARY logo and leaf symbol, green/olive curved graphics, orange-brown seals and ALL product names and weights exactly. No label redesign or invented text. Warm ivory limestone counter by a softly lit window, a small olive branch softly blurred only in upper background. Natural neutral warm daylight, fine stone texture and soft leaf shadows, honest matte materials, realistic contact shadows. No people, no extra bottles, no floating ingredients, no fantasy glow, no heavy gold cast, no watermark. Whole jars visible, comfortable margins; jars fill roughly 70% of the square. Show EXACTLY FIVE jars of Night Glow, 150 g · 30 doses each. Two jars in front and three behind in a shallow staggered arrangement so all five jars are clearly countable and all five labels are visible, facing camera. Night Glow jar from input remains identical. Nothing else on the counter."
+    }
+  ]
+}

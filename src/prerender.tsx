@@ -5,7 +5,7 @@ import { products } from "./data";
 import { basePath } from "./paths";
 
 const homeDescription =
-  "Conheça Vital Rise e Night Glow. Dois rituais Elunary, do amanhecer ao seu momento de pausa. Avulsos e kits com 1, 3 ou 5 opções.";
+  "Vital Rise pela manhã e Night Glow à noite. Conheça as fórmulas Elunary e o Kit Dia & Noite. Garantia de 7 dias e frete grátis nas opções de 3 e 5.";
 export const pages = [
   {
     path: "/",
@@ -16,6 +16,7 @@ export const pages = [
     path: `/${id}`,
     title: `${products[id].name} | Elunary`,
     description: `${products[id].title} ${products[id].description}`,
+    image: `/images/ritual-${id}-3.webp`,
   })),
   {
     path: "/sac",

@@ -49,7 +49,7 @@ export function BannerHero() {
           className="elunary-banner-image"
           src={assetUrl("/images/banner-kit-elunary.webp")}
           srcSet={`${assetUrl("/images/banner-kit-elunary-1024.webp")} 1024w, ${assetUrl("/images/banner-kit-elunary.webp")} 1672w`}
-          sizes="(max-width: 900px) 115vw, 100vw"
+          sizes="(max-width: 900px) 200vw, 100vw"
           width="1672"
           height="941"
           alt="Vital Rise e Night Glow entre folhas iluminadas, sobre pedra natural"

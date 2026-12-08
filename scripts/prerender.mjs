@@ -41,7 +41,7 @@ try {
       )
       .replace(
         "</head>",
-        `<meta property="og:title" content="${escape(page.title)}" /><meta property="og:description" content="${escape(page.description)}" /><meta property="og:type" content="website" /><meta property="og:image" content="https://elunary.com.br${basePath}/images/elunary-miv-hero.webp" /><meta name="twitter:card" content="summary_large_image" />${page.path === "/404" ? '<meta name="robots" content="noindex" />' : ""}</head>`,
+        `<meta property="og:title" content="${escape(page.title)}" /><meta property="og:description" content="${escape(page.description)}" /><meta property="og:type" content="website" /><meta property="og:image" content="https://elunary.com.br${basePath}${page.image ?? "/images/ritual-kit-1.webp"}" /><meta name="twitter:card" content="summary_large_image" />${page.path === "/404" ? '<meta name="robots" content="noindex" />' : ""}</head>`,
       );
     html = html.replace("</head>", `${imageHints.join("")}</head>`);
     const output =

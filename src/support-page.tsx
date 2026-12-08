@@ -119,32 +119,12 @@ export function SupportPage() {
         <p>Atendimento Elunary</p>
         <h1>Como podemos ajudar?</h1>
         <span>
-          Conte com a gente para esclarecer dúvidas e cuidar do seu pedido.
+          Abra um chamado e escolha como receber a resposta: e-mail, WhatsApp ou
+          ligação. Conte com a equipe para esclarecer dúvidas e cuidar do seu
+          pedido.
         </span>
       </header>
       <div className="support-layout">
-        <aside className="support-guide">
-          <h2>Vamos conversar.</h2>
-          <p>
-            Preencha o formulário e escolha como prefere receber nossa resposta.
-          </p>
-          <div>
-            <h3>Sobre um pedido</h3>
-            <p>
-              Se tiver o número do pedido, informe na mensagem. Fotos ou
-              documentos podem ajudar a entender o que aconteceu.
-            </p>
-          </div>
-          <div>
-            <h3>Sobre os produtos</h3>
-            <p>
-              Fale com a equipe sobre Vital Rise, Night Glow ou o kit. Para
-              orientações de uso, consulte também o profissional que acompanha
-              você.
-            </p>
-          </div>
-          <a href="#privacidade">Como usamos seus dados</a>
-        </aside>
         {sent ? (
           <div
             className="support-confirmation"
@@ -352,6 +332,10 @@ export function SupportPage() {
             </fieldset>
           </form>
         )}
+      </div>
+      <div className="support-shortcuts">
+        <Link to="/#duvidas">Consultar perguntas frequentes</Link>
+        <a href="#privacidade">Como usamos seus dados</a>
       </div>
       <section className="support-privacy" id="privacidade">
         <h2>Seus dados, com cuidado.</h2>

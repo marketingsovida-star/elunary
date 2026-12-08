@@ -1,6 +1,6 @@
 # Elunary
 
-Site da marca Elunary, desenvolvido para a conta GitHub `marketingsovida-star` (marketing.sovida). React 19, TypeScript e Vite. A organização dos rituais e ofertas parte dos sites Aora e Duet; a identidade é a do MIV Elunary.
+Site da marca Elunary, desenvolvido para a conta GitHub `marketingsovida-star` (marketing.sovida). React 19, TypeScript e Vite. A adaptação atual segue as proporções e a estrutura comercial da Viva One, com identidade do MIV Elunary e abertura aprovada pelo usuário.
 
 Domínio de produção: [elunary.com.br](https://elunary.com.br/), com DNS na Cloudflare, certificado aprovado e Enforce HTTPS ativo no GitHub Pages.
 
@@ -29,8 +29,8 @@ Sete testes cobrem as ofertas e o cliente do SAC. A verificação no navegador c
 
 ## Páginas
 
-- `/`: banner com a foto enviada pelo usuário e faixa animada de diferenciais na primeira tela, dupla de produtos, ingredientes com abas por fórmula, oferta do Kit Dia & Noite, marca e perguntas frequentes.
-- `/vital-rise` e `/night-glow`: informações do produto, composição em modal, modo de uso e ofertas avulsas.
+- `/`: banner aprovado, duas apresentações de produto com cinco cartões de ingredientes cada, oferta do Kit Dia & Noite com galeria para 1/3/5 kits, benefícios e perguntas frequentes.
+- `/vital-rise` e `/night-glow`: galeria com 1/3/5 unidades e imagem de contexto, ofertas, abas de garantia/pagamento/entrega, composição em modal e modo de uso.
 - `/sac`: formulário de atendimento conectado à central, com anexos, canal de retorno e protocolo. Informações sobre o uso dos dados ficam em `/sac#privacidade`.
 
 O kit é vendido apenas na seção `/#rituais`. Os antigos endereços `/kit-dia-e-noite`, `/loja` e `/privacidade` redirecionam para as seções correspondentes, sem criar outras páginas.
@@ -61,7 +61,7 @@ Todos os preços e checkouts começam como `null`. O botão só vira um link de 
 1: { priceInCents: null, checkoutUrl: null }
 ```
 
-Não há preços, descontos, avaliações, frete, garantias ou depoimentos fictícios.
+Não há preços, descontos, avaliações ou depoimentos fictícios. Em 8 de dezembro de 2026, o usuário confirmou as mesmas condições da Viva One: garantia de 7 dias após o recebimento, frete grátis nas opções de 3 e 5 unidades ou kits, entrega nacional e parcelamento em até 12x. Essas condições aparecem nas ofertas, abas e dúvidas; preços e checkouts continuam pendentes.
 
 ## Identidade e conteúdo
 
@@ -71,7 +71,8 @@ Não há preços, descontos, avaliações, frete, garantias ou depoimentos fict�
 - Fontes WOFF2 e suas licenças OFL em `public/fonts/`.
 - Mockups oficiais com selos e cenas do kit e produtos em `public/images/`, otimizados para WebP.
 - Campanha botânica coordenada, seis fotografias reais de ingredientes e curvas dos rótulos. Entrada única da abertura, resposta ao ponteiro e uma revelação fotográfica discreta na oferta; movimento reduzido respeitado.
-- Kit apenas na homepage, sem carrinho ou botão de sacola.
+- Kit apenas na homepage, sem carrinho ou botão de sacola. Cabeçalho no fluxo da página, com os links Vital Rise, Night Glow, Dúvidas e Atendimento.
+- Adaptação Viva One em `src/ritual-experience.tsx` e `src/ritual-layout.css`. Direção, condições comerciais e verificação em `docs/redesenho-vivaone.md`; nove imagens de campanha e seus prompts registrados em `docs/campanha-vivaone-assets.json`. Imagens em WebP com versões responsivas e miniaturas locais.
 - Direção visual, origem das imagens e prompts em `docs/redesenho.md`.
 - Campanha com mockups finais, refinamento visual e prompts novos em `docs/campanha-final.md`; estilos em `src/campaign.css`.
 - Organização das seções em `docs/layout-editorial.md`: dupla de produtos e ingredientes em uma seção compartilhada. A direção de arte posterior descrita abaixo substitui a abertura lateral dessa versão.
@@ -85,4 +86,4 @@ O diretório de publicação é `dist/`, gerado por `npm run build`. Há configu
 
 O workflow `.github/workflows/pages.yml` publica no GitHub Pages após alterações na `main`. Ele usa `VITE_BASE_PATH=/` para servir recursos, links e rotas na raiz de `elunary.com.br`, cadastrado em Settings → Pages → Custom domain. O build local usa a mesma raiz. O DNS fica na Cloudflare: quatro registros A em `@` para os IPs do GitHub Pages e um CNAME em `www` para `marketingsovida-star.github.io`, inicialmente como DNS only. Após a validação DNS e a emissão do certificado, habilitar Enforce HTTPS no GitHub Pages.
 
-Antes do lançamento comercial: confirmar a versão final dos rótulos, cadastrar preços e checkouts e definir as políticas comerciais. Os mockups foram substituídos pelos arquivos com selos enviados pelo usuário, e o preparo e as composições foram atualizados com as informações de 7 de dezembro de 2026.
+Antes do lançamento comercial: confirmar a versão final dos rótulos e cadastrar preços e checkouts com as condições comerciais já aprovadas pelo usuário. Os mockups foram substituídos pelos arquivos com selos enviados pelo usuário, e o preparo e as composições foram atualizados com as informações de 7 de dezembro de 2026.
