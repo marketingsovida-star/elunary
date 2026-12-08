@@ -19,11 +19,13 @@
   .elunary-banner-description-medium { display: none; }
 }
 .elunary-banner-description strong { font-weight: 600; white-space: nowrap; }
-.elunary-banner .elunary-banner-cta { position: relative; isolation: isolate; width: 100%; min-height: 60px; min-width: 0; padding: 15px 30px; margin-top: 28px; justify-content: center; border: 1px solid rgba(35,57,45,.42); background: linear-gradient(115deg, #faf7ef, var(--action-bg) 52%, #e4e8d2); color: var(--action-ink); border-radius: 100px; font-size: 22px; font-weight: 650; line-height: 1.25; box-shadow: inset 0 1px 0 #fffcf5, inset 0 -2px 0 rgba(35,57,45,.1), 0 5px 14px rgba(31,48,28,.16); transition: background .22s, border-color .22s, box-shadow .22s, transform .22s; }
-.elunary-banner .elunary-banner-cta:before { content: ''; position: absolute; inset: 3px; border: 1px solid rgba(255,255,255,.65); border-radius: inherit; pointer-events: none; transition: border-color .22s; }
-.elunary-banner .elunary-banner-cta:hover { background: linear-gradient(115deg, #f3f1e5, #e9ecd9 52%, #d7dfbd); border-color: #7f8e70; box-shadow: inset 0 1px 0 #fffcf5, inset 0 -2px 0 rgba(35,57,45,.1), 0 8px 20px rgba(31,48,28,.2); }
-.elunary-banner .elunary-banner-cta:hover:before { border-color: rgba(255,255,255,.8); }
-.elunary-banner .elunary-banner-cta:active { box-shadow: inset 0 2px 4px rgba(35,57,45,.13), 0 2px 7px rgba(31,48,28,.12); }
+.elunary-banner .elunary-banner-cta { position: relative; isolation: isolate; overflow: hidden; width: 100%; min-height: 60px; min-width: 0; padding: 15px 30px; margin-top: 28px; justify-content: center; border: 1px solid #995b45; background-color: #b46f54; background-image: linear-gradient(180deg, rgba(255,246,223,.13), transparent 48%, rgba(67,35,24,.055)); color: #101a13; border-radius: 100px; font-size: 22px; font-weight: 650; line-height: 1.25; box-shadow: inset 0 1px 0 rgba(255,246,222,.44), inset 0 -2px 0 rgba(77,41,27,.22), 0 5px 14px rgba(68,43,27,.22); transition: background-color .22s, border-color .22s, box-shadow .22s, transform .22s; }
+.elunary-banner .elunary-banner-cta:before { content: ''; position: absolute; inset: 3px; border: 1px solid rgba(255,235,207,.3); border-radius: inherit; pointer-events: none; transition: border-color .22s; }
+.elunary-banner .elunary-banner-cta:after { content: ''; position: absolute; inset-block: -40%; left: -38%; width: 28%; background: linear-gradient(90deg, transparent, rgba(255,240,211,.22), transparent); opacity: 0; transform: skewX(-20deg); pointer-events: none; transition: transform .75s cubic-bezier(.2,.65,.3,1), opacity .2s; }
+.elunary-banner .elunary-banner-cta:hover { background: linear-gradient(180deg, rgba(255,246,223,.13), transparent 48%, rgba(67,35,24,.055)) #bd7a5d; color: #101a13; border-color: #95563e; box-shadow: inset 0 1px 0 rgba(255,246,222,.5), inset 0 -2px 0 rgba(77,41,27,.22), 0 8px 20px rgba(68,43,27,.26); }
+.elunary-banner .elunary-banner-cta:hover:before { border-color: rgba(255,235,207,.48); }
+.elunary-banner .elunary-banner-cta:hover:after { opacity: 1; transform: translateX(600%) skewX(-20deg); }
+.elunary-banner .elunary-banner-cta:active { box-shadow: inset 0 2px 4px rgba(77,41,27,.22), 0 2px 7px rgba(68,43,27,.16); }
 .elunary-banner .elunary-banner-cta:focus-visible { outline: 3px solid var(--moss); outline-offset: 5px; }
 
 .banner-benefits { position: relative; z-index: 2; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; background: linear-gradient(100deg, #23392d, #354d37 70%, #2b4034); color: var(--ivory); border-top: 1px solid #a5ae78; box-shadow: inset 0 1px 0 rgba(243,238,230,.09); }

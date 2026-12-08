@@ -18,7 +18,9 @@ A pedido do usuário, o conjunto de título, descrição e botão foi reduzido v
 
 Conforme a captura com marcações vermelhas enviada pelo usuário, o bloco usa a largura natural do título. Descrição e botão ocupam exatamente essa mesma largura, com as duas laterais alinhadas. CSS Grid e contenção de tamanho inline do parágrafo permitem esse ajuste sem medições em JavaScript ou alturas fixas de texto. Após a redução, em 1440 px os três elementos medem aproximadamente 483 px de largura; em 390 px, aproximadamente 300 px.
 
-O botão principal segue a paleta aprovada do cabeçalho: marfim com transição sutil para oliva clara e texto verde escuro, formato arredondado e altura mínima de 60 px. Um contorno mais definido, filete interno claro e sombras suaves dão profundidade; tipografia de 22 px e peso 650 no desktop reforçam a ação. Largura e alinhamento com o título foram preservados. O selo circular e o brilho claro foram retirados para integrar a ação ao bloco. Hover acentua a oliva clara e a sombra; a pressão reduz a elevação; foco, resposta à pressão e redução de movimento são respeitados. Sua ação continua sendo acessar as opções do kit; não foi criado checkout ou preço. Os estilos da abertura ficam isolados em `src/banner.css`, importado por `src/atelier.css`.
+O botão principal usa o terracota `#B46F54` solicitado pelo usuário como cor de fundo, com texto verde muito escuro `#101A13`, formato arredondado e altura mínima de 60 px. Um degradê translúcido suave dá luz à parte superior; contorno, filete interno e sombras dão profundidade. O contraste entre as cores-base de fundo e texto é de aproximadamente 4,53:1. Mantidos tipografia de 22 px e peso 650 no desktop, largura e alinhamento com o título.
+
+No hover, o terracota clareia levemente, a sombra aumenta e um reflexo cruza o botão uma vez. Não há brilho em loop. A pressão reduz a elevação. Foco visível e preferência por movimento reduzido são respeitados. Sua ação continua sendo acessar `/#rituais`; não foi criado checkout ou preço. Os estilos da abertura ficam isolados em `src/banner.css`, importado por `src/atelier.css`.
 
 ## Faixa
 
@@ -42,7 +44,7 @@ Cabeçalho de 64 px com o mesmo degradê musgo da faixa, logotipo oficial em mar
 
 No celular, o menu apresenta os mesmos quatro links, na mesma ordem e com o mesmo tratamento visual entre eles. O logotipo volta ao início. O menu abre sobre o conteúdo sem alterar a altura da primeira tela; Escape fecha e devolve o foco ao botão. Dúvidas leva a `/#duvidas` a partir de qualquer página e fecha o menu. A âncora também funciona ao clicar novamente após voltar manualmente ao topo com o mesmo hash. A seção recebe uma margem de rolagem de 24 px, adequada ao cabeçalho que não acompanha mais a página.
 
-A paleta das ações agora usa tokens compartilhados: marfim `#f3eee6`, texto verde escuro `#23392d`, oliva clara `#e1e7c1` no hover e contorno `#a5ae8d`. Aplicada aos CTAs do banner, produtos, composição e atendimento. Ações secundárias mantêm fundo transparente; botões de venda indisponível continuam desabilitados e visualmente distintos. Tamanho do texto e espaçamento horizontal dos benefícios foram preservados ao reduzir a altura da faixa.
+A paleta das ações agora usa tokens compartilhados: marfim `#f3eee6`, texto verde escuro `#23392d`, oliva clara `#e1e7c1` no hover e contorno `#a5ae8d`. Aplicada aos CTAs de produtos, composição e atendimento; o CTA do banner usa o terracota solicitado na revisão mais recente. Ações secundárias mantêm fundo transparente; botões de venda indisponível continuam desabilitados e visualmente distintos. Tamanho do texto e espaçamento horizontal dos benefícios foram preservados ao reduzir a altura da faixa.
 
 ## Verificação
 
@@ -63,3 +65,5 @@ A paleta das ações agora usa tokens compartilhados: marfim `#f3eee6`, texto ve
 - Na revisão da navegação, build e pré-renderização aprovados. Conferidas 20 combinações das quatro páginas em 320, 390, 768, 1024 e 1440 px: quatro links corretos, ausência do CTA no cabeçalho, altura de 64 px e ausência de overflow. O link Dúvidas chega à seção em todas as combinações, fecha o menu móvel e deixa o cabeçalho fora da tela após a rolagem. Conferidos clique repetido na mesma âncora, Escape e retorno de foco no menu. Capturas desktop e celular revisadas visualmente.
 
 - Na nova redução da faixa, alturas verificadas de 54 px no desktop e 48 px no celular, mantendo texto, espaçamento e velocidade. As 14 dimensões do banner foram conferidas novamente: alinhamento de título, descrição e CTA, até três linhas no parágrafo, botão acima da faixa e ausência de overflow. Conferidos hover, foco visível, destino `/#rituais` e movimento reduzido. Capturas do desktop e celular revisadas visualmente; build e pré-renderização aprovados.
+
+- Na revisão terracota do CTA, build e pré-renderização aprovados. Chromium confirmou fundo-base `rgb(180, 111, 84)`, texto `rgb(16, 26, 19)`, degradê de luz, sombras, mudança de cor no hover, foco visível e destino `/#rituais`. Redução de movimento conferida; capturas desktop e celular revisadas visualmente. Dimensões e conteúdo do banner e da faixa foram preservados.
