@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, GlassWater, MilkOff, SunMoon, WheatOff } from "lucide-react";
 import { assetUrl } from "./paths";
@@ -13,15 +13,26 @@ const benefits = [
 
 function BenefitsRibbon() {
   const [paused, setPaused] = useState(false);
+  const group = useRef<HTMLUListElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = group.current;
+    if (!element) return;
+    const size = () => track.current?.style.setProperty("--benefit-duration", `${element.getBoundingClientRect().width / 46}s`);
+    const observer = new ResizeObserver(size);
+    observer.observe(element);
+    size();
+    return () => observer.disconnect();
+  }, []);
   return (
     <div className="banner-benefits" data-paused={paused || undefined}>
       <div className="banner-benefits-window" role="region" aria-label="Diferenciais Elunary" tabIndex={0}>
-        <div className="banner-benefits-track">
+        <div className="banner-benefits-track" ref={track}>
           {[false, true].map((duplicate) => (
-            <ul key={String(duplicate)} className="banner-benefits-group" aria-hidden={duplicate || undefined}>
-              {benefits.map(({ text, Icon }) => (
-                <li key={text}><Icon size={22} strokeWidth={1.35} aria-hidden="true" /><span>{text}</span></li>
-              ))}
+            <ul key={String(duplicate)} ref={duplicate ? undefined : group} className="banner-benefits-group" aria-hidden={duplicate || undefined}>
+              {[0, 1, 2, 3].flatMap((repeat) => benefits.map(({ text, Icon }) => (
+                <li key={`${repeat}-${text}`} aria-hidden={repeat > 0 || undefined}><Icon size={25} strokeWidth={1.45} aria-hidden="true" /><span>{text}</span></li>
+              )))}
             </ul>
           ))}
         </div>
@@ -41,6 +52,7 @@ export function BannerHero() {
   return (
     <section className="elunary-banner hero" data-enter aria-labelledby="banner-title">
       <div className="elunary-banner-scene">
+        <div className="elunary-banner-ambient" aria-hidden="true" style={{ backgroundImage: `url("${assetUrl('/images/banner-kit-elunary.webp')}")` }} />
         <img
           className="elunary-banner-image"
           src={assetUrl("/images/banner-kit-elunary.webp")}
@@ -53,10 +65,9 @@ export function BannerHero() {
         />
         <div className="elunary-banner-copy wrap">
           <div className="elunary-banner-message">
-            <p className="elunary-banner-intro">Vital Rise + Night Glow</p>
-            <h1 id="banner-title">Dar luz ao que<br />a vida precisa.</h1>
-            <p className="elunary-banner-description hero__lead">Um cuidado pela manhã.{" "}<br />Uma pausa antes de deitar.<br />Conheça o Kit Dia & Noite Elunary.</p>
-            <Link className="button btn elunary-banner-cta" to="/#rituais">Adquirir Kit<SunMoon size={23} strokeWidth={1.35} aria-hidden="true" /></Link>
+            <h1 id="banner-title">Dar luz{" "}<br />ao que a vida{" "}<br />precisa.</h1>
+            <p className="elunary-banner-description hero__lead"><span><strong>Vital Rise</strong> pela manhã.</span><span><strong>Night Glow</strong> para sua pausa à noite.</span></p>
+            <Link className="button btn elunary-banner-cta" to="/#rituais"><span>Adquirir Kit</span><span className="elunary-cta-seal" aria-hidden="true"><SunMoon size={25} strokeWidth={1.4} /></span></Link>
           </div>
         </div>
       </div>

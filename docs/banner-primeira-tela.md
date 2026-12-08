@@ -6,9 +6,9 @@ Etapa restrita à abertura, conforme pedido do usuário para trabalhar por parte
 
 Origem: `C:/Users/auxil/Downloads/2c30c701-c21b-44b0-a112-1f4c06de4dc1.png`, 1672 × 941 px. Arquivos públicos `images/banner-kit-elunary.webp` e `images/banner-kit-elunary-1024.webp`, usados em `srcset`. Somente conversão e redução para WebP; sem geração de imagem, mudanças nos rótulos ou edição criativa do arquivo.
 
-No computador a foto ocupa o fundo da abertura. No celular o enquadramento mantém os dois potes na área inferior e o texto acima, com uma transição suave da própria fotografia para o fundo. O conjunto cabe na primeira tela: cabeçalho de 64 px, cena flexível e faixa de 64 px (56 px nas telas menores). Incluído enquadramento específico para celular na horizontal.
+No computador a foto é dimensionada pela altura, com largura automática, para manter os dois potes inteiros. A própria imagem suavizada completa o fundo; a foto principal não é ampliada por `cover`. No celular o enquadramento mantém os potes na área inferior e o texto acima, com limite proporcional à largura para não cortar Vital Rise em telas estreitas e altas. O conjunto cabe na primeira tela: cabeçalho de 64 px, cena flexível e faixa de 66 px (60 px nas telas menores). Incluído enquadramento específico para celular na horizontal.
 
-O botão principal tem altura de 60 px no desktop, contraste musgo/marfim, contorno interno discreto, ícone de dia e noite, foco visível e respostas a hover/press. Sua ação continua sendo acessar as opções do kit; não foi criado checkout ou preço.
+O slogan tem três linhas; abaixo, duas linhas de apoio distinguem Vital Rise e Night Glow. O botão principal tem altura de 70 px no desktop, acabamento claro em marfim, nome em musgo e símbolo de dia e noite em um medalhão. Uma passagem breve de luz ocorre na entrada e outra no hover, junto de uma pequena rotação do medalhão; foco e redução de movimento são respeitados. Sua ação continua sendo acessar as opções do kit; não foi criado checkout ou preço. Os estilos da abertura ficam isolados em `src/banner.css`, importado por `src/atelier.css`.
 
 ## Faixa
 
@@ -19,7 +19,7 @@ Referências locais consultadas: Aora (`src/components/aora-home.tsx` e `src/sty
 - Preparo prático: fórmulas em pó, diluição em 100 ml de água fornecida pelo usuário.
 - Cuidado de manhã à noite: combinação Vital Rise pela manhã e Night Glow antes de deitar.
 
-Sem alegações médicas novas ou condições comerciais de outras marcas. Faixa musgo com texto marfim, ícones oliva clara, espaçamento lateral de 47 px por item (32 px nas telas menores) e loop linear de 34 s. Dois grupos iguais dão continuidade; o duplicado é oculto para tecnologias assistivas. Pausa ao passar o ponteiro e botão explícito Pausar/Retomar. Com movimento reduzido, a animação para e a lista pode ser percorrida horizontalmente.
+Sem alegações médicas novas ou condições comerciais de outras marcas. Faixa musgo com texto marfim de 20 px (18 px nas telas menores), ícones oliva clara, espaçamento lateral de 24 px por item (19 px nas telas menores) e velocidade linear de 46 px/s. A duração é calculada da largura real do grupo com ResizeObserver, para não mudar a velocidade conforme fontes e viewport. Cada grupo repete os itens quatro vezes, e dois grupos iguais dão continuidade sem esticar o espaçamento na tela grande. Repetições são ocultas para tecnologias assistivas, que leem os cinco diferenciais uma vez. Uma luz suave atravessa o fundo da faixa em ciclo de 10 s. Pausa ao passar o ponteiro e botão explícito Pausar/Retomar interrompem o movimento e a luz. Com movimento reduzido, as animações param e a lista continua preenchendo a faixa, com rolagem horizontal disponível.
 
 A animação contínua desta faixa é uma solicitação expressa do usuário e prevalece sobre a recomendação genérica de ausência de loops da Design Taste Frontend. O gate integral da proposta anterior permanece documentado em `validacao-campanha.md`; não constitui aprovação desta etapa. A verificação aqui foi focada no banner para preservar o restante do site.
 
@@ -27,6 +27,6 @@ A animação contínua desta faixa é uma solicitação expressa do usuário e p
 
 - Build TypeScript/Vite e pré-renderização concluídos; sete testes de ofertas e cliente SAC aprovados.
 - Copy-lint: 0 FAIL, 0 WARN.
-- Chromium: 1440×900, 1366×768, 1920×1080, 1024×768, 820×1180, 768×1024, 390×844, 375×667, 320×640 e 844×390. Sem rolagem lateral ou erros de execução; banner termina no limite da primeira tela, CTA acima da faixa, benefícios dentro da primeira tela e próxima seção abaixo dela.
-- Confirmados movimento, pausa, retomada, redução de movimento, lista duplicada oculta e destino funcional do CTA.
+- Chromium: 1440×900, 1366×768, 1920×1080, 2560×1080, 1280×720, 1024×768, 820×1180, 768×1024, 390×844, 375×667, 320×640, 320×1000 e 844×390. Sem rolagem lateral ou erros de execução; banner termina no limite da primeira tela, CTA acima da faixa e benefícios dentro da primeira tela. Conferidas as posições aproximadas dos dois potes dentro do palco e a ausência de interseção com o botão.
+- Confirmados movimento, pausa, retomada, redução de movimento, repetições ocultas para leitores de tela e destino funcional do CTA. No teste desktop, 20 px no texto, cerca de 97,9 s para um grupo de 4503 px (46 px/s), sete itens aparecendo total ou parcialmente na largura de 1440 px; animações de luz da faixa e do botão presentes no estilo computado.
 - Capturas revisadas visualmente nos tamanhos acima. As demais seções, galerias, fórmulas, ofertas e SAC não foram redesenhados nesta etapa.
