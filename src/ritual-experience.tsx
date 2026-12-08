@@ -122,36 +122,55 @@ export function RitualProductSection({ id }: { id: FormulaId }) {
           <div className="ritual-intro-copy">
             <p className="ritual-product-meta">
               {day ? <Sun size={16} /> : <Moon size={16} />}
-              {product.name} · {product.size} · 30 doses
+              {product.moment}
             </p>
-            <h2 id={`${id}-intro-title`}>
-              {day
-                ? "Mais disposição para o que o dia pede."
-                : "Seu ritual de cuidado para a noite."}
-            </h2>
+            <h2 id={`${id}-intro-title`}>{product.name}</h2>
+            <p className="ritual-intro-tagline">{product.title}</p>
             <p className="ritual-intro-description">
               {day
-                ? "Vital Rise reúne vitamina C, curcumina e coenzima Q10 em uma fórmula em pó com sabor natural de laranja. Um cuidado simples para acompanhar suas manhãs."
-                : "Night Glow combina inositol, melissa, passiflora e outros ingredientes em uma fórmula em pó com sabor natural de uva. Um momento de cuidado antes de deitar."}
+                ? "Vitamina C, curcumina e coenzima Q10 em uma fórmula em pó com sabor natural de laranja."
+                : "Inositol, melissa, passiflora e L-teanina em uma fórmula em pó com sabor natural de uva."}
             </p>
+            <dl className="ritual-intro-facts">
+              <div>
+                <dt>Sabor natural</dt>
+                <dd>{product.flavor}</dd>
+              </div>
+              <div>
+                <dt>Conteúdo</dt>
+                <dd>{product.size}</dd>
+              </div>
+              <div>
+                <dt>Rendimento</dt>
+                <dd>30 doses</dd>
+              </div>
+            </dl>
             <Link to={`/${id}`} className="ritual-action">
               Adquirir só {product.name}
             </Link>
           </div>
-          <div className="ritual-intro-product">
+          <Link
+            to={`/${id}`}
+            className="ritual-intro-product m-zoom"
+            aria-label={`Conhecer ${product.name}`}
+          >
             <img
-              src={assetUrl(`/images/ritual-${id}-cutout.webp`)}
-              srcSet={`${assetUrl(`/images/ritual-${id}-cutout-560.webp`)} 560w, ${assetUrl(`/images/ritual-${id}-cutout.webp`)} 1120w`}
-              sizes="(max-width: 700px) 320px, 420px"
-              alt={`Embalagem de ${product.name}, ${product.size}, com selos zero glúten e zero lactose`}
-              width="1115"
-              height="1260"
+              src={assetUrl(`/images/intro-${id}-v2.webp`)}
+              srcSet={`${assetUrl(`/images/intro-${id}-v2-560.webp`)} 560w, ${assetUrl(`/images/intro-${id}-v2.webp`)} 1120w`}
+              sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 520px, 600px"
+              alt={
+                day
+                  ? "Vital Rise sobre pedra clara, com laranja e luz natural da manhã"
+                  : "Night Glow sobre pedra clara, com melissa, linho e fundo verde musgo"
+              }
+              width="1120"
+              height="1120"
               loading="lazy"
             />
-          </div>
+          </Link>
         </div>
         <div className="ritual-ingredients-heading">
-          <p>Uma seleção dos ingredientes da fórmula</p>
+          <p>Ingredientes em destaque</p>
           <CompositionButton id={id} />
         </div>
         <div
@@ -182,9 +201,11 @@ export function RitualProductSection({ id }: { id: FormulaId }) {
         >
           {actives[id].map(({ name, text, Icon }) => (
             <article className="ritual-active-card" key={name}>
-              <Icon size={36} strokeWidth={1.35} aria-hidden="true" />
-              <h3>{name}</h3>
-              <p>{text}</p>
+              <Icon size={28} strokeWidth={1.35} aria-hidden="true" />
+              <div>
+                <h3>{name}</h3>
+                <p>{text}</p>
+              </div>
             </article>
           ))}
         </div>

@@ -72,7 +72,7 @@ Não há preços, descontos, avaliações ou depoimentos fictícios. Em 8 de dez
 - Mockups oficiais com selos e cenas do kit e produtos em `public/images/`, otimizados para WebP.
 - Campanha botânica coordenada, seis fotografias reais de ingredientes e curvas dos rótulos. Entrada única da abertura, resposta ao ponteiro e uma revelação fotográfica discreta na oferta; movimento reduzido respeitado.
 - Kit apenas na homepage, sem carrinho ou botão de sacola. Cabeçalho no fluxo da página, com os links Vital Rise, Night Glow, Dúvidas e Atendimento.
-- Adaptação Viva One em `src/ritual-experience.tsx` e `src/ritual-layout.css`. Direção, condições comerciais e verificação em `docs/redesenho-vivaone.md`; nove imagens de campanha e seus prompts registrados em `docs/campanha-vivaone-assets.json`. Imagens em WebP com versões responsivas e miniaturas locais.
+- Adaptação Viva One em `src/ritual-experience.tsx` e `src/ritual-layout.css`. Direção, condições comerciais e verificação em `docs/redesenho-vivaone.md`; imagens de campanha e seus prompts registrados em `docs/campanha-vivaone-assets.json`. As duas apresentações dos produtos receberam fotos ambientadas, nomes em destaque e ingredientes compactos; detalhes e prompts adicionais em `docs/apresentacao-produtos.md`. Imagens em WebP com versões responsivas e miniaturas locais.
 - Direção visual, origem das imagens e prompts em `docs/redesenho.md`.
 - Campanha com mockups finais, refinamento visual e prompts novos em `docs/campanha-final.md`; estilos em `src/campaign.css`.
 - Organização das seções em `docs/layout-editorial.md`: dupla de produtos e ingredientes em uma seção compartilhada. A direção de arte posterior descrita abaixo substitui a abertura lateral dessa versão.

@@ -110,137 +110,195 @@
   transform: translateY(-2px);
 }
 
+/* Apresentações de produto: fotografia e informação em uma mesma grade. */
 .ritual-product-intro {
+  --intro-ink: #2b4034;
+  --intro-muted: #515e46;
+  --intro-line: rgba(43, 64, 52, 0.17);
+  --intro-surface: rgba(255, 253, 248, 0.62);
   min-height: 100svh;
-  padding: 40px 32px;
+  padding: 56px;
   display: flex;
   align-items: center;
-  position: relative;
-  overflow: clip;
-  background: linear-gradient(110deg, #faf7f1 5%, #f3eee6 48%, #e1e5cb);
+  background: #f3eee6;
+  color: var(--intro-ink);
 }
 .ritual-product-intro--night {
-  background: linear-gradient(110deg, #faf7f1 5%, #edf0e4 48%, #ccd8bc);
-  border-top: 8px solid var(--moss);
+  --intro-ink: #f3eee6;
+  --intro-muted: #d0d9c4;
+  --intro-line: rgba(221, 229, 206, 0.22);
+  --intro-surface: rgba(221, 229, 206, 0.045);
+  background: #2b4034;
 }
 .ritual-intro-inner {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1260px;
   margin-inline: auto;
 }
 .ritual-intro-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.85fr);
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  width: min(1100px, 100%);
-  margin-inline: auto;
+  gap: 72px;
+  width: 100%;
 }
 .ritual-intro-copy {
   min-width: 0;
-  max-width: 640px;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
 }
 .ritual-product-meta {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.04em;
+  color: var(--intro-muted);
 }
 .ritual-product-meta svg {
   flex-shrink: 0;
-  color: #8c6346;
+  color: #936143;
+}
+.ritual-product-intro--night .ritual-product-meta svg {
+  color: #d9bd95;
 }
 .ritual-intro-copy h2 {
-  margin-top: 18px;
-  font-size: 48px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  max-width: 620px;
+  margin-top: 14px;
+  font-size: 64px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--intro-ink);
+}
+.ritual-intro-tagline {
+  margin-top: 16px;
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 500;
+  max-width: 460px;
+  color: var(--intro-ink);
 }
 .ritual-intro-description {
-  margin-top: 20px;
-  font-size: 19.5px;
+  margin-top: 18px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--intro-muted);
+  max-width: 470px;
+}
+.ritual-intro-facts {
+  display: flex;
+  gap: 28px;
+  border-top: 1px solid var(--intro-line);
+  padding-top: 18px;
+  margin: 24px 0 0;
+}
+.ritual-intro-facts > div {
+  min-width: 0;
+}
+.ritual-intro-facts dt {
+  font-size: 12px;
   line-height: 1.5;
-  max-width: 620px;
-  color: #414a3b;
+  color: var(--intro-muted);
+}
+.ritual-intro-facts dd {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--intro-ink);
 }
 .ritual-intro-copy > .ritual-action {
-  margin-top: 30px;
-  width: 100%;
+  margin-top: 28px;
+  width: min(100%, 360px);
 }
 .ritual-intro-product {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  filter: drop-shadow(0 18px 16px rgba(42, 59, 35, 0.15));
+  display: block;
+  min-width: 0;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  border: 1px solid var(--intro-line);
+  border-radius: 18px 64px 18px 18px;
+  background: #d5d8bf;
+}
+.ritual-product-intro--day .ritual-intro-product {
+  order: -1;
+}
+.ritual-product-intro--night .ritual-intro-product {
+  border-radius: 64px 18px 18px 18px;
+  background: #354630;
 }
 .ritual-intro-product img {
-  height: 448px;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  clip-path: inset(5.8% 13% 2.5% 13% round 3%);
-  transform: rotate(-8deg);
-}
-.ritual-product-intro--night .ritual-intro-product img {
-  transform: rotate(8deg);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 .ritual-ingredients-heading {
   display: flex;
   justify-content: space-between;
   gap: 20px;
   align-items: center;
-  margin: 12px 0 18px;
+  margin: 32px 0 18px;
 }
 .ritual-ingredients-heading > p {
-  font-size: 14px;
-  color: #49533f;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--intro-ink);
 }
 .ritual-ingredients-heading .composition-button {
   min-height: 44px;
   padding: 10px 20px;
   font-size: 14px;
-  background: rgba(250, 247, 241, 0.7);
+  background: #faf7f1;
   box-shadow: none;
+}
+.ritual-ingredients-heading .composition-button:hover {
+  background: #e1e7c1;
 }
 .ritual-active-track {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
+  gap: 0;
+  border: 1px solid var(--intro-line);
+  border-radius: 14px;
+  background: var(--intro-surface);
 }
 .ritual-active-card {
   min-width: 0;
-  min-height: 290px;
   display: flex;
-  align-items: center;
-  flex-direction: column;
-  padding: 36px 24px;
-  text-align: center;
-  border: 1px solid rgba(133, 139, 91, 0.21);
-  border-radius: 12px;
-  background: rgba(250, 247, 241, 0.75);
-  box-shadow: 0 3px 9px rgba(43, 64, 52, 0.025);
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 20px;
+  border-right: 1px solid var(--intro-line);
+}
+.ritual-active-card:last-child {
+  border-right: 0;
 }
 .ritual-active-card > svg {
-  color: #9b6b4c;
   flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  color: #956647;
+}
+.ritual-product-intro--night .ritual-active-card > svg {
+  color: #d9bd95;
+}
+.ritual-active-card > div {
+  min-width: 0;
 }
 .ritual-active-card h3 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 56px;
-  margin-top: 12px;
-  font: 650 20px/1.4 var(--sans);
+  font: 600 17px/1.35 var(--sans);
+  margin: 0;
+  color: var(--intro-ink);
 }
 .ritual-active-card p {
-  margin-top: 8px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #49533f;
+  margin-top: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--intro-muted);
 }
 .ritual-active-pages {
   display: none;
@@ -1068,69 +1126,7 @@
   }
 }
 
-@media (max-width: 1100px) and (min-width: 1024px) {
-  .ritual-intro-copy h2 {
-    font-size: 43px;
-  }
-  .ritual-intro-description {
-    font-size: 18px;
-  }
-  .ritual-intro-product img {
-    height: 430px;
-  }
-  .ritual-active-card {
-    padding-inline: 18px;
-    min-height: 290px;
-  }
-  .ritual-active-card h3 {
-    font-size: 18px;
-  }
-}
 @media (max-width: 1023px) {
-  .ritual-product-intro {
-    min-height: auto;
-    padding-block: 48px;
-  }
-  .ritual-intro-main {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-  .ritual-intro-product {
-    order: -1;
-  }
-  .ritual-intro-product img {
-    height: 360px;
-  }
-  .ritual-intro-copy {
-    margin-inline: auto;
-    text-align: center;
-  }
-  .ritual-product-meta {
-    justify-content: center;
-  }
-  .ritual-intro-copy h2 {
-    margin-inline: auto;
-  }
-  .ritual-intro-description {
-    margin-inline: auto;
-  }
-  .ritual-ingredients-heading {
-    margin-top: 36px;
-  }
-  .ritual-active-track {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .ritual-active-card {
-    padding: 24px 12px;
-    min-height: 290px;
-  }
-  .ritual-active-card h3 {
-    font-size: 17px;
-  }
-  .ritual-active-card p {
-    font-size: 14px;
-  }
   .ritual-offer-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
@@ -1153,101 +1149,6 @@
   }
 }
 @media (max-width: 639px) {
-  .ritual-product-intro {
-    padding: 32px 20px 24px;
-  }
-  .ritual-intro-product img {
-    height: 300px;
-  }
-  .ritual-intro-main {
-    gap: 14px;
-  }
-  .ritual-product-meta {
-    font-size: 12px;
-  }
-  .ritual-intro-copy h2 {
-    font-size: 36px;
-    line-height: 1.1;
-    margin-top: 16px;
-  }
-  .ritual-intro-description {
-    font-size: 17px;
-    line-height: 1.55;
-    margin-top: 18px;
-  }
-  .ritual-intro-copy > .ritual-action {
-    margin-top: 24px;
-  }
-  .ritual-ingredients-heading {
-    flex-direction: column;
-    gap: 14px;
-    margin: 28px 0 20px;
-  }
-  .ritual-ingredients-heading > p {
-    text-align: center;
-    font-size: 13px;
-  }
-  .ritual-ingredients-heading .composition-button {
-    min-height: 44px;
-  }
-  .ritual-active-track {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    padding-block: 0 5px;
-  }
-  .ritual-active-track:after {
-    content: "";
-    flex: 0 0 calc(18% - 16px);
-  }
-  .ritual-active-card {
-    flex: 0 0 82%;
-    min-height: 224px;
-    padding: 25px 24px;
-    scroll-snap-align: start;
-    justify-content: center;
-  }
-  .ritual-active-card h3 {
-    min-height: 0;
-    font-size: 18px;
-    margin-top: 12px;
-  }
-  .ritual-active-card p {
-    font-size: 15px;
-    line-height: 1.6;
-    max-width: 250px;
-  }
-  .ritual-active-pages {
-    display: flex;
-    justify-content: center;
-    margin-top: 6px;
-  }
-  .ritual-active-pages button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-  }
-  .ritual-active-pages span {
-    width: 7px;
-    height: 7px;
-    border-radius: 100px;
-    background: #bdc8ac;
-    transition:
-      width 0.2s,
-      background 0.2s;
-  }
-  .ritual-active-pages button[aria-pressed="true"] span {
-    width: 25px;
-    background: var(--moss);
-  }
   .ritual-offer-shell {
     padding: 40px 16px 48px;
   }
@@ -1500,6 +1401,210 @@
   .ritual-commercial-tabs [role="tab"] {
     font-size: 11px;
     padding-inline: 4px;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 1024px) {
+  .ritual-product-intro {
+    padding: 48px 32px;
+  }
+  .ritual-intro-main {
+    gap: 40px;
+  }
+  .ritual-intro-product {
+    height: 480px;
+  }
+  .ritual-intro-copy h2 {
+    font-size: 58px;
+  }
+  .ritual-intro-tagline {
+    font-size: 22px;
+  }
+  .ritual-active-card {
+    padding: 20px 14px;
+    gap: 9px;
+  }
+  .ritual-active-card > svg {
+    width: 23px;
+    height: 23px;
+  }
+  .ritual-active-card h3 {
+    font-size: 16px;
+  }
+  .ritual-active-card p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1023px) {
+  .ritual-product-intro {
+    min-height: auto;
+    padding: 48px 32px 24px;
+  }
+  .ritual-intro-inner {
+    max-width: 720px;
+  }
+  .ritual-intro-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .ritual-intro-product {
+    order: -1;
+    height: auto;
+    aspect-ratio: 1;
+    max-width: 520px;
+    justify-self: center;
+  }
+  .ritual-intro-copy {
+    max-width: 520px;
+    justify-self: center;
+  }
+  .ritual-intro-copy h2 {
+    font-size: 58px;
+  }
+  .ritual-intro-copy > .ritual-action {
+    width: 100%;
+  }
+  .ritual-ingredients-heading {
+    margin-top: 36px;
+  }
+  .ritual-active-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding-bottom: 4px;
+  }
+  .ritual-active-track:after {
+    content: "";
+    flex: 0 0 calc(18% - 16px);
+  }
+  .ritual-active-card {
+    flex: 0 0 82%;
+    min-height: 132px;
+    align-items: center;
+    padding: 24px;
+    border: 1px solid var(--intro-line);
+    border-radius: 12px;
+    background: var(--intro-surface);
+    scroll-snap-align: start;
+  }
+  .ritual-active-card:last-child {
+    border-right: 1px solid var(--intro-line);
+  }
+  .ritual-active-card p {
+    max-width: 420px;
+  }
+  .ritual-active-pages {
+    display: flex;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .ritual-active-pages button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .ritual-active-pages span {
+    width: 7px;
+    height: 7px;
+    border-radius: 100px;
+    background: #aab79c;
+    transition:
+      width 0.2s,
+      background 0.2s;
+  }
+  .ritual-active-pages button[aria-pressed="true"] span {
+    width: 25px;
+    background: var(--intro-ink);
+  }
+}
+@media (max-width: 639px) {
+  .ritual-product-intro {
+    padding: 32px 20px 20px;
+  }
+  .ritual-intro-main {
+    gap: 28px;
+  }
+  .ritual-intro-product {
+    border-radius: 14px 44px 14px 14px;
+  }
+  .ritual-product-intro--night .ritual-intro-product {
+    border-radius: 44px 14px 14px 14px;
+  }
+  .ritual-product-meta {
+    font-size: 13px;
+  }
+  .ritual-intro-copy h2 {
+    margin-top: 12px;
+    font-size: 52px;
+  }
+  .ritual-intro-tagline {
+    margin-top: 14px;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+  .ritual-intro-description {
+    margin-top: 16px;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .ritual-intro-facts {
+    gap: 24px;
+    padding-top: 16px;
+    margin-top: 20px;
+  }
+  .ritual-intro-facts dt {
+    font-size: 11px;
+  }
+  .ritual-intro-facts dd {
+    font-size: 16px;
+  }
+  .ritual-intro-copy > .ritual-action {
+    margin-top: 24px;
+  }
+  .ritual-ingredients-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 28px 0 18px;
+  }
+  .ritual-ingredients-heading > p {
+    font-size: 15px;
+  }
+  .ritual-ingredients-heading .composition-button {
+    min-height: 44px;
+    padding: 10px 18px;
+  }
+  .ritual-active-card {
+    padding: 20px;
+    gap: 14px;
+  }
+  .ritual-active-card h3 {
+    font-size: 17px;
+  }
+  .ritual-active-card p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 359px) {
+  .ritual-intro-copy h2 {
+    font-size: 48px;
+  }
+  .ritual-intro-facts {
+    gap: 17px;
+  }
+  .ritual-active-card {
+    padding: 18px 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,17 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "file": "public/images/intro-vital-rise-v2.webp",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-f6378718-b1fa-4512-9b12-71ef3268ad45.png",
+      "reference": "C:/Users/auxil/Downloads/Elunary/Pote Vital Rise com selos.png",
+      "prompt": "Use case: precise product compositing. The input is the official Elunary Vital Rise mockup and is the product identity source. Create one premium SQUARE editorial product photograph for a Brazilian botanical wellness website. EXACTLY ONE Vital Rise jar, upright, front-facing, whole jar and lid visible, centered with comfortable margins, occupying 65-70% of the frame height. Preserve the exact original white ribbed lid, proportions, cream paper label, ELUNARY logo with leaf, Vital Rise title, green and olive leaf graphics, orange-brown zero-gluten/zero-lactose seals and '90 g · 30 doses' lettering. No package redesign. The jar stands physically on a honed warm ivory limestone table, photographed at label height with an 85mm lens. Soft natural morning light from a real window at left; a small orange wedge at the lower left edge and one real green leaf softly out of focus in the far background. Matte sage plaster wall and warm ivory linen partly visible at the side. Honest fine paper and stone texture, subtle irregular shadows, restrained colors, realistic commercial product photography, expensive art direction without fantasy. No floating jar, no slanted jar, no huge pedestal, no dramatic glow, no generic shiny 3D plastic, no added captions or text, no people, no additional bottles. Photographic high resolution, readable accurate label."
+    },
+    {
+      "file": "public/images/intro-night-glow-v2.webp",
+      "source": "C:\\Users\\auxil\\.codex\\generated_images\\01a237d7-ec8c-72d3-9eca-e78f1349e888\\exec-f8ca05b5-5e5a-409f-9bcc-921ecebbeb34.png",
+      "reference": "C:/Users/auxil/Downloads/Elunary/Pote Night Glow com selos.png",
+      "prompt": "Use case: precise product compositing. The input is the official Elunary Night Glow mockup and is the product identity source. Create one premium SQUARE editorial product photograph coordinated with a botanical morning product photograph, for a Brazilian wellness website. EXACTLY ONE Night Glow jar, upright, front-facing, whole jar and lid visible, centered with comfortable margins, occupying 65-70% of frame height. Preserve the exact original white ribbed lid, proportions, cream paper label, ELUNARY logo with leaf, two-line Night Glow title, dark green and olive flowing leaf graphics, orange-brown zero-gluten/zero-lactose seals and '150 g · 30 doses' lettering. No package redesign. Jar physically stands on honed warm ivory limestone, soft folded oatmeal linen at the lower right, a small natural melissa sprig near the lower left edge. Deep matte moss green plaster wall behind, subtle real foliage shadow, soft diffused late-afternoon window light with warm cream highlights, jar beautifully readable despite deeper background. Camera at label height, 85mm product photography, honest fine materials and natural contact shadow. Quiet, grounded, delicate, high-end studio/editorial photo. No floating or slanted jar, no moon, no stars, no candles, no fairy lights, no purple background, no fog, no supernatural glow, no shiny 3D plastic, no captions or extra text, no people, no additional bottles. Photographic high resolution, accurate readable label."
+    }
+  ]
+}

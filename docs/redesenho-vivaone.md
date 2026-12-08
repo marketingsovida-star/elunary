@@ -40,3 +40,7 @@ Entrada única já existente na abertura, respostas discretas ao ponteiro, revel
 - Medidas finais de 1440 × 900: apresentações dos produtos com aproximadamente 900 px de altura; cartões de ingredientes de 290 px; oferta do kit com 928 px (referência: 916 px), benefícios com 797 px (referência: 795 px). A largura da oferta é 1216 px com intervalo de 32 px entre as colunas. As dúvidas têm mais perguntas por incluir as condições de compra e a situação de lançamento da Elunary.
 
 O checker genérico da skill terminou em `GATE: OPEN 56`, com restrições de layout que conflitam com a referência e decisões já aprovadas pelo usuário. Resultado integral e justificativas em [validacao-vivaone.md](validacao-vivaone.md). Não é apresentado como gate aprovado. Copy-lint: 0 FAIL e 0 WARN.
+
+## Refinamento das apresentações
+
+Após o pedido de melhoria das seções de produto, as apresentações passaram a usar fotografias ambientadas, nome do produto em 64 px, frase em 24 px e ingredientes em uma faixa de aproximadamente 143 px. O Night Glow usa fundo musgo para diferenciar o ritual noturno. Mantida a altura de 900 px por apresentação no desktop. Esta revisão substitui o arranjo inicial de potes recortados e cartões de 290 px. Detalhes e validação em [apresentacao-produtos.md](apresentacao-produtos.md), incluindo duas imagens novas e seus prompts.
