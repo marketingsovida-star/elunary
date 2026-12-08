@@ -1,5 +1,5 @@
 /* A foto dita o enquadramento; a altura dos potes nunca é cortada. */
-.elunary-banner { height: calc(100svh - var(--atelier-nav)); display: grid; grid-template-rows: minmax(0, 1fr) 60px; background: #c5bc98; overflow: clip; }
+.elunary-banner { height: calc(100svh - var(--atelier-nav)); display: grid; grid-template-rows: minmax(0, 1fr) 54px; background: #c5bc98; overflow: clip; }
 .elunary-banner-scene { position: relative; min-height: 0; isolation: isolate; overflow: hidden; }
 .elunary-banner-ambient { position: absolute; inset: -24px; background-size: cover; background-position: center; filter: blur(22px); opacity: .68; pointer-events: none; }
 .elunary-banner-image { position: absolute; top: 0; right: 0; left: auto; width: auto; max-width: none; height: 100%; max-height: calc(112.5vw - 36px); object-fit: contain; mask-image: linear-gradient(to right, transparent, #000 22%); }
@@ -19,8 +19,11 @@
   .elunary-banner-description-medium { display: none; }
 }
 .elunary-banner-description strong { font-weight: 600; white-space: nowrap; }
-.elunary-banner .elunary-banner-cta { width: 100%; min-height: 60px; min-width: 0; padding: 15px 30px; margin-top: 28px; justify-content: center; border: 1px solid var(--action-border); background: var(--action-bg); color: var(--action-ink); border-radius: 100px; font-size: 21px; font-weight: 600; box-shadow: 0 4px 12px rgba(31,48,28,.12); }
-.elunary-banner .elunary-banner-cta:hover { background: var(--action-hover); border-color: #929e78; box-shadow: 0 6px 16px rgba(31,48,28,.17); }
+.elunary-banner .elunary-banner-cta { position: relative; isolation: isolate; width: 100%; min-height: 60px; min-width: 0; padding: 15px 30px; margin-top: 28px; justify-content: center; border: 1px solid rgba(35,57,45,.42); background: linear-gradient(115deg, #faf7ef, var(--action-bg) 52%, #e4e8d2); color: var(--action-ink); border-radius: 100px; font-size: 22px; font-weight: 650; line-height: 1.25; box-shadow: inset 0 1px 0 #fffcf5, inset 0 -2px 0 rgba(35,57,45,.1), 0 5px 14px rgba(31,48,28,.16); transition: background .22s, border-color .22s, box-shadow .22s, transform .22s; }
+.elunary-banner .elunary-banner-cta:before { content: ''; position: absolute; inset: 3px; border: 1px solid rgba(255,255,255,.65); border-radius: inherit; pointer-events: none; transition: border-color .22s; }
+.elunary-banner .elunary-banner-cta:hover { background: linear-gradient(115deg, #f3f1e5, #e9ecd9 52%, #d7dfbd); border-color: #7f8e70; box-shadow: inset 0 1px 0 #fffcf5, inset 0 -2px 0 rgba(35,57,45,.1), 0 8px 20px rgba(31,48,28,.2); }
+.elunary-banner .elunary-banner-cta:hover:before { border-color: rgba(255,255,255,.8); }
+.elunary-banner .elunary-banner-cta:active { box-shadow: inset 0 2px 4px rgba(35,57,45,.13), 0 2px 7px rgba(31,48,28,.12); }
 .elunary-banner .elunary-banner-cta:focus-visible { outline: 3px solid var(--moss); outline-offset: 5px; }
 
 .banner-benefits { position: relative; z-index: 2; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; background: linear-gradient(100deg, #23392d, #354d37 70%, #2b4034); color: var(--ivory); border-top: 1px solid #a5ae78; box-shadow: inset 0 1px 0 rgba(243,238,230,.09); }
@@ -47,7 +50,7 @@
   .elunary-banner-description { font-size: 22px; }
 }
 @media (max-width: 900px) {
-  .elunary-banner { --banner-photo-height: min(57%, calc(112.5vw - 36px)); grid-template-rows: minmax(0, 1fr) 54px; background: #d5ccae; }
+  .elunary-banner { --banner-photo-height: min(57%, calc(112.5vw - 36px)); grid-template-rows: minmax(0, 1fr) 48px; background: #d5ccae; }
   .elunary-banner-ambient { background-position: left center; filter: blur(6px); opacity: .34; }
   .elunary-banner-image { top: auto; bottom: 0; height: var(--banner-photo-height); mask-image: linear-gradient(to bottom, transparent, #000 18%); }
   .elunary-banner-scene:after { background: linear-gradient(to bottom, rgba(243,238,230,.15), transparent 55%); }
