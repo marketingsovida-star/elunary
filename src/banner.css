@@ -5,11 +5,12 @@
 .elunary-banner-image { position: absolute; top: 0; right: 0; left: auto; width: auto; max-width: none; height: 100%; max-height: calc(112.5vw - 36px); object-fit: contain; mask-image: linear-gradient(to right, transparent, #000 22%); }
 .elunary-banner-scene:after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(to right, rgba(243,238,230,.18), transparent 55%); }
 .elunary-banner-copy { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; padding-block: 32px; }
-.elunary-banner-message { width: 50%; max-width: 640px; }
+.elunary-banner-message { display: grid; width: max-content; max-width: 50%; }
 .elunary-banner h1 { font-size: clamp(72px, 6.1vw, 96px); line-height: 1.05; letter-spacing: -.025em; white-space: nowrap; }
-.elunary-banner-description { font-size: 24px; font-weight: 450; line-height: 1.45; margin-top: 24px; max-width: 470px; text-wrap: pretty; }
-.elunary-banner-products { white-space: nowrap; font-weight: 600; }
-.elunary-banner .elunary-banner-cta { min-height: 60px; min-width: 230px; padding: 15px 30px; margin-top: 28px; justify-content: center; border: 1px solid var(--moss); background: var(--moss); color: var(--ivory); border-radius: 100px; font-size: 21px; font-weight: 600; box-shadow: 0 4px 12px rgba(31,48,28,.12); }
+.elunary-banner-description { contain: inline-size; width: 100%; min-width: 0; max-width: none; font-size: 24px; font-weight: 450; line-height: 1.45; margin-top: 24px; text-wrap: pretty; }
+.elunary-banner-products { font-weight: 600; }
+.elunary-banner-products > span { white-space: nowrap; }
+.elunary-banner .elunary-banner-cta { width: 100%; min-height: 60px; min-width: 0; padding: 15px 30px; margin-top: 28px; justify-content: center; border: 1px solid var(--moss); background: var(--moss); color: var(--ivory); border-radius: 100px; font-size: 21px; font-weight: 600; box-shadow: 0 4px 12px rgba(31,48,28,.12); }
 .elunary-banner .elunary-banner-cta:hover { background: #42593c; border-color: #42593c; box-shadow: 0 6px 16px rgba(31,48,28,.17); }
 .elunary-banner .elunary-banner-cta:focus-visible { outline: 3px solid var(--moss); outline-offset: 5px; }
 
@@ -35,7 +36,7 @@
 @media (min-width: 901px) and (max-width: 1100px) {
   .elunary-banner-image { top: auto; bottom: 0; max-height: min(100%, 59.5vw); mask-image: linear-gradient(to right, transparent, #000 22%), linear-gradient(to bottom, transparent, #000 9%); mask-composite: intersect; }
   .elunary-banner h1 { font-size: clamp(60px, 6.65vw, 68px); }
-  .elunary-banner-message { width: 44%; }
+  .elunary-banner-message { max-width: 44%; }
   .elunary-banner-description { font-size: 22px; }
 }
 @media (max-width: 900px) {
@@ -44,9 +45,9 @@
   .elunary-banner-image { top: auto; bottom: 0; height: var(--banner-photo-height); mask-image: linear-gradient(to bottom, transparent, #000 18%); }
   .elunary-banner-scene:after { background: linear-gradient(to bottom, rgba(243,238,230,.15), transparent 55%); }
   .elunary-banner-copy { height: calc(100% - var(--banner-photo-height)); align-items: center; padding-block: 20px; }
-  .elunary-banner-message { width: 100%; max-width: 600px; }
+  .elunary-banner-message { max-width: 100%; }
   .elunary-banner h1 { font-size: clamp(56px, 8.2vw, 72px); }
-  .elunary-banner-description { margin-top: 21px; font-size: 22px; max-width: 470px; }
+  .elunary-banner-description { margin-top: 21px; font-size: 22px; }
   .elunary-banner .elunary-banner-cta { min-height: 58px; min-width: 230px; margin-top: 24px; font-size: 21px; }
   .banner-benefits-group li { font-size: 18px; padding-inline: 24px; gap: 10px; }
   .banner-benefits-group svg { width: 23px; height: 23px; }
@@ -64,6 +65,9 @@
   .elunary-banner h1 { font-size: clamp(42px, 12vw, 46px); }
   .elunary-banner-description { font-size: 18px; line-height: 1.4; margin-top: 16px; max-width: none; }
   .elunary-banner .elunary-banner-cta { margin-top: 21px; min-height: 56px; font-size: 20px; }
+}
+@media (max-width: 600px) and (min-height: 751px) {
+  .elunary-banner h1 { font-size: clamp(48px, 14vw, 60px); }
 }
 @media (min-width: 601px) and (max-width: 1100px) and (max-height: 550px) {
   .elunary-banner-image { top: 0; bottom: auto; height: 100%; mask-image: linear-gradient(to right, transparent, #000 28%); }
