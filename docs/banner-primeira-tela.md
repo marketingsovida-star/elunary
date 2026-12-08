@@ -6,7 +6,7 @@ Etapa restrita à abertura, conforme pedido do usuário para trabalhar por parte
 
 Origem: `C:/Users/auxil/Downloads/2c30c701-c21b-44b0-a112-1f4c06de4dc1.png`, 1672 × 941 px. Arquivos públicos `images/banner-kit-elunary.webp` e `images/banner-kit-elunary-1024.webp`, usados em `srcset`. Somente conversão e redução para WebP; sem geração de imagem, mudanças nos rótulos ou edição criativa do arquivo.
 
-No computador a foto é dimensionada pela altura, com largura automática, para manter os dois potes inteiros. A própria imagem suavizada completa o fundo; a foto principal não é ampliada por `cover`. No celular o enquadramento mantém os potes na área inferior e o texto acima, com limite proporcional à largura para não cortar Vital Rise em telas estreitas e altas. O conjunto cabe na primeira tela: cabeçalho de 64 px, cena flexível e faixa de 66 px (60 px nas telas menores). Incluído enquadramento específico para celular na horizontal.
+No computador a foto é dimensionada pela altura, com largura automática, para manter os dois potes inteiros. A própria imagem suavizada completa o fundo; a foto principal não é ampliada por `cover`. No celular o enquadramento mantém os potes na área inferior e o texto acima, com limite proporcional à largura para não cortar Vital Rise em telas estreitas e altas. O conjunto cabe na primeira tela: cabeçalho de 64 px, cena flexível e faixa de 60 px (54 px nas telas menores), reduzida em 6 px a pedido do usuário. Incluído enquadramento específico para celular na horizontal.
 
 Entre 901 e 1100 px, a altura da foto também é limitada pela largura da tela, com transição suave no topo. Isso reserva espaço para o título ampliado sem sobrepor os potes. Conferidas adicionalmente as larguras de 901 e 960 px, com título em uma linha e descrição em até três.
 
@@ -18,7 +18,7 @@ A pedido do usuário, o conjunto de título, descrição e botão foi reduzido v
 
 Conforme a captura com marcações vermelhas enviada pelo usuário, o bloco usa a largura natural do título. Descrição e botão ocupam exatamente essa mesma largura, com as duas laterais alinhadas. CSS Grid e contenção de tamanho inline do parágrafo permitem esse ajuste sem medições em JavaScript ou alturas fixas de texto. Após a redução, em 1440 px os três elementos medem aproximadamente 483 px de largura; em 390 px, aproximadamente 300 px.
 
-O botão principal segue o verde musgo usado nos textos, cabeçalho e faixa, com texto marfim, formato arredondado, altura de 60 px e sombra discreta. O selo circular e o brilho claro foram retirados para integrar a ação ao bloco. Hover muda suavemente o tom de verde; foco, resposta à pressão e redução de movimento são respeitados. Sua ação continua sendo acessar as opções do kit; não foi criado checkout ou preço. Os estilos da abertura ficam isolados em `src/banner.css`, importado por `src/atelier.css`.
+O botão principal segue a paleta aprovada do cabeçalho: fundo marfim e texto verde escuro, formato arredondado, altura de 60 px e sombra discreta. O selo circular e o brilho claro foram retirados para integrar a ação ao bloco. Hover muda suavemente o fundo para oliva clara; foco, resposta à pressão e redução de movimento são respeitados. Sua ação continua sendo acessar as opções do kit; não foi criado checkout ou preço. Os estilos da abertura ficam isolados em `src/banner.css`, importado por `src/atelier.css`.
 
 ## Faixa
 
@@ -38,7 +38,9 @@ A animação contínua desta faixa é uma solicitação expressa do usuário e p
 
 ## Cabeçalho
 
-Cabeçalho de 64 px com o mesmo degradê musgo da faixa, logotipo oficial em marfim e detalhe oliva na borda inferior. No desktop, três colunas equilibram marca à esquerda, navegação central e CTA em marfim à direita. Links têm alvos de 44 px e estados discretos de hover, foco e página ativa. No celular, o menu acompanha a mesma paleta e abre sobre o conteúdo sem alterar a altura da primeira tela; Escape fecha o menu e devolve o foco ao botão. Sem nova faixa superior, sacola ou setas.
+Cabeçalho de 64 px com o mesmo degradê musgo da faixa, logotipo oficial em marfim e detalhe oliva na borda inferior. No desktop, a marca fica à esquerda e a navegação se aproxima do CTA à direita, formando um grupo de ações com alinhamento vertical comum. Uma divisão fina separa os links do botão de compra. Os links usam texto simples com sublinhado discreto no hover e na página ativa; o CTA fica em marfim com texto verde escuro. Links têm alvos de 44 px e estados discretos de hover, foco e página ativa. No celular, o logotipo menor dá espaço ao CTA e ao botão de menu, com alvos de 44 px e cantos suaves. O menu acompanha a mesma paleta e abre sobre o conteúdo sem alterar a altura da primeira tela; Escape fecha o menu e devolve o foco ao botão. Sem nova faixa superior, sacola ou setas.
+
+A paleta das ações agora usa tokens compartilhados: marfim `#f3eee6`, texto verde escuro `#23392d`, oliva clara `#e1e7c1` no hover e contorno `#a5ae8d`. Aplicada aos CTAs do banner, produtos, composição e atendimento. Ações secundárias mantêm fundo transparente; botões de venda indisponível continuam desabilitados e visualmente distintos. Tamanho do texto e espaçamento horizontal dos benefícios foram preservados ao reduzir a altura da faixa.
 
 ## Verificação
 
@@ -53,3 +55,5 @@ Cabeçalho de 64 px com o mesmo degradê musgo da faixa, logotipo oficial em mar
 - Capturas revisadas visualmente nos tamanhos acima. As demais seções, galerias, fórmulas, ofertas e SAC não foram redesenhados nesta etapa.
 
 - Na revisão do cabeçalho e da faixa, as 14 dimensões do banner foram verificadas novamente: três linhas no parágrafo, larguras alinhadas e primeira tela preservada. As quatro páginas foram verificadas em 320, 390, 768, 1024 e 1440 px, sem overflow horizontal; menu móvel, Escape e retorno de foco aprovados. Confirmadas ausência do botão de pausa, velocidade de 46 px/s, pausa por hover/foco e redução de movimento. Capturas desktop e celular revisadas visualmente.
+
+- Na redução da faixa e revisão das ações, build e pré-renderização aprovados. Cabeçalho conferido nas quatro páginas em 320, 360, 361, 375, 390, 768, 1024 e 1440 px: 64 px de altura, sem sobreposição entre marca, links e controles, sem overflow horizontal. Menu, Escape e foco conferidos. Banner verificado nas mesmas 14 dimensões anteriores, mantendo título em uma linha, descrição em três e alinhamento do CTA; faixa de 60 px no desktop e 54 px no celular. Capturas da página completa, cabeçalho e celular revisadas visualmente.

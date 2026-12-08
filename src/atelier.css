@@ -1,22 +1,29 @@
 @import "./banner.css";
 /* Campanha botânica Elunary. Tipografia, cores e curvas do MIV. */
-:root { --atelier-nav: 64px; }
+:root { --atelier-nav: 64px; --action-bg: #f3eee6; --action-ink: #23392d; --action-hover: #e1e7c1; --action-border: #a5ae8d; }
+.button, .composition-button { background: var(--action-bg); color: var(--action-ink); border-color: var(--action-border); font-weight: 600; box-shadow: 0 3px 10px rgba(35,57,45,.07); }
+.button:hover, .composition-button:hover { background: var(--action-hover); color: var(--action-ink); border-color: #929e78; box-shadow: 0 5px 14px rgba(35,57,45,.11); }
+.button-outline { background: transparent; color: var(--action-ink); box-shadow: none; }
+.button-outline:hover { background: var(--action-hover); }
+.button:disabled, .button:disabled:hover { background: #d8ddc8; border-color: #bfc7ac; color: #46543e; box-shadow: none; transform: none; }
 .header { background: linear-gradient(100deg, #23392d, #354d37 70%, #2b4034); color: var(--ivory); box-shadow: inset 0 -1px 0 rgba(216,223,172,.35); }
-.header-inner { width: min(1260px, calc(100% - 112px)); min-height: var(--atelier-nav); height: var(--atelier-nav); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; }
+.header-inner { width: min(1260px, calc(100% - 112px)); min-height: var(--atelier-nav); height: var(--atelier-nav); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; }
 .brand { display: inline-flex; align-items: center; min-height: 44px; }
 .brand img { width: 185px; }
-.desktop-nav { gap: 8px; font-size: 16px; font-weight: 500; }
-.desktop-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 100px; transition: color .2s, background .2s; }
-.desktop-nav a:after { content: none; }
-.desktop-nav a:hover, .desktop-nav a.active { background: rgba(216,223,172,.12); color: #e1e7c1; }
-.header-actions { justify-self: end; gap: 12px; }
-.shop-link { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 25px; background: var(--ivory); color: #23392d; font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(243,238,230,.2); transition: background .2s, box-shadow .2s; }
-.shop-link:hover { background: #e1e7c1; box-shadow: 0 3px 12px rgba(0,0,0,.1); }
-.menu-button { width: 44px; height: 44px; color: var(--ivory); border: 1px solid rgba(216,223,172,.3); border-radius: 50%; transition: background .2s; }
+.desktop-nav { justify-self: end; gap: 12px; font-size: 17px; font-weight: 450; }
+.desktop-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 12px; border-radius: 0; transition: color .2s; }
+.desktop-nav a:after { content: ''; left: 12px; right: 12px; bottom: 8px; background: #d8dfac; transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+.desktop-nav a:hover:after, .desktop-nav a.active:after { right: 12px; transform: scaleX(1); }
+.desktop-nav a:hover, .desktop-nav a.active { color: #e1e7c1; }
+.header-actions { justify-self: end; gap: 10px; padding-left: 24px; border-left: 1px solid rgba(216,223,172,.28); }
+.shop-link { min-height: 44px; min-width: 138px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 24px; background: var(--action-bg); color: var(--action-ink); font-size: 16px; font-weight: 600; line-height: 1.4; border: 1px solid rgba(243,238,230,.6); box-shadow: 0 2px 8px rgba(15,31,22,.1); transition: background .2s, box-shadow .2s; }
+.shop-link:hover { background: var(--action-hover); box-shadow: 0 3px 12px rgba(0,0,0,.1); }
+.menu-button { width: 44px; height: 44px; color: var(--ivory); border: 1px solid rgba(216,223,172,.3); border-radius: 14px; transition: background .2s; }
 .menu-button:hover, .menu-button[aria-expanded=true] { background: rgba(216,223,172,.12); }
 .header :focus-visible { outline: 2px solid #d8dfac; outline-offset: 3px; }
 @media (max-width: 960px) {
   .header-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .header-actions { padding-left: 0; border-left: 0; }
   .mobile-nav { position: absolute; top: 100%; left: 0; right: 0; padding: 12px max(22px, calc((100vw - 1260px) / 2)) 20px; background: #2b4034; color: var(--ivory); border-color: rgba(216,223,172,.2); box-shadow: 0 18px 30px rgba(28,44,32,.15); }
   .mobile-nav > a { min-height: 48px; padding: 14px 12px; border-color: rgba(216,223,172,.16); font-size: 17px; border-radius: 8px; }
   .mobile-nav > a:hover, .mobile-nav > a.active { background: rgba(216,223,172,.1); color: #e1e7c1; }
@@ -69,8 +76,8 @@
 .formula-botanicals .ingredient-card h3 { font-size: 30px; margin-top: 18px; line-height: 1.1; }
 .formula-botanicals .ingredient-card > p { font-size: 15px; line-height: 1.5; margin-top: 8px; }
 .formula-botanicals .ingredient-bottom { display: flex; gap: 14px 24px; flex-wrap: wrap; align-items: center; margin-top: 27px; }
-.composition-button { min-height: 50px; padding: 13px 25px; border: 1px solid var(--moss); border-radius: 100px; background: var(--moss); color: var(--ivory); font-size: 15px; box-shadow: none; }
-.composition-button:hover { background: #425845; border-color: #425845; color: var(--ivory); box-shadow: none; transform: translateY(-2px); }
+.composition-button { min-height: 50px; padding: 13px 25px; border: 1px solid var(--action-border); border-radius: 100px; background: var(--action-bg); color: var(--action-ink); font-size: 15px; }
+.composition-button:hover { background: var(--action-hover); border-color: #929e78; color: var(--action-ink); transform: translateY(-2px); }
 .formula-botanicals .ingredient-note { margin: 0; font-size: 12px; max-width: 175px; line-height: 1.4; }
 .formula-botanicals .photo-credits { margin-top: 20px; font-size: 12px; }
 .photo-credits summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
@@ -131,8 +138,9 @@
   :root { --atelier-nav: 64px; }
   .header-inner { width: calc(100% - 44px); height: var(--atelier-nav); min-height: var(--atelier-nav); gap: 8px; }
   .header-actions { gap: 8px; }
+  .header .brand img { width: 158px; }
   .menu-button { width: 44px; height: 44px; }
-  .shop-link { min-height: 44px; font-size: 13px; padding-inline: 15px; }
+  .shop-link { min-height: 44px; min-width: 0; font-size: 14px; padding-inline: 17px; }
   .footer nav a { display: flex; align-items: center; min-height: 44px; }
   .atelier-collection { padding-block: 48px 54px; }
   .atelier-collection-head { display: block; margin-bottom: 27px; }
@@ -186,7 +194,7 @@
   .product-figure[data-product=kit] > img { object-position: 85% center; }
 }
 @media (max-width: 360px) {
-  .brand img { width: 124px; }
+  .header .brand img { width: 124px; }
   .shop-link { padding-inline: 12px; }
   .atelier-product-heading h3 { font-size: 39px; }
   .atelier-collection-head h2, .formula-shell .botanicals-heading h2, .kit-intro h2 { font-size: 39px; }
