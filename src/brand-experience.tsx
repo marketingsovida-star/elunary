@@ -332,7 +332,7 @@ export function ProductCollection() {
                     to={`/${id}`}
                     className={`button ${day ? "" : "button-light"}`}
                   >
-                    Adquirir só {product.name}
+                    Adquirir {product.name}
                   </Link>
                 </div>
               </div>
@@ -713,10 +713,10 @@ export function HomeKit({ children }: { children: ReactNode }) {
           <p>Prefere adquirir um só?</p>
           <div>
             <Link to="/night-glow" className="button button-outline">
-              Adquirir só Night Glow
+              Adquirir Night Glow
             </Link>
             <Link to="/vital-rise" className="button button-outline">
-              Adquirir só Vital Rise
+              Adquirir Vital Rise
             </Link>
           </div>
         </div>

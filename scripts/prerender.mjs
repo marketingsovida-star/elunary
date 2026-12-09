@@ -64,7 +64,7 @@ try {
   for (const [route, destination] of [
     ["kit-dia-e-noite", "/#rituais"],
     ["loja", "/#produtos"],
-    ["privacidade", "/sac#privacidade"],
+    ["privacidade", "/sac"],
   ]) {
     const target = `${basePath}${destination}`;
     const redirect = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${target}"><title>Elunary</title><link rel="canonical" href="${target}"></head><body><a href="${target}">Continuar na Elunary</a></body></html>`;

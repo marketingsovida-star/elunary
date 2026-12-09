@@ -31,7 +31,7 @@ Sete testes cobrem as ofertas e o cliente do SAC. A verificação no navegador c
 
 - `/`: banner aprovado, duas apresentações de produto com cinco cartões de ingredientes cada, oferta do Kit Dia & Noite com galeria para 1/3/5 kits, benefícios e perguntas frequentes.
 - `/vital-rise` e `/night-glow`: galeria com 1/3/5 unidades e imagem de contexto, ofertas, abas de garantia/pagamento/entrega, composição em modal e modo de uso.
-- `/sac`: formulário de atendimento conectado à central, com anexos, canal de retorno e protocolo. Informações sobre o uso dos dados ficam em `/sac#privacidade`.
+- `/sac`: formulário de atendimento conectado à central, com anexos, canal de retorno e protocolo.
 
 O kit é vendido apenas na seção `/#rituais`. Os antigos endereços `/kit-dia-e-noite`, `/loja` e `/privacidade` redirecionam para as seções correspondentes, sem criar outras páginas.
 

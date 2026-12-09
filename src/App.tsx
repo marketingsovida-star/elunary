@@ -178,7 +178,6 @@ function Footer() {
               height="33"
             />
           </Link>
-          <p>Dar luz ao que a vida precisa.</p>
         </div>
         <p className="ritual-footer-warning">
           Não exceder a recomendação diária de consumo indicada na embalagem.
@@ -189,7 +188,6 @@ function Footer() {
           <div>
             <Link to="/sac">Atendimento</Link>
             <Link to="/#duvidas">Dúvidas frequentes</Link>
-            <Link to="/sac#privacidade">Seus dados e privacidade</Link>
           </div>
         </div>
       </div>
@@ -280,7 +278,7 @@ export function App() {
           <Route path="/loja" element={<Navigate to="/#produtos" replace />} />
           <Route
             path="/privacidade"
-            element={<Navigate to="/sac#privacidade" replace />}
+            element={<Navigate to="/sac" replace />}
           />
           <Route path="*" element={<NotFound />} />
         </Routes>

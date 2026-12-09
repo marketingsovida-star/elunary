@@ -50,7 +50,7 @@ export function AtelierCollection() {
                 <div className="atelier-product-heading"><h3 id={`atelier-${id}`}>{product.name}</h3><span>{product.size} · 30 doses</span></div>
                 <p className="atelier-product-tagline">{product.title}</p>
                 <div className="atelier-product-details"><span>Sabor natural de {product.flavor?.toLowerCase()}</span><span>{product.dose} em 100 ml de água</span></div>
-                <div className="atelier-product-foot"><ProductStandards /><Link className="button btn" to={`/${id}`}>Adquirir só {product.name}</Link></div>
+                <div className="atelier-product-foot"><ProductStandards /><Link className="button btn" to={`/${id}`}>Adquirir {product.name}</Link></div>
               </div>
             </article>
           );

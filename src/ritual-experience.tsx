@@ -146,7 +146,7 @@ export function RitualProductSection({ id }: { id: FormulaId }) {
               </div>
             </dl>
             <Link to={`/${id}`} className="ritual-action">
-              Adquirir só {product.name}
+              Adquirir {product.name}
             </Link>
           </div>
           <Link
@@ -351,13 +351,15 @@ const galleryItems = (id: ProductId) => [
         ? `Embalagem de ${products[id].name}, ${products[id].size}, com selos zero glúten e zero lactose`
         : `${offerContents(id, q).description}, sobre pedra clara sob luz natural`,
   })),
-  {
-    key: "rotina",
-    quantity: null,
-    label: "Na rotina",
-    src: id === "kit" ? "/images/atelier-kit-offer.webp" : products[id].image,
-    alt: products[id].imageAlt,
-  },
+  ...(id === "kit"
+    ? []
+    : [{
+        key: "rotina",
+        quantity: null,
+        label: "Na rotina",
+        src: products[id].image,
+        alt: products[id].imageAlt,
+      }]),
 ];
 
 export function RitualOffer({
@@ -447,6 +449,7 @@ export function RitualOffer({
           </div>
           <div
             className="ritual-gallery-thumbs"
+            data-count={gallery.length}
             role="group"
             aria-label={`Imagens de ${product.name}`}
           >
@@ -564,8 +567,8 @@ export function RitualOffer({
         <div className="ritual-separate">
           <span>Prefere adquirir apenas um produto?</span>
           <div>
-            <Link to="/vital-rise">Adquirir só Vital Rise</Link>
-            <Link to="/night-glow">Adquirir só Night Glow</Link>
+            <Link to="/vital-rise">Adquirir Vital Rise</Link>
+            <Link to="/night-glow">Adquirir Night Glow</Link>
           </div>
         </div>
       )}

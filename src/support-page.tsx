@@ -335,22 +335,7 @@ export function SupportPage() {
       </div>
       <div className="support-shortcuts">
         <Link to="/#duvidas">Consultar perguntas frequentes</Link>
-        <a href="#privacidade">Como usamos seus dados</a>
       </div>
-      <section className="support-privacy" id="privacidade">
-        <h2>Seus dados, com cuidado.</h2>
-        <p>
-          Nome, e-mail e os demais dados que você informar serão enviados à
-          nossa central de atendimento para registrar e responder à sua
-          solicitação. Telefone e CPF são opcionais, exceto o telefone quando
-          você escolhe retorno por WhatsApp ou ligação. Envie apenas os
-          documentos necessários para o atendimento.
-        </p>
-        <p>
-          Este site não utiliza cookies de publicidade ou rastreadores de
-          terceiros.
-        </p>
-      </section>
     </article>
   );
 }

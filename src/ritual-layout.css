@@ -369,6 +369,9 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
+.ritual-gallery-thumbs[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .ritual-gallery-thumbs > button {
   position: relative;
   min-width: 0;
