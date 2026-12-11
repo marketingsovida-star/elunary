@@ -2,10 +2,8 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { App } from "./App";
-import "./design.css";
-import "./campaign.css";
-import "./atelier.css";
-import "./ritual-layout.css";
+import "./site.css";
+import "./banner.css";
 import { basePath } from "./paths";
 
 const root = document.getElementById("root")!;

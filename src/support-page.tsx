@@ -34,7 +34,7 @@ export function SupportPrompt() {
         <h2 id="support-prompt-title">Podemos ajudar?</h2>
         <span>Tire dúvidas sobre os produtos ou fale sobre seu pedido.</span>
       </div>
-      <Link to="/sac" className="button">
+      <Link to="/sac" className="cta">
         Falar com o SAC
       </Link>
     </section>
@@ -145,7 +145,7 @@ export function SupportPage() {
                 Protocolo <strong>{protocol}</strong>
               </p>
             )}
-            <Link to="/" className="button">
+            <Link to="/" className="cta">
               Voltar à Elunary
             </Link>
             <button
@@ -326,7 +326,7 @@ export function SupportPage() {
                 Os campos com * são obrigatórios. Seus dados serão usados para
                 atender esta solicitação.
               </p>
-              <button type="submit" className="button support-full">
+              <button type="submit" className="cta cta--wide support-full">
                 {sending ? "Enviando mensagem…" : "Enviar mensagem"}
               </button>
             </fieldset>

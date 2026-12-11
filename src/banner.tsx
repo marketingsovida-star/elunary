@@ -42,7 +42,7 @@ function BenefitsRibbon() {
 
 export function BannerHero() {
   return (
-    <section className="elunary-banner hero" data-enter aria-labelledby="banner-title">
+    <section className="elunary-banner" aria-labelledby="banner-title">
       <div className="elunary-banner-scene">
         <div className="elunary-banner-ambient" aria-hidden="true" style={{ backgroundImage: `url("${assetUrl('/images/banner-kit-elunary.webp')}")` }} />
         <img

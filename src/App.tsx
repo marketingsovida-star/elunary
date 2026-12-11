@@ -11,15 +11,14 @@ import { Leaf, Menu, X } from "lucide-react";
 import { products } from "./data";
 import { assetUrl } from "./paths";
 import { SupportPage } from "./support-page";
-import { AtelierHero, AtelierMotion } from "./atelier-home";
+import { BannerHero } from "./banner";
 import {
-  ProductAssurances,
+  ProductChapter,
+  ProductOffer,
+  RelatedProducts,
   RitualCare,
   RitualFAQ,
-  RitualOffer,
-  RitualProductDetails,
-  RitualProductSection,
-} from "./ritual-experience";
+} from "./product-experience";
 
 const brandTitle = "Elunary — Dar luz ao que a vida precisa.";
 
@@ -118,6 +117,9 @@ function Header() {
         Dúvidas
       </Link>
       <NavLink to="/sac">Atendimento</NavLink>
+      <Link to="/#rituais" className="cta cta--small nav-cta">
+        Conhecer o kit
+      </Link>
     </>
   );
   return (
@@ -167,29 +169,24 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="ritual-footer">
-      <div className="ritual-footer-inner">
-        <div className="ritual-footer-brand">
-          <Link to="/" aria-label="Elunary, início">
-            <img
-              src={assetUrl("/brand/logo-light.svg")}
-              alt="Elunary"
-              width="240"
-              height="33"
-            />
-          </Link>
-        </div>
-        <p className="ritual-footer-warning">
+    <footer className="footer">
+      <div className="wrap">
+        <Link to="/" className="footer-logo" aria-label="Elunary, início" />
+        <p className="footer-lema">Dar luz ao que a vida precisa.</p>
+        <nav className="footer-nav" aria-label="Rodapé">
+          <Link to="/vital-rise">Vital Rise</Link>
+          <Link to="/night-glow">Night Glow</Link>
+          <Link to="/#rituais">Kit</Link>
+          <Link to="/#duvidas">Dúvidas</Link>
+          <Link to="/sac">Atendimento</Link>
+        </nav>
+        <p className="footer-warning">
           Não exceder a recomendação diária de consumo indicada na embalagem.
           Estes produtos não são medicamentos.
         </p>
-        <div className="ritual-footer-bottom">
-          <p>© 2026 Elunary. Todos os direitos reservados.</p>
-          <div>
-            <Link to="/sac">Atendimento</Link>
-            <Link to="/#duvidas">Dúvidas frequentes</Link>
-          </div>
-        </div>
+        <p className="footer-copy">
+          © 2026 Elunary. Todos os direitos reservados.
+        </p>
       </div>
     </footer>
   );
@@ -199,11 +196,10 @@ function Home() {
   return (
     <>
       <PageMeta description="Vital Rise pela manhã e Night Glow à noite. Conheça as fórmulas Elunary e o Kit Dia & Noite. Garantia de 7 dias e frete grátis nas opções de 3 e 5." />
-      <AtelierMotion />
-      <AtelierHero />
-      <RitualProductSection id="vital-rise" />
-      <RitualProductSection id="night-glow" />
-      <RitualOffer id="kit" />
+      <BannerHero />
+      <ProductChapter id="vital-rise" />
+      <ProductChapter id="night-glow" />
+      <ProductOffer id="kit" />
       <RitualCare />
       <RitualFAQ />
     </>
@@ -219,24 +215,23 @@ function ProductPage({ id }: { id: "vital-rise" | "night-glow" }) {
         description={`${product.title} ${product.description}`}
         image={`/images/ritual-${id}-3.webp`}
       />
-      <AtelierMotion />
-      <ProductAssurances />
-      <RitualOffer id={id} productPage />
-      <RitualProductDetails id={id} />
+      <ProductChapter id={id} page />
+      <ProductOffer id={id} productPage />
+      <RelatedProducts id={id} />
     </>
   );
 }
 
 function NotFound() {
   return (
-    <div className="not-found wrap section">
+    <div className="not-found wrap">
       <PageMeta
         title="Página não encontrada | Elunary"
         description="Volte para a Elunary e conheça os produtos."
       />
       <Leaf size={40} strokeWidth={1} />
       <h1>Esta página não está por aqui.</h1>
-      <Link to="/" className="button">
+      <Link to="/" className="cta">
         Voltar ao início
       </Link>
     </div>
