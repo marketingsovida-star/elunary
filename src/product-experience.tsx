@@ -14,6 +14,7 @@ import {
   Leaf,
   ListChecks,
   Moon,
+  MoonStar,
   Plus,
   ShieldCheck,
   Sparkles,
@@ -75,6 +76,7 @@ const chapters: Record<
       ["Passiflora", Flower2],
       ["L-teanina", Sprout],
       ["Magnésio quelado", Waves],
+      ["Melatonina", MoonStar],
     ],
   },
 };
